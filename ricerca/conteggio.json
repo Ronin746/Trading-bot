@@ -95,6 +95,12 @@
    "giro": 9,
    "varianti": 13,
    "cosa": "regole concatenate su barre giornaliere di azioni, con ogni anello tolto a turno: nessuna passa. Dettaglio in GIRO9.md"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 10,
+   "varianti": 39,
+   "cosa": "rotazione e ingressi filtrati da un punteggio composito a piu' fattori (formula non pubblicata): non passa"
   }
  ]
 }
