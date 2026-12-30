@@ -482,23 +482,6 @@ def c_mezzora(st, da):
     st.pop("nuovo", None); return m
 
 
-CINQUE = {"ES": "ES=F", "NQ": "NQ=F", "YM": "YM=F", "RTY": "RTY=F"}
-def barre_futures():
-    """Aggiunge le barre a 5 minuti nuove ai file in dati/cinque_minuti: Yahoo ne tiene 60 giorni, qui restano. Un file per future, ora di New York, mai riscritto all'indietro."""
-    import yfinance as yf
-    R = CASA / "dati/cinque_minuti"; R.mkdir(parents=True, exist_ok=True); out = {}; ora = pd.Timestamp.now(tz="America/New_York") - pd.Timedelta(minutes=30)
-    for k, s in CINQUE.items():
-        p = R / f"{k}.csv"; v = pd.read_csv(p, index_col=0) if p.exists() else None
-        if v is not None: v.index = pd.to_datetime(v.index, utc=True).tz_convert("America/New_York")
-        try:
-            x = yf.download(s, period="60d", interval="5m", auto_adjust=False, prepost=True, progress=False, multi_level_index=False)[["Open", "High", "Low", "Close", "Volume"]].dropna(); x.index = x.index.tz_convert("America/New_York"); x = x[x.index < ora]
-            if v is not None: x = x[x.index > v.index[-1]]
-            if len(x):
-                with open(p, "a") as f: x.round(4).to_csv(f, header=v is None, index_label="ora_ny")
-            v = x if v is None else pd.concat([v, x])
-        except Exception as e: print(f"barre a 5 minuti {k}: {type(e).__name__}, riprovo domani")
-        out[k] = v
-    return out
 def unisci(E, rf, tv=.12, lmax=3.0):
     """E: rendimenti sopra la cassa dei pezzi. Pesi inversi alla volatilita' a 120 sedute, poi volatilita' obiettivo sul totale; tutto deciso il giorno prima."""
     v = E.rolling(120, min_periods=60).std().shift(1) * 15.875; w = (1 / v.clip(lower=.02)).where(E.notna()); w = w.div(w.sum(axis=1), axis=0); r = (w * E.fillna(0)).sum(axis=1); s = (tv / (r.rolling(120, min_periods=60).std().shift(1) * 15.875)).clip(upper=lmax).fillna(0); return r * s - .005 / 252 * (s - 1).clip(lower=0) + rf, w.mul(s, axis=0)
@@ -556,9 +539,6 @@ def main():
         except Exception as e:
             rotti += 1; print(f"conto osservato {n}: ERRORE {type(e).__name__}: {e}"); (STATO / f"errore_{n}.txt").write_text(f"{adesso()}\n{traceback.format_exc()}")
         if "--tempi" in sys.argv: print(n, round(time.time() - a, 1), "s")
-    if "--solo" not in sys.argv:
-        try: barre_futures()                                                        # nessun conto le usa: servono a farsi una storia a 5 minuti
-        except Exception as e: print(f"barre a 5 minuti: {type(e).__name__}, riprovo domani")
     print("Conti osservati (soldi finti, fuori dal bot):"); print("\n".join("- " + riga_stato(n) for n in CONTI))
     if rotti: print(f"NOVITA': {rotti} conti osservati fermi per errore; il bot non c'entra. Dettagli in stato/osservati/errore_*.txt")
     return 0

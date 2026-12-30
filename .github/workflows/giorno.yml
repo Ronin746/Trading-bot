@@ -39,11 +39,6 @@ jobs:
           cache: pip
           cache-dependency-path: bot/requisiti.txt
       - run: python -m pip install -q -r bot/requisiti.txt
-      - uses: actions/cache@v4
-        with:
-          path: dati/cinque_minuti
-          key: cinque-${{ github.run_id }}
-          restore-keys: cinque-
       - name: Prova
         if: inputs.prova
         run: |
