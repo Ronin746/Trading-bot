@@ -15,6 +15,7 @@ def tutto(d,no,da,a,meta):
     for f in(.8,.9):
         S,m50=r.accumulo(d,f,no=no)
         for m in('chiusura','dopo','caso'): su(f'accumulo forza {f} {m}',r.prova_accumulo(d,S,m50,da,a,m))
+        for m in('chiusura','dopo','caso'): su(f'accumulo forza {f} stop minimo 1 {m}',r.prova_accumulo(d,S,m50,da,a,m,minimo=1.))
     d.verde=spy>pd.Series(spy).ewm(span=140,min_periods=60).mean().to_numpy(); k=dict(k_stop=2.5,media=50,q=0.,m_da=1,pari=False,salta=9.); S,h,_,base=r.larga(d,top=100,no=no); su('larga',r.giornaliero(d,S,h,da,a,**k)); su('larga giorno dopo',r.giornaliero(d,S,h,da,a,ingresso='dopo',**k)); rg=np.random.default_rng(1); Q=np.zeros_like(S)
     for t in range(len(S)): j=np.flatnonzero(base[t]&~S[t]); Q[t,rg.permutation(j)[:4]]=True
     su('forti a caso',r.giornaliero(d,Q,d.h,da,a,**k)); d.verde=d.verde0; S,l=r.rottura(d); S[:,no]=False; su('stretta',r.giornaliero(d,S,l,da,a)); return R

@@ -224,13 +224,13 @@ def accumulo(d,forza=.8,vicino=.02,no=None):
     """alla chiusura di t: giorno in salita con volume sopra il piu' alto dei volumi in calo delle 10 sedute prima, sopra la media a 10 dopo averla toccata o vicino, sopra 50 e 200, forte"""
     T,rs,_,_=tendenza(d,no); m50,m200=[pd.DataFrame(d.k).rolling(n,min_periods=int(n*.8)).mean().to_numpy() for n in(50,200)]; f=d.fondo if no is None else d.fondo&~no
     with np.errstate(all='ignore'): ch=d.k/sh(d.k)-1; mV=sh(pd.DataFrame(np.where(ch<0,d.V,0.)).rolling(10,min_periods=8).max().to_numpy()); return f&(ch>0)&(d.V>mV)&(d.k>d.m[10])&((d.l<=d.m[10])|(d.k/d.m[10]-1<=vicino))&(d.k>m50)&(d.k>m200)&(rs>=forza)&(d.med>=2e6)&(d.G>=5),m50
-def prova_accumulo(d,S,m50,da,a,modo='chiusura',stop=.07,seme=4):
+def prova_accumulo(d,S,m50,da,a,modo='chiusura',stop=.07,seme=4,minimo=.3):
     """modo: 'chiusura' lo stesso giorno, 'dopo' all'apertura dopo, 'caso' stesso titolo 30-120 sedute dopo"""
     X=[]; lib=np.full(len(d.s),-1); rg=np.random.default_rng(seme); i0,i1=np.searchsorted(d.g,da),min(np.searchsorted(d.g,a,'right'),len(d.g)-1); Mx=d.m[10]
     for t in range(i0,i1):
         for z in np.flatnonzero(S[t]):
             if lib[z]>=t: continue
-            e=d.k[t,z]; tt=t; sd=min(max(1-d.l[t,z]*.999/e,.3*d.A[t,z]),stop)
+            e=d.k[t,z]; tt=t; sd=min(max(1-d.l[t,z]*.999/e,minimo*d.A[t,z]),stop)
             if modo!='chiusura':
                 tt=t+1 if modo=='dopo' else t+int(rg.integers(30,120))
                 if tt>=i1 or not d.o[tt,z]>0: continue

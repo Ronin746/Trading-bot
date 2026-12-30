@@ -52,3 +52,28 @@ A pari rischio, 2021 - 29/12/2026:
 **Limiti:** il segnale dei fondi chiusi era gia' stato visto sul 2021-26 in altre forme (non questa); prezzo di chiusura e prestito sono stime; i venduti da soli non guadagnano, servono a togliere il mercato; Yahoo non ha i fondi spariti. Mancano 60 sedute vere, circa 45 operazioni.
 Conto finto `colpi2` dal 30/12/2026. Codice dal vivo contro ricerca, agosto - dicembre 2026, partendo da vuoto: +10,0% contro +13,1%, correlazione 0,90; stesse operazioni quasi ovunque, la differenza viene dalle posizioni che la ricerca aveva gia' aperte.
 Varianti del giro 38, in tutto 6.358. Aperture 18.
+
+## colpi2 coi costi di Interactive Brokers (30/12/2026)
+Commissione fissa 0,005 $ ad azione (minimo 1 $, massimo 1%) sul prezzo vero del giorno, conto da 100.000 $. Mezzo differenziale misurato sulle quotazioni degli ultimi dieci minuti, 1.001 casi del 2016-21: fondi chiusi mediana 7,9 punti base, media 10,5; SPY 0,2, QQQ 0,3, IEF 0,5. Prima si contavano 20 punti base per i fondi e 2 per gli ETF, commissione compresa.
+
+| 2021-26 | l'anno | calo massimo |
+|---|---|---|
+| com'era | +20,6% | -6,2% |
+| costi veri (mezzo differenziale 10) | +23,0% | -5,7% |
+| costi veri, senza interessi sull'incasso dei corti e cassa al tasso meno 0,5% | +20,7% | -6,7% |
+| lo stesso con differenziale doppio | +18,1% | -7,3% |
+| conto da 10.000 $, prima degli interessi | +21,1% | -6,0% |
+
+Cambia poco: i costi scendono, gli interessi si portano via il vantaggio. Il prestito dei corti resta stimato. Attenzione per chi e' un cliente al dettaglio in Europa: gli ETF USA non si possono comprare senza il documento KID, quindi SPY, QQQ, TLT e IEF vanno sostituiti con micro future, CFD o ETF europei; per i fondi chiusi USA la pagina del broker non dice nulla e probabilmente vale lo stesso divieto.
+Nessuna regola scartata rinasce coi costi veri: la piu' vicina, i minimi sugli ETF di paese, nel 2012-20 resta a zero anche a 3 punti base.
+
+## Senza fondi chiusi e con strumenti aperti a un cliente al dettaglio in Europa
+Solo le tre regole su indici e Treasury, rischio 2% per operazione (costi letti sulle pagine del broker: micro future 0,25 $ a contratto piu' borsa, CFD azionari 0,005 $ ad azione, CFD sull'S&P 0,005%; finanziamento dei CFD a tasso piu' 1,5% e un altro 1% per i clienti al dettaglio, su lunghi e corti; futures: 1 punto base per lato e 0,2% l'anno di costo implicito).
+
+| | 2004-20 l'anno / calo | 2021-26 l'anno / calo | t di alfa 2021-26 |
+|---|---|---|---|
+| ETF USA, costi veri | +16,3% / -13,7% | +18,1% / -9,0% | 3,2 |
+| futures | +15,7% / -13,8% | +17,5% / -9,0% | 3,1 |
+| CFD | +13,5% / -14,2% | +15,6% / -9,3% | 2,6 |
+
+Circa 5 operazioni al mese. Le posizioni sui Treasury arrivano a 4-5 volte il capitale, quindi coi futures serve un conto intorno ai 100.000 $ (un contratto a 10 anni vale circa 110.000 $); sotto, solo CFD o quantita' arrotondate. Nessuna scelta nuova: stesse regole gia' guardate sul 2021-26.

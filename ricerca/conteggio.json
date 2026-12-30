@@ -203,6 +203,36 @@
    "giro": "25",
    "varianti": 44,
    "cosa": "scatto e volume d accumulo 12, accumulo fuori USA 16, conto mondiale 16"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "26",
+   "varianti": 11,
+   "cosa": "riprese comprate il giorno stesso: medie, volume record, minimo ripreso"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "27",
+   "varianti": 12,
+   "cosa": "USA 1991-2003, stesse regole di tendenza"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "28",
+   "varianti": 16,
+   "cosa": "vicini del volume d accumulo, 2004-20"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "29",
+   "varianti": 17,
+   "cosa": "titoli in tendenza con gli usciti dal listino, 2017-21"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "30",
+   "varianti": 18,
+   "cosa": "colpi2 con i costi del broker, futures e CFD"
   }
  ]
 }

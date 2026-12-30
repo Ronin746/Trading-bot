@@ -49,3 +49,17 @@ Giorno in salita col volume sopra il piu' alto dei volumi in calo delle 10 sedut
 
 ## Altre provate e scartate, 2004-20
 Tazza e base piatta con incasso al 20%: 0,30 R ma il caso fa 0,25. Bandiera dopo un raddoppio: 0,02. Scatto del 4%: -0,07. Ripresa delle medie a 10 e 20 il giorno stesso: 0,14, t 2,0. Rottura larga su ETF: 0,14, t 1,6; al ribasso perde.
+
+### Risultato con gli usciti: nessuna passa, il 2022-26 resta chiuso
+8.762 titoli, 2017-21, costi del broker compresi. Ultima colonna: stesse regole, 2017-20, coi soli titoli ancora in borsa.
+
+| | operazioni | R | t | a caso | R coi soli superstiti |
+|---|---|---|---|---|---|
+| contrazioni, 10% piu' forte | 1.219 | 0,13 | 1,8 | -0,06 | 0,40 |
+| contrazioni, 30% piu' forte | 4.197 | 0,06 | 1,2 | -0,02 | 0,20 |
+| accumulo, 20% piu' forte | 13.069 | -0,02 | -0,2 | -0,12 | 0,32 |
+| accumulo, 10% piu' forte | 6.201 | 0,05 | 0,5 | -0,05 | 0,48 |
+| rottura larga | 3.955 | 0,05 | 0,8 | 0,04 | 0,36 |
+| rottura stretta | 1.226 | 0,01 | 0,2 | | 0,17 |
+
+Gran parte del guadagno visto sul 2004-20 veniva dal guardare solo titoli ancora quotati. Da qui in poi una regola sui titoli forti si giudica soltanto con gli usciti dentro. Le contrazioni battono ancora il caso, ma guadagnano solo nel 2017 e nel 2020.
