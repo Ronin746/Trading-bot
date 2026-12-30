@@ -1,0 +1,92 @@
+name: Prove sulle azioni a 1 minuto
+
+# Solo a mano. Repo pubblico: registri, file allegati e copie salvate sono pubblici, quindi le barre restano sul disco temporaneo della macchina,
+# che sparisce a fine giro; escono solo conteggi e statistiche. Le chiavi arrivano solo ai due passi che scaricano.
+on:
+  workflow_dispatch:
+    inputs:
+      passo:
+        description: "assaggio: 20 titoli per capire i dati. prove: scarica il 2016-21 e prova le catene. chiusi: anche il 2022-26, solo dopo che una regola e' passata"
+        type: choice
+        options: [assaggio, prove, chiusi]
+        default: assaggio
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azioni
+  cancel-in-progress: false
+
+jobs:
+  scarica-e-prova:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PASSO: ${{ inputs.passo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -q -r bot/requisiti.txt
+      - name: Cartella temporanea e permesso per gli anni chiusi
+        run: |
+          echo "BARRE=$RUNNER_TEMP/barre" >> "$GITHUB_ENV"; mkdir -p "$RUNNER_TEMP/barre/risultati"
+          if [ "$PASSO" != assaggio ] && [ ! -f ricerca/alpaca/prova_catene.py ]; then echo "::error::le prove delle catene non sono ancora scritte"; exit 1; fi
+          if [ "$PASSO" = chiusi ] && [ ! -f ricerca/alpaca/APERTURA.md ]; then echo "::error::gli anni 2022-26 si aprono solo quando APERTURA.md dice quale regola e' passata"; exit 1; fi
+      - name: Scarica (assaggio, oppure barre giornaliere)
+        env:
+          APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: |
+          if [ -z "$APCA_API_KEY_ID" ] || [ -z "$APCA_API_SECRET_KEY" ]; then echo "::error::mancano le chiavi ALPACA_KEY_ID e ALPACA_SECRET_KEY nei segreti del repo"; exit 1; fi
+          if [ "$PASSO" = assaggio ]; then python ricerca/alpaca/scarica_alpaca.py assaggio "$BARRE"; else python ricerca/alpaca/scarica_alpaca.py giornaliere "$BARRE"; fi
+      - name: Scegli i titoli di ogni giorno
+        if: inputs.passo != 'assaggio'
+        run: python ricerca/alpaca/scarica_alpaca.py scelte "$BARRE"
+      - name: Scarica i minuti dei titoli scelti
+        if: inputs.passo != 'assaggio'
+        env:
+          APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python ricerca/alpaca/scarica_alpaca.py minuti "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
+      - name: Prova le catene
+        if: inputs.passo != 'assaggio'
+        run: python ricerca/alpaca/prova_catene.py "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
+      - name: Controlla che escano solo statistiche
+        run: |
+          cd "$BARRE/risultati"; ls -l
+          if find . -type f ! -name '*.json' ! -name '*.md' | grep -q .; then echo "::error::file inatteso nei risultati"; exit 1; fi
+          if [ "$(du -sk . | cut -f1)" -gt 300 ]; then echo "::error::risultati troppo grandi per essere solo statistiche"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: risultati
+          path: ${{ runner.temp }}/barre/risultati
+          retention-days: 5
+      - name: Butta le barre
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/barre"
+
+  salva:
+    needs: scarica-e-prova
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: risultati
+          path: ricerca/alpaca/risultati
+      - env:
+          PASSO: ${{ inputs.passo }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ricerca/alpaca/risultati; if git diff --cached --quiet; then echo "Niente di nuovo."; exit 0; fi
+          git commit -q -m "prove sulle azioni, $PASSO"
+          for i in 1 2 3 4; do git push && exit 0; sleep $((i * 5)); git pull --rebase --quiet; done; exit 1
