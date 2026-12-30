@@ -33,11 +33,16 @@ def moneta(s,m0,m1):
             t=int(riga[0]); t=t//1000 if t>10**14 else t; R.append((t//H,*map(float,riga[1:5]),float(riga[7])))
     return s,np.array(R)
 if __name__=='__main__':
-    dove,fase=sys.argv[1:3]; m0,m1=('2017-08','2021-12') if fase=='aperti' else ('2017-08','2026-11')
+    dove,fase=sys.argv[1:3]; m0,m1=('2017-08','2021-12') if fase=='aperti' else ('2021-06','2026-11')
     if fase!='aperti' and not os.path.exists('ricerca/crypto/APERTURA.md'): raise SystemExit('anni chiusi')
     nomi=[p.split('/')[-2] for p in elenca(BASE,True)]; nomi=[n for n in nomi if n.endswith('USDT') and not FUORI.search(n) and n not in STABILI]; print(len(nomi),'coppie nell\'archivio')
     with cf.ThreadPoolExecutor(6) as ex: D=dict(ex.map(lambda s:moneta(s,m0,m1),nomi))
-    D={k:v for k,v in D.items() if len(v)>24*60}; g0=min(int(v[0,0]) for v in D.values()); g0-=g0%24; g1=max(int(v[-1,0]) for v in D.values())+1; T=g1-g0; T+=-T%24; nn=sorted(D); X=np.full((5,T,len(nn)),np.nan,'f4')
+    E={}
+    for k,v in D.items():       # sigla sospesa oltre 3 giorni, o ripartita a un prezzo oltre 4 volte diverso: e' un'altra storia, colonna a parte
+        if not len(v): continue
+        v=v[np.argsort(v[:,0])]; v=v[np.r_[True,np.diff(v[:,0])>0]]; dt_=np.diff(v[:,0]); s=np.abs(np.log(v[1:,1]/v[:-1,4])); tagli=np.flatnonzero((dt_>72)|((dt_>1)&(s>np.log(4))))+1
+        for i,z in enumerate(np.split(v,tagli)): E[k if i==0 else f'{k}#{i+1}']=z
+    D={k:v for k,v in E.items() if len(v)>24*60}; g0=min(int(v[0,0]) for v in D.values()); g0-=g0%24; g1=max(int(v[-1,0]) for v in D.values())+1; T=g1-g0; T+=-T%24; nn=sorted(D); X=np.full((5,T,len(nn)),np.nan,'f4')
     for j,n in enumerate(nn):
         i=D[n][:,0].astype(int)-g0; X[:,i,j]=D[n][:,1:].T
     np.save(f'{dove}/crypto.npy',X); np.savez(f'{dove}/crypto_nomi.npz',nomi=np.array(nn),g0=g0); print(len(nn),'coppie con almeno 60 giorni,',T//24,'giorni,',sum(1 for j in range(len(nn)) if np.isnan(X[3,-240:,j]).all()),'non piu\' scambiate alla fine')

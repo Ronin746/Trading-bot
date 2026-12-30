@@ -1,0 +1,5 @@
+# Apertura del 2022-26, scritta prima di guardarlo (30 dicembre 2026)
+**Regola, congelata:** rottura del massimo (minimo) di 20 giorni, controllata ogni ora, sulle 50 coppie piu' scambiate; lunghi solo con Bitcoin sopra la media a 50 giorni, corti solo sotto; stop 1,5 escursioni; uscita alla chiusura oraria oltre il minimo (massimo) di 10 giorni; rischio 0,75% a operazione, tetto 15%, dieci posizioni; quota regolata sulla volatilita' dei 60 giorni prima, obiettivo 15%; costi come nelle regole, finanziamento pagato da tutti e due i lati.
+**E' la diciannovesima apertura di anni tenuti da parte.** Conta una prova sola, la base. Solo lunghi e solo corti si guardano per capire, non per scegliere.
+**Porta:** t dell'extra su Bitcoin almeno 2,56; guadagno positivo a costi doppi; positivo nelle due meta' (fino a giugno 2024, e dopo).
+Se non passa, la regola si scarta e questi anni restano visti.

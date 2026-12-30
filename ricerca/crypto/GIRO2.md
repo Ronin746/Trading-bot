@@ -16,3 +16,7 @@ La base con un controllo al giorno **non passa** (t 1,74; senza le 10 operazioni
 
 ## Terzo giro, scritto prima dei numeri
 Una variante su undici che passa puo' essere fortuna. Quindi la versione oraria deve superare da sola le stesse condizioni, con le stesse soglie: vicini orari (10/5, 30/15, 40/20, 55/20, Bitcoin a 30 e a 100, prime 20) tutti con t almeno 2,3 e due meta' positive; solo lunghi t almeno 2; meglio di 9 estrazioni a caso su 10. In piu': ingresso ritardato di un'ora (t almeno 2,3), perche' un vantaggio che vive solo nel primo minuto non si puo' prendere. Nove prove in piu'. Se una condizione manca, il 2022-26 resta chiuso.
+
+## Esito del terzo giro
+Tutte le condizioni reggono sul 2017-21: base oraria t 3,46; vicini tra 2,91 e 3,88 con le due meta' positive; solo lunghi 2,47; con un'ora di ritardo 3,56; Sharpe 1,91 contro 0,86-1,44 a caso.
+Prima di aprire: le sigle sospese e ripartite (per esempio una moneta fallita e rinata con lo stesso nome) ora contano come monete nuove. Il terzo giro si rifa' con questa correzione; se la base resta sopra 3,4 si apre.

@@ -1,7 +1,10 @@
 import json, sys, numpy as np, pandas as pd
 def prepara(dove):
     global O,H,L,C,V,T,N,ore,nomi,ok,rk,adr,sig,rv,giorno,btc,sopra50,b50,dow,hh,ll,F,hod
-    X=np.load(f'{dove}/crypto.npy'); z=np.load(f'{dove}/crypto_nomi.npz'); nomi=list(z['nomi']); O,H,L,C,V=X; T,N=C.shape; ore=pd.to_datetime((int(z['g0'])+np.arange(T))*3600,unit='s'); hod=ore.hour.to_numpy(); dow=ore.dayofweek.to_numpy()
+    X=np.load(f'{dove}/crypto.npy'); z=np.load(f'{dove}/crypto_nomi.npz'); nomi=list(z['nomi'])
+    if X.shape[2]>300:      # tante monete: si tengono solo quelle che almeno un'ora stanno tra le 50 (i posti in classifica non cambiano)
+        k=pd.DataFrame(X[4]).fillna(0).rolling(720,min_periods=720).mean().to_numpy('f4'); k=np.where((np.cumsum(np.isfinite(X[3]),0)>=1440)&np.isfinite(X[3])&(k>0),-k,np.nan); k=(pd.DataFrame(k).rank(axis=1)<=50).any().to_numpy(); X=X[:,:,k]; nomi=[n for n,b in zip(nomi,k) if b]
+    O,H,L,C,V=X; T,N=C.shape; ore=pd.to_datetime((int(z['g0'])+np.arange(T))*3600,unit='s'); hod=ore.hour.to_numpy(); dow=ore.dayofweek.to_numpy()
     F=pd.DataFrame(C).ffill(limit=24); v=pd.DataFrame(V).fillna(0); R=lambda a,n:pd.DataFrame(a).rolling(n,min_periods=int(n*.8))
     hh=lambda n:R(H,n).max().to_numpy(); ll=lambda n:R(L,n).min().to_numpy()
     dv=v.rolling(720,min_periods=720).mean().to_numpy(); eta=np.cumsum(np.isfinite(C),0); dv=np.where((eta>=1440)&np.isfinite(C)&(dv>0),dv,np.nan); rk=pd.DataFrame(-dv).rank(axis=1).to_numpy(); ok=rk<=50
