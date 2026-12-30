@@ -5,8 +5,8 @@ on:
     inputs:
       quale:
         type: choice
-        options: [seconda, prima]
-        default: seconda
+        options: [terza, seconda, prima]
+        default: terza
 permissions:
   contents: write
 concurrency:

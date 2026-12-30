@@ -79,7 +79,7 @@ def riprese(d,no,A,B):
     return pk
 def aste(d,no,A,B):
     AS=asta(d.h,d.l,d.k,35,40); h5=pd.DataFrame(d.h).rolling(5,min_periods=3).max().to_numpy()
-    def ph(su=1.9,n0=10,n1=25,giu=.25,liv="cima",stop=.08,media=20,spost=0,dv=2e6):
+    def ph(su=1.9,n0=10,n1=25,giu=.25,liv="cima",stop=.08,media=20,spost=0,dv=2e6,insegue=.05,verde=False,ott=False):
         with np.errstate(all='ignore'): S=(AS[1]>=su)&(AS[0]>=n0)&(AS[0]<=n1)&(AS[2]<=giu)&(d.med>=dv)&(d.G>=1)&~no&(d.eta>=60)
         lv=AS[3] if liv=='cima' else h5; X=[]; lib=np.full(len(d.s),-1); rg=np.random.default_rng(spost+2); i0,i1=np.searchsorted(d.g,A),min(np.searchsorted(d.g,B,"right"),len(d.g)-1); M=d.m[media]
         for t in range(i0,i1):
@@ -87,12 +87,12 @@ def aste(d,no,A,B):
                 v=lv[t-1,z]
                 if lib[z]>=t or not d.h[t,z]>v: continue
                 e=max(d.o[t,z],v); tt=t
-                if e/v>1.05: continue
+                if e/v>1+insegue or (verde and not d.verde[t-1]): continue
                 if spost:
                     tt=t+int(rg.integers(30,120))
                     if tt>=i1 or not d.o[tt,z]>0: continue
                     e=d.o[tt,z]
-                P=e*(1-stop); y=(-stop,0,1.) if d.l[tt,z]<=P else r.porta(d.o,d.h,d.l,d.k,M,tt,z,e,P,1,4,0.,False,1,250,True)
+                P=e*(1-stop); y=(-stop,0,1.) if (d.k if ott else d.l)[tt,z]<=P else r.porta(d.o,d.h,d.l,d.k,M,tt,z,e,P,1,4,0.,False,1,250,True)
                 if not spost: lib[z]=tt+y[1]
                 X.append((d.g[tt],z,tt,e*d.G[tt,z]/d.k[tt,z],stop,y[0],max(y[1],1),1.,float(r.MEZZO(d.med[t-1,z]))))
         x=pd.DataFrame(X,columns='g z t e d lordo h res mezzo'.split()); return x

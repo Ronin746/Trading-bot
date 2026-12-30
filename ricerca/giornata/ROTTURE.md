@@ -91,3 +91,6 @@ I gap restano **non giudicati**: sono stati provati solo come gap con volume alt
 ## Due regole nuove per tutte le prove (30/12)
 1. Le regole sui titoli forti si scelgono solo su dati che contengono anche i titoli usciti dal listino. I dati coi soli superstiti servono a controllare le definizioni e il codice, mai a scegliere.
 2. Per ogni candidato si mostra la somma dei guadagni in R e quanto ne viene dalle 10 operazioni migliori (`somma` e `dieci` nelle tabelle). Se senza le 10 migliori la somma va sotto zero, va detto accanto al risultato.
+
+## Terza prova con gli usciti (scritta prima, `stadi.py`, `tendenza_usciti.py` terza)
+Tre idee, regole fissate prima, scelte solo qui sul 2017-21 con gli usciti. 1) Base lunga a settimane: media a 30 settimane piatta o in salita, chiusura settimanale sopra il massimo di 30 settimane con volume doppio delle 4 prima, forza sull'indice, stop sotto le ultime 4 settimane; anche con ordine in giornata e al ritorno. 2) Prezzo medio ancorato all'ultima notizia, al massimo e al minimo di 60 sedute: lo tocca, ci chiude sopra, si compra sopra il massimo di ieri. 3) Bandiera dopo +90% in 40 sedute, stop 5%, non oltre il 2% sopra la cima. Ognuna ha i vicini e il caso. "Ottimista" conta lo stop del giorno d'ingresso solo se la chiusura e' sotto: il vero sta in mezzo.

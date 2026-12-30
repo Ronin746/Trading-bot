@@ -32,6 +32,20 @@ def seconda(d,no,da,a,meta):
     for c,n in zip('PXB',('perno dopo lo scivolo','ripresa della 10','rottura di una pausa')):
         for v,k in((' base',{}),(' uscita sulla 10',dict(veloce=True)),(' con volume triplo',dict(sbuffo=True)),(' a caso',dict(spost=1))): su(n+v,pk(c,**k))
     ph=rp.aste(d,no,da,a); su('bandiera dopo un raddoppio',ph()); su('bandiera a caso',ph(spost=1)); return R
+def terza(d,no,da,a,meta):
+    import riprese as rp, stadi as st; R=[]; v2=(lambda x:x>pd.Series(x).rolling(200,min_periods=150).mean().to_numpy())(d.k[:,list(d.s).index('SPY')])
+    def su(nome,x):
+        if len(x)<20: R.append(dict(regola=nome,n=len(x))); return
+        y=r.misura(d,x); q=r.riga(y,nome,mezzo=meta); q['anno']=y.groupby(y.g.str[:4]).R.mean().round(2).to_dict()
+        for n,v in(('conto',None),('conto_spy200',v2)): q[n]=r.conto(d,y,da,a,verde=v)
+        R.append(q); print(json.dumps(q),flush=True)
+    w=st.settimane(d,no,da,a)
+    for n,k in (('base lunga a settimane, chiusura con volume',{}),('base lunga, ordine in giornata',dict(modo='A')),('base lunga, al ritorno',dict(modo='C')),('base lunga senza volume',dict(volume=False)),('base lunga senza resistenza sopra',dict(libero=True)),('base lunga, uscita sotto le 10 settimane',dict(veloce=True)),('base lunga a caso',dict(spost=1))): su(n,w(**k))
+    q=st.ancorati(d,no,da,a)
+    for n,k in (('medio ancorato alla notizia',{}),('medio ancorato al massimo',dict(c='H')),('medio ancorato al minimo',dict(c='L')),('sopra tutti e tre',dict(c='tutti')),('notizia, uscita sulla 20',dict(media_=20)),('notizia, senza terzo',dict(terzo=0.)),('notizia, giorno d ingresso ottimista',dict(ott=True)),('massimo, ottimista',dict(c='H',ott=True)),('minimo, ottimista',dict(c='L',ott=True)),('notizia a caso',dict(spost=1))): su(n,q(**k))
+    ph=rp.aste(d,no,da,a)
+    for n,k in (('bandiera stop 5%',{}),('bandiera stop 5%, asta 70%',dict(su=1.7)),('bandiera stop 5%, uscita sulla 10',dict(media=10)),('bandiera stop 5%, mercato verde',dict(verde=True)),('bandiera stop 5%, ottimista',dict(ott=True)),('bandiera stop 5% a caso',dict(spost=1))): su(n,ph(stop=.05,insegue=.02,**k))
+    return R
 if __name__=='__main__':
-    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti'}[quale]
-    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=(tutto if quale=='prima' else seconda)(d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)
+    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti','terza':'stadi_usciti'}[quale]
+    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=dict(prima=tutto,seconda=seconda,terza=terza)[quale](d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)
