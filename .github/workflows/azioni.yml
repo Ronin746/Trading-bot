@@ -45,10 +45,10 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: |
           if [ -z "$APCA_API_KEY_ID" ] || [ -z "$APCA_API_SECRET_KEY" ]; then echo "::error::mancano le chiavi ALPACA_KEY_ID e ALPACA_SECRET_KEY nei segreti del repo"; exit 1; fi
-          if [ "$PASSO" = assaggio ]; then python ricerca/alpaca/scarica_alpaca.py assaggio "$BARRE"; else python ricerca/alpaca/scarica_alpaca.py giornaliere "$BARRE"; fi
+          if [ "$PASSO" = assaggio ]; then python ricerca/alpaca/scarica_alpaca.py assaggio "$BARRE"; else python ricerca/alpaca/scarica_alpaca.py giornaliere "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"; fi
       - name: Scegli i titoli di ogni giorno
         if: inputs.passo != 'assaggio'
-        run: python ricerca/alpaca/scarica_alpaca.py scelte "$BARRE"
+        run: python ricerca/alpaca/scarica_alpaca.py scelte "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
       - name: Scarica i minuti dei titoli scelti
         if: inputs.passo != 'assaggio'
         env:

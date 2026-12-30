@@ -89,6 +89,12 @@
    "giro": 8,
    "varianti": 38,
    "cosa": "altri tipi di operazione da unire a colpi: paesi, valute, scadenze, inizio mese, settori, credito, crypto (niente); fondi chiusi uno per uno (entra). Dettaglio in GIRO8.md"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 9,
+   "varianti": 13,
+   "cosa": "regole concatenate su barre giornaliere di azioni, con ogni anello tolto a turno: nessuna passa. Dettaglio in GIRO9.md"
   }
  ]
 }

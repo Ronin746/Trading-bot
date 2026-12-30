@@ -38,3 +38,10 @@ Specchio al ribasso (A-) con gli stessi numeri.
 
 ## Varianti ammesse
 Una sola per catena, da provare dopo la base: A e B con uscita sempre alle 15:55; C con uscita alla chiusura successiva; D con stop a mezza escursione; E solo sul lato lungo; F senza lo stop in giornata, visto in chiusura. Totale: 7 basi, 6 varianti, circa 24 versioni meno un anello: **37 prove**. Niente griglie.
+
+## Precisazioni scritte prima di scaricare il 2016-21 (30/12/2026)
+- Le prove sono **36**: 6 catene piu' lo specchio al ribasso di A, le versioni meno un anello che si possono fare sui titoli scelti, 6 varianti. La variante di F diventa lo stop a due escursioni invece di una. Dopo il primo giorno stop e uscite si guardano sulle barre giornaliere.
+- **Elenco dei titoli:** quello di Alpaca non contiene quasi nessun titolo uscito. Si chiedono quindi tutte le sigle possibili fino a 4 lettere, con la sigla che avevano quel giorno (niente legame coi nomi nuovi). Le sigle di 5 lettere uscite dal listino possono mancare.
+- **Sigle riusate da un'altra azienda:** la serie riparte da zero dopo piu' di 3 sedute mancanti o un salto oltre 2,5 volte; un titolo si puo' scegliere solo dopo 65 sedute di fila della stessa serie.
+- Si contano e si pubblicano le scelte rimaste senza barre a 1 minuto.
+- Collaudo su prezzi inventati a caso: le catene perdono circa i costi, nessuna guadagna, quindi il programma non guarda avanti.
