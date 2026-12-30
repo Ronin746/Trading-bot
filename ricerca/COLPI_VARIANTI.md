@@ -21,3 +21,11 @@ Oro, argento, rame, petrolio, gas, panieri di materie prime e agricole; euro, st
 Entra solo chi ha t sopra 2 nel 2004-20, due meta' positive, batte gli ingressi a caso e alza lo Sharpe di `colpi` a pari rischio. Bitcoin dal 2015, Ether dal 2018, divisi a meta' fino al 2020.
 **Gia' provati e non rifatti:** 27 indici esteri, paesi, settori, credito (niente dopo i costi), IWM e DIA, altri bond a fine mese (stessa operazione di IEF).
 Per ogni strumento si dice se un cliente al dettaglio in Italia puo' negoziarlo.
+
+# Le stesse quattro domande sugli altri metodi a operazioni singole (scritto prima dei numeri, 31/12/2026)
+Tre metodi, nell'ordine: **S** base stretta con svolta in giornata (`BASE_STRETTA.md`, conto `stretta`); **C** contrazioni sul 10% piu' forte (`ROTTURE.md`); **P** ritracciamenti di titoli forti comprati vicino alla chiusura (conto `pullback_sera`: tra il 3% piu' forte a 21, 63 o 126 sedute, sopra la 50 e la 200, tornati sulla media a 21, comprati il giorno dopo a fine seduta, stop un'escursione, un terzo a 3 volte il rischio, resto sotto la 50; solo con SPY sopra la 200 e piu' di meta' dei titoli sopra la 50).
+Si giudica solo coi titoli usciti dal listino, 2017-21 (S dal 2016), meta' a meta' 2019 (S a fine 2018). Costi del broker.
+**Uscite, un cambio alla volta dalla versione di oggi.** Quanto e quando: niente prima; un terzo a 2, 3 e 5 volte il rischio; meta' a 3; tutto a 3. Media che segue: 10, 20, 50; al suo posto uno stop 3 escursioni sotto la chiusura piu' alta. Tenuta massima: 10, 20, 40, 60, 120 sedute.
+**Altre barre.** S con la svolta su barre di 15 e 30 minuti (medie 6 e 20 di quelle barre). C e P su barre settimanali, 2004-20, solo per vedere se c'e' qualcosa: titoli di oggi, quindi non basta per scegliere.
+**Altri strumenti.** S sugli ETF piu' scambiati (escursione almeno 1,2%). C e P su ETF, future e crypto, barre di un giorno.
+**Soglia.** Le versioni sono molte e parenti: circa 14 per metodo sulle uscite, una sessantina in tutto. Serve t di almeno 3,6 invece di 3,4, due meta' positive, costi doppi positivi, meglio del caso, e la somma ancora positiva senza le 10 operazioni migliori. Una versione che migliora quella di oggi senza passare si dice, e al massimo va in un conto osservato.
