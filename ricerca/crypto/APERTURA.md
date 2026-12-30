@@ -4,3 +4,4 @@
 **Porta:** t dell'extra su Bitcoin almeno 2,56; guadagno positivo a costi doppi; positivo nelle due meta' (fino a giugno 2024, e dopo).
 Se non passa, la regola si scarta e questi anni restano visti.
 Il primo lancio si e' fermato per un errore di calcolo prima di stampare qualsiasi risultato (30 dicembre, 16:59 UTC): regola e porta restano quelle.
+Anche il secondo lancio (17:24 UTC) si e' fermato prima di stampare risultati: la data di meta' periodo era sbagliata nel controllo a costi doppi. Programma provato fino in fondo su prezzi a caso, poi rilanciato.

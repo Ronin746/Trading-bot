@@ -26,13 +26,13 @@ if __name__=='__main__':
     for n,k in G.items():
         q=regola(**k)
         if fase=='chiusi': q['seg'][:i0]=0
-        a=misura(n,q,taglio='2020-01-01' if fase!='chiusi' else '2024-07-01'); a['anno_costi_doppi']=misura(n,q,2.)['anno']
+        tg='2020-01-01' if fase!='chiusi' else '2024-07-01'; a=misura(n,q,taglio=tg); a['anno_costi_doppi']=misura(n,q,2.,tg)['anno']
         if n=='base':
             c=[]
             for s in range(10):
                 g=np.random.default_rng(s); w=q['seg']; z=np.zeros_like(w)
                 for t in np.flatnonzero((w!=0).any(1)): U=np.flatnonzero(p.ok[t]); j=g.permutation(U)[:(w[t]!=0).sum()]; z[t,j]=g.choice([-1,1],len(j))
-                c.append(misura('caso',q|dict(seg=z))['sharpe'])
+                c.append(misura('caso',q|dict(seg=z),taglio=tg)['sharpe'])
             a['sharpe_a_caso']=sorted(c)
         out.append(a); print(json.dumps({x:v for x,v in a.items() if x!='serie'},ensure_ascii=False),flush=True)
     b=pd.Series(np.asarray(p.F)[23::24,p.btc],p.ore[23::24]); b=b['2021-12-31':] if fase=='chiusi' else b.dropna()
