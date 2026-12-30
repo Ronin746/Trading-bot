@@ -7,7 +7,7 @@ on:
       passo:
         description: "aperti: agosto 2017 - dicembre 2021. chiusi: fino a oggi, solo dopo che una regola e' passata"
         type: choice
-        options: [aperti, chiusi]
+        options: [aperti, chiusi, insiemi]
         default: aperti
 
 permissions:
@@ -36,8 +36,12 @@ jobs:
       - run: |
           echo "BARRE=$RUNNER_TEMP/barre" >> "$GITHUB_ENV"; mkdir -p "$RUNNER_TEMP/barre/risultati"
       - name: Scarica
-        run: python ricerca/crypto/scarica_crypto.py "$BARRE" "$PASSO"
+        run: python ricerca/crypto/scarica_crypto.py "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
+      - name: Serie per gli insiemi
+        if: inputs.passo == 'insiemi'
+        run: python -W ignore ricerca/insiemi/serie.py "$BARRE"
       - name: Prova le regole
+        if: inputs.passo != 'insiemi'
         run: python -W ignore ricerca/crypto/prova_crypto.py "$BARRE" "$PASSO"
       - name: Controlla che escano solo statistiche
         run: |
