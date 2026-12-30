@@ -27,3 +27,28 @@ Le coppie del giro 7 obbligavano a entrare e uscire insieme. Qui ogni fondo e' u
 2004-20: provati 5, 6, 7 e 15 per lato, tutti con t sopra 6; con costi 0,30% e prestito doppio t 4,2-4,4 (15 per lato: 2,9); con un giorno di ritardo t 4,0. Sei e' il numero che sta nel tetto, non il migliore.
 **Insieme `colpi2`:** meta' del rischio ai colpi su indici e Treasury (1,4% a operazione invece di 2%), meta' ai fondi (8,5% del capitale a fondo), cosi' il rischio totale resta quello di `colpi` (volatilita' circa 9,7%).
 **Apertura 18, soglia t 2,54** di alfa su SPY per l'insieme; deve anche battere `colpi` come Sharpe e come calo.
+
+**Regola finale di k, bloccata:** stop di emergenza a -15% (a -10% toglie, 1,40 di Sharpe contro 1,55-1,71; per i ritorni alla media gli stop stretti fanno male; serve solo contro i disastri), un fondo fermato non si riprende per 20 sedute.
+2004-20, `colpi2` contro `colpi` a pari volatilita': +21,9% l'anno contro +14,7%, Sharpe 2,03 contro 1,31, calo -11,9% contro -14,0%, t di alfa 7,5 contro 5,1. Costi 0,30% e prestito doppio: Sharpe 1,64. Correlazione tra i due pezzi: 0. Circa 17 operazioni al mese contro 5.
+Ora si apre il 2021-26 (apertura 18).
+
+### Esito apertura 18: superata, con margine
+A pari rischio, 2021 - 29/12/2026:
+
+| | `colpi2` | `colpi` | SPY |
+|---|---|---|---|
+| rendimento annuo | **+20,6%** | +16,6% | +13,5% |
+| calo peggiore | **-6,2%** | -9,1% | -24,5% |
+| Sharpe | **1,94** | 1,30 | 0,64 |
+| t di alfa su SPY (serve 2,54) | **4,63** | 2,88 | |
+| operazioni al mese | 15 | 5 | |
+| vinte | 61% | 72% | |
+| fattore di guadagno | 1,52 | 1,89 | |
+
+2004-20: +21,9% l'anno, calo -11,9%, 17 operazioni al mese, 60% vinte. Anni 2021-26: +21,7 +22,3 +23,6 +30,9 +8,2 +17,2 (SPY +28,7 -18,2 +26,2 +24,9 +17,7 +9,2). Mese peggiore dal 2021 -2,8%, dal 2004 -9,1%; peggiori 12 mesi dal 2021 +4,1%. Dal 2004 un anno in perdita, il 2011 (-0,7%).
+
+**Provato a romperlo (2021-26):** fondi a 0,25% per lato e prestito x1,5: t 4,0; 0,30% e prestito doppio: t 3,5, +16,5% l'anno; un giorno di ritardo: t 3,8. Solo i fondi: senza i 10 migliori Sharpe 1,12 invece di 1,40; senza un quarto dei fondi a caso tra 0,81 e 1,67; solo fondi sopra 1 M$ al giorno 1,04, sopra 2 M$ 0,78 (il vantaggio sta nei fondi meno scambiati: il sistema regge capitali piccoli, non grandi). Zona di uscita 25% o 50%: 1,16 e 0,98. 110 fondi su 158 in guadagno. Operazione peggiore -38% del fondo (3% del capitale).
+
+**Limiti:** il segnale dei fondi chiusi era gia' stato visto sul 2021-26 in altre forme (non questa); prezzo di chiusura e prestito sono stime; i venduti da soli non guadagnano, servono a togliere il mercato; Yahoo non ha i fondi spariti. Mancano 60 sedute vere, circa 45 operazioni.
+Conto finto `colpi2` dal 30/12/2026. Codice dal vivo contro ricerca, agosto - dicembre 2026, partendo da vuoto: +10,0% contro +13,1%, correlazione 0,90; stesse operazioni quasi ovunque, la differenza viene dalle posizioni che la ricerca aveva gia' aperte.
+Varianti del giro 38, in tutto 6.358. Aperture 18.

@@ -38,6 +38,8 @@ Sistemi diversi, 100.000 $ finti l'uno, che il bot non guarda: `python bot/osser
 
 **Trading: `colpi`.** Tre tipi di operazione, ognuna con entrata, stop e uscita decisi prima e il 2% di rischio: compra SPY e QQQ quando chiudono sui minimi della giornata, va contro chi ha corso prima dei ribilanciamenti di fine mese, compra Treasury negli ultimi giorni del mese. Circa cinque operazioni al mese, tenute in media 3-4 sedute. Sullo storico 2021-26 fa +16,6% l'anno con calo -9,1% (SPY +13,5% e -24,5%), 72% vinte. Il libro delle operazioni e' in `registro/osservati/colpi/libro.csv`, prove e limiti in `ricerca/GIRO7.md`.
 
+**Trading: `colpi2`, il migliore finora.** Le stesse operazioni con meno rischio l'una (1,4%), piu' fondi chiusi: compra i sei piu' a sconto rispetto al loro solito e vende i sei piu' cari, uno per uno, fuori quando lo sconto torna normale o a -15%. Circa quindici operazioni al mese, al massimo 15 posizioni. Sullo storico 2021-26, a pari rischio, +20,6% l'anno con calo -6,2%; con costi e prestito molto peggiori +16,5% (`ricerca/GIRO8.md`).
+
 **Portafogli, solo per confronto.** Il migliore e' `nucleo2`: meta' del rischio all'S&P 500, meta' a tre flussi con cause diverse (fondi chiusi non municipali a sconto contro cari, ribilanciamenti dei fondi misti, Treasury a fine mese). Sullo storico 2021-26 fa +20,9% l'anno con calo -12,7%, contro +13,6% e -24,5% di SPY, col prestito titoli stimato da commissioni vere; con costi peggiori il vantaggio si riduce (`ricerca/GIRO6.md`). Mancano 60 sedute vere.
 
 ## Limiti

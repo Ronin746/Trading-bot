@@ -83,6 +83,12 @@
    "giro": 7,
    "varianti": 156,
    "cosa": "trading: chiusure sui minimi nel mondo, fondi chiusi in operazioni singole e a coppie, rimbalzo azioni con VIX alto, classi della stessa azienda, colpi su indici e Treasury. Dettaglio in GIRO7.md"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 8,
+   "varianti": 38,
+   "cosa": "altri tipi di operazione da unire a colpi: paesi, valute, scadenze, inizio mese, settori, credito, crypto (niente); fondi chiusi uno per uno (entra). Dettaglio in GIRO8.md"
   }
  ]
 }
