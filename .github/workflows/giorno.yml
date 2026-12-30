@@ -9,6 +9,11 @@ on:
     - cron: "23 9 * * 2-6"
     - cron: "23 11 * * 2-6"
   workflow_dispatch:
+    inputs:
+      prova:
+        description: "Prova completa in una cartella a parte, senza salvare niente"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,7 +44,14 @@ jobs:
           path: dati/cinque_minuti
           key: cinque-${{ github.run_id }}
           restore-keys: cinque-
+      - name: Prova
+        if: inputs.prova
+        run: |
+          set -o pipefail
+          python bot/prova_giro.py 5 | tee prova.txt
+          { echo '```'; cat prova.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; rm -f prova.txt
       - name: Giro
+        if: ${{ !inputs.prova }}
         run: |
           set +e
           python bot/esegui.py | tee giro.txt; u=${PIPESTATUS[0]}
@@ -47,5 +59,5 @@ jobs:
           if [ "$u" = 2 ]; then echo "::warning::dati non pronti, riprova al prossimo orario"; exit 0; fi
           exit "$u"
       - name: Salva
-        if: always()
+        if: ${{ always() && !inputs.prova }}
         run: bash .github/salva.sh "giro del $(date -u +%F)"
