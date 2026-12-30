@@ -12,7 +12,7 @@ DATI = os.environ.get("ALPACA_DATI", "https://data.alpaca.markets"); CONTO = os.
 INIZIO, FINE, CHIUSI = "2016-01-04", "2026-12-29", 2022        # dal 2022 i dati vanno in `chiusi/` e non si aprono
 AL_MINUTO = int(os.environ.get("ALPACA_AL_MINUTO", "180")); _ult = [0.0]
 def chiedi(base, via, **q):
-    if (base, via) not in ((DATI, "/v2/stocks/bars"), (CONTO, "/v2/assets")): raise PermissionError("solo barre ed elenco dei titoli")      # niente ordini, niente conto
+    if (base, via) not in ((DATI, "/v2/stocks/bars"), (DATI, "/v2/stocks/quotes"), (DATI, "/v1beta1/news"), (CONTO, "/v2/assets")): raise PermissionError("solo barre, quotazioni, notizie ed elenco dei titoli")      # niente ordini, niente conto
     u = f"{base}{via}?" + urllib.parse.urlencode({k: v for k, v in q.items() if v is not None})
     for n in range(8):
         a = _ult[0] + 60 / AL_MINUTO - time.time()

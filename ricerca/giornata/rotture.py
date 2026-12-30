@@ -1,0 +1,141 @@
+"""Rotture dopo una base, gap su notizia e parabole: segnali sulle barre di un giorno, uscite, costi del broker. Regole e prove in ROTTURE.md"""
+import numpy as np, pandas as pd
+from numba import njit
+def sh(X,k=1): Y=np.full(X.shape,np.nan); Y[k:]=X[:-k]; return Y
+@njit(cache=False,error_model='numpy')
+def basi(H,L,K):
+    """alla chiusura di t: giorni dal massimo delle ultime 63 sedute, mossa prima, minimo della base, minimo e massimo degli ultimi 5, escursione ultimi 5 e prima meta'"""
+    T,N=H.shape; o=np.full((9,T,N),np.nan)
+    for j in range(N):
+        for t in range(70,T):
+            if not K[t,j]==K[t,j]: continue
+            p=-1; m=-1.
+            for i in range(t-62,t+1):
+                if H[i,j]>m: m=H[i,j]; p=i
+            n=t-p; o[0,t,j]=n
+            if n<5 or n>62: continue
+            lo=1e18
+            for i in range(max(0,p-63),p+1):
+                if L[i,j]<lo: lo=L[i,j]
+            b1=1e18; b2=1e18; h5=-1.; r5=0.; c5=0; r1=0.; c1=0
+            for i in range(p+1,t+1):
+                x=L[i,j]
+                if not x>0: continue
+                e=H[i,j]/x-1
+                if i>t-5: b2=min(b2,x); h5=max(h5,H[i,j]); r5+=e; c5+=1
+                else: b1=min(b1,x)
+                if i-p<=max(5,n//2) : r1+=e; c1+=1
+            if c5<4 or c1<3: continue
+            o[1,t,j]=m/lo; o[2,t,j]=min(b1,b2); o[3,t,j]=b2; o[4,t,j]=h5; o[5,t,j]=r5/c5; o[6,t,j]=r1/c1; o[7,t,j]=m; o[8,t,j]=b1
+    return o
+class D: pass
+def prepara(O,H,L,K,G,V,fil):
+    """O,H,L,K corretti (frazionamenti), G prezzo vero, V nella scala di K; fil = simbolo del filtro di mercato"""
+    d=D(); d.g=np.array([str(x)[:10] for x in O.index]); d.s=np.array(O.columns); d.o,d.h,d.l,d.k,d.G,d.V=[x.to_numpy(float) for x in(O,H,L,K,G,V)]; R=lambda X,n,q,m=.8:getattr(pd.DataFrame(X).rolling(n,min_periods=max(2,int(n*m))),q)().to_numpy()
+    d.dv=d.k*d.V; d.med=R(d.dv,20,'median'); d.vm=R(d.V,20,'mean'); d.A=R(d.h/d.l-1,20,'mean'); d.m={n:R(d.k,n,'mean') for n in(10,20,50)}; d.e={n:pd.DataFrame(d.k).ewm(span=n,min_periods=n).mean().to_numpy() for n in(10,20)}
+    c=np.isfinite(d.k); n=np.zeros(c.shape[1]); d.eta=np.zeros(c.shape); buco=np.full(c.shape[1],99); ult=np.full(c.shape[1],np.nan)
+    for t in range(len(c)):
+        with np.errstate(all='ignore'): salto=c[t]&(np.abs(np.log(d.k[t]/ult))>np.log(4))
+        n=np.where(c[t],np.where(buco>3,1,n+1),n); buco=np.where(c[t],0,buco+1); ult=np.where(c[t],d.k[t],ult); d.eta[t]=np.where(buco>3,0,n)
+    d.fondo=(d.med>=2e6)&(d.G>=1)&c&(d.eta>=42); d.ret={n:np.where(d.eta>n,d.k/sh(d.k,n)-1,np.nan) for n in(21,63,126,252)}
+    d.pct={n:pd.DataFrame(np.where(d.fondo,x,np.nan)).rank(axis=1,pct=True).to_numpy() for n,x in d.ret.items()}; j=int(np.flatnonzero(d.s==fil)[0]); a,b=d.m[10][:,j],d.m[20][:,j]
+    d.verde=(a>b)&(a>np.r_[np.nan,a[:-1]])&(b>np.r_[np.nan,b[:-1]]); d.mk=d.k[:,j]; d.b=basi(d.h,d.l,d.k); return d
+def leader(d,q=.98,ult=20,per=(21,63,126)):
+    x=np.zeros(d.k.shape,bool)
+    for n in per: x|=np.nan_to_num(d.pct[n])>=q
+    return pd.DataFrame(x.astype(float)).rolling(ult,min_periods=1).max().to_numpy()>0
+def rottura(d,q=.98,adr=.04,dv=2e6,mossa=1.3,nmin=10,nmax=42,tiene=.5,cresce=True,stringe=True,medie=True,liv='5'):
+    """segnale alla chiusura di t, livello da superare dal giorno dopo"""
+    n,mo,mb,m5,h5,r5,r1,mx,m1=d.b; lo=mx/mo
+    with np.errstate(all='ignore'):
+        s=leader(d,q)&(d.A>=adr)&(d.med>=dv)&(d.G>=1)&(n>=nmin)&(n<=nmax)&(mo>=mossa)&(mb>=mx-tiene*(mx-lo))
+        if cresce: s&=m5>m1
+        if stringe: s&=r5<r1
+        if medie: s&=(d.m[20]>sh(d.m[20],5))&(d.m[10]>=.98*d.m[20])&((np.abs(d.k/d.m[10]-1)<=d.A)|(np.abs(d.k/d.m[20]-1)<=d.A))
+    return s,(h5 if liv=='5' else mx)
+def gap(d,g=.10,fermo=True,dv=1e6):
+    """decisione all'apertura di t: usa di t solo l'apertura"""
+    with np.errstate(all='ignore'):
+        s=(d.o/sh(d.k)-1>=g)&(d.o/sh(d.k)-1<5)&(sh(d.med)>=dv)&(sh(d.G)>=1)&(sh(d.eta)>=42)
+        if fermo: r=np.where(np.isfinite(d.ret[63]),d.ret[63],d.ret[21]); s&=sh(r)<=.30       # i tre mesi prima; un titolo appena quotato, l'ultimo mese
+    return s
+def parabola(d,tipo='grande',su=None,fila=3):
+    """alla chiusura di t"""
+    with np.errstate(all='ignore'):
+        v0=sh(d.med,10); lo=pd.DataFrame(d.l).rolling(10,min_periods=8).min().to_numpy(); r=d.k/lo-1; u=(d.k>sh(d.k)).astype(float); f=pd.DataFrame(u).rolling(fila).sum().to_numpy()>=fila
+        a,b=(5e7,1e15) if tipo=='grande' else (1e6,5e7); su=su or (.5 if tipo=='grande' else 3.); return (v0>=a)&(v0<b)&(r>=su)&f&(d.G>=1)&(d.eta>=60)
+@njit(cache=False,error_model='numpy')
+def porta(O,H,L,K,M,t,z,e,S,lato,np_,q,pari,m_da,fine,chius):
+    """dal giorno dopo l'ingresso (t) in poi. e ingresso, S stop. A np_ sedute vende q alla chiusura se in guadagno e porta lo stop a pari; poi prima chiusura oltre la media M.
+    m_da: seduta da cui conta la media. Rende (guadagno lordo in frazione dell'ingresso, sedute, venduto prima, prezzo parziale, prezzo finale)"""
+    T=len(O); ris=0.; res=1.; pp=np.nan; u=e; h=0; vuoti=0
+    for h in range(1,fine+1):
+        if t+h>=T: break
+        o,a,l,k=O[t+h,z],H[t+h,z],L[t+h,z],K[t+h,z]
+        if not k==k:
+            vuoti+=1
+            if vuoti>5: break
+            continue
+        vuoti=0
+        if (o-S)*lato<=0: u=o; break
+        if (lato>0 and l<=S) or (lato<0 and a>=S): u=S; break
+        u=k
+        if h==np_ and q>0 and (k-e)*lato>0: ris+=q*(k/e-1)*lato; res-=q; pp=k; S=max(S,e) if (pari and lato>0) else (min(S,e) if pari else S)
+        if h>=m_da and M[t+h,z]==M[t+h,z] and (k-M[t+h,z])*lato<0: break
+    return ris+res*(u/e-1)*lato,h,res,pp,u
+@njit(cache=False,error_model='numpy')
+def porta_corto(O,H,L,K,M1,M2,t,z,e,S,fatta,fine,lato):
+    """verso le medie: meta' alla M1 (poi stop a pari), resto alla M2, valori della sera prima. lato -1 corto dopo una parabola, +1 lungo dopo un crollo. fatta: guadagno gia' preso sulla prima meta', nan se no"""
+    T=len(O); res=1.; ris=0.; u=e; h=0
+    if fatta==fatta: ris=.5*fatta; res=.5; S=max(S,e) if lato>0 else min(S,e)
+    for h in range(1,fine+1):
+        if t+h>=T: break
+        o,a,l,k=O[t+h,z],H[t+h,z],L[t+h,z],K[t+h,z]
+        if not k==k: continue
+        if (o-S)*lato<=0: u=o; break
+        if (lato<0 and a>=S) or (lato>0 and l<=S): u=S; break
+        u=k; b=a if lato>0 else l; m1,m2=M1[t+h-1,z],M2[t+h-1,z]
+        if res==1. and (b-m1)*lato>=0: p=max(o,m1) if lato>0 else min(o,m1); ris+=.5*(p/e-1)*lato; res=.5; S=max(S,e) if lato>0 else min(S,e)
+        if res==.5 and (b-m2)*lato>=0: u=max(o,m2) if lato>0 else min(o,m2); break
+    return ris+res*(u/e-1)*lato,h,res
+MEZZO=lambda dv:np.select([dv>=1e8,dv>=2e7,dv>=5e6],[.0003,.0008,.0015],.0030)     # mezzo differenziale e scivolata per ordine, da sostituire con quello misurato
+def broker(usd,prezzo,piano='fisso',vende=False):
+    """commissione in dollari di un ordine azionario, prezzo vero"""
+    n=np.maximum(usd,1e-9)/prezzo
+    if piano=='fisso': return np.minimum(np.maximum(1.,.005*n),.01*usd)
+    c=np.minimum(np.maximum(.35,.0035*n),.01*usd); return c+n*(.0002+.003*.5)+(usd*.0000206 if vende else 0)       # .003 per meta' degli ordini che prendono liquidita'
+def misura(d,x,conto=1e5,rischio=.005,tetto=.2,mult=1.,piano='fisso',prestito=0.):
+    """x: tabella con g,z,t,e(ingresso vero),d(stop in frazione),lordo,h,res. Aggiunge posizione, costi, netto in R e in punti base"""
+    x=x.copy(); x['usd']=np.minimum(tetto,rischio/x.d)*conto; n=np.where(x.res<1,3,2); c=broker(x.usd,x.e,piano)+broker(x.usd*x.res*(1+x.lordo.clip(-.9)),x.e*(1+x.lordo.clip(-.9)),piano,True)+np.where(x.res<1,broker(x.usd*(1-x.res),x.e,piano,True),0)
+    x['comm']=c/x.usd; x['sciv']=2*x.mezzo; x['netto']=x.lordo-mult*(x.comm+x.sciv)-prestito*x.h/252; x['R']=x.netto/x.d; return x
+def riga(x,nome,mezzo='2012-07-01'):
+    if len(x)<20: return dict(regola=nome,n=len(x))
+    w=x.groupby(x.g.str[:7]).R.sum(); w=w.reindex(sorted(set(w.index)|set(pd.period_range(w.index[0],w.index[-1],freq='M').astype(str))),fill_value=0); y=x.R.sort_values(ascending=False); k=max(1,len(x)//100); a=x.g<mezzo; tr=x.R[~a]; te=x.R[a]
+    return dict(regola=nome,n=len(x),mese=round(len(x)/len(w),1),vinte=round((x.R>0).mean()*100,1),R=round(x.R.mean(),3),R_1=round(te.mean(),3),R_2=round(tr.mean(),3),bp=round(x.netto.mean()*1e4),lordo_bp=round(x.lordo.mean()*1e4),comm_bp=round(x.comm.mean()*1e4,1),sciv_bp=round(x.sciv.mean()*1e4,1),doppi=round(((x.netto-x.comm-x.sciv)/x.d).mean(),3),senza1pc=round(y.iloc[k:].mean(),3),giorni=round(x.h.mean(),1),t=round(w.mean()/w.std()*len(w)**.5,2))
+def giornaliero(d,S,lev,da,a,ingresso='livello',stop='adr',k_stop=1.,media=10,semp=False,np_=4,q=.5,pari=True,m_da=5,fine=250,verde=True,lato=1,salta=1.,pess=True,pausa=0):
+    """segnale a t-1, ingresso a t. 'livello': ordine al livello (o all'apertura se gia' sopra); 'dopo': apertura del giorno DOPO la rottura; 'apertura': apertura di t (gap).
+    pess: se il minimo del giorno tocca lo stop si conta fermata lo stesso giorno, anche se forse era prima dell'ingresso"""
+    M=(d.e if semp else d.m)[media]; R=[]; T=len(d.g); i0,i1=np.searchsorted(d.g,da),np.searchsorted(d.g,a,'right'); lib=np.full(len(d.s),-1)
+    for t in range(max(i0,1),min(i1,T-1)):
+        if verde and not d.verde[t-1]: continue
+        for z in np.flatnonzero(S[t-1] if ingresso!='apertura' else S[t]):
+            if lib[z]>=t: continue
+            A=d.A[t-1,z]; o,h,l=d.o[t,z],d.h[t,z],d.l[t,z]
+            if not np.isfinite(o): continue
+            if ingresso=='apertura': e=o; tt=t
+            else:
+                v=lev[t-1,z]
+                if not h>v: continue
+                e=max(o,v)
+                if e/d.k[t-1,z]-1>salta*A: continue
+                tt=t
+                if ingresso=='dopo': tt=t+1; e=d.o[tt,z]; o,h,l=e,d.h[tt,z],d.l[tt,z]
+                if not np.isfinite(e): continue
+            sd=k_stop*A
+            if stop=='minimo' and ingresso=='livello': sd=min(max(1-l/e,.25*A),k_stop*A)
+            if stop=='minimo' and ingresso=='dopo': sd=min(max(1-min(d.l[t,z],e)/e,.25*A),k_stop*A)
+            P=e*(1-sd)
+            if l<=P and pess and not (stop=='minimo' and ingresso=='livello' and sd<k_stop*A): x=(-sd,0,1.,np.nan,P)
+            else: x=porta(d.o,d.h,d.l,d.k,M,tt,z,e,P,lato,np_,q,pari,m_da,fine,True)
+            lib[z]=tt+x[1]+pausa; R.append((d.g[tt],z,tt,e*d.G[tt,z]/d.k[tt,z] if np.isfinite(d.G[tt,z]) else e,sd,x[0],max(x[1],1),x[2],float(MEZZO(d.med[t-1,z]))))
+    return pd.DataFrame(R,columns='g z t e d lordo h res mezzo'.split())

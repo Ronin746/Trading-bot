@@ -8,7 +8,7 @@ on:
       passo:
         description: "assaggio: 20 titoli per capire i dati. prove: scarica il 2016-21 e prova le catene. chiusi: anche il 2022-26, solo dopo che una regola e' passata"
         type: choice
-        options: [assaggio, prove, chiusi, base, conto]
+        options: [assaggio, prove, chiusi, base, conto, rotture]
         default: assaggio
 
 permissions:
@@ -58,6 +58,12 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python -W ignore ricerca/giornata/ciclo.py "$BARRE"; python -W ignore bot/stretta.py prova "$BARRE"
+      - name: Rotture, gap e parabole con l'ingresso il giorno stesso
+        if: inputs.passo == 'rotture'
+        env:
+          APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -W ignore ricerca/giornata/rotture_minuti.py "$BARRE"
       - name: Basi lunghe rotte con volume doppio
         if: ${{ !cancelled() && inputs.passo == 'base' }}
         env:
@@ -65,16 +71,16 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python -W ignore ricerca/giornata/basi_lunghe.py "$BARRE" && python -W ignore ricerca/giornata/strette.py "$BARRE"
       - name: Scegli i titoli di ogni giorno
-        if: inputs.passo != 'assaggio' && inputs.passo != 'base' && inputs.passo != 'conto'
+        if: inputs.passo != 'assaggio' && inputs.passo != 'base' && inputs.passo != 'conto' && inputs.passo != 'rotture'
         run: python ricerca/alpaca/scarica_alpaca.py scelte "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
       - name: Scarica i minuti dei titoli scelti
-        if: inputs.passo != 'assaggio' && inputs.passo != 'base' && inputs.passo != 'conto'
+        if: inputs.passo != 'assaggio' && inputs.passo != 'base' && inputs.passo != 'conto' && inputs.passo != 'rotture'
         env:
           APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python ricerca/alpaca/scarica_alpaca.py minuti "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
       - name: Prova le catene
-        if: inputs.passo != 'assaggio' && inputs.passo != 'base' && inputs.passo != 'conto'
+        if: inputs.passo != 'assaggio' && inputs.passo != 'base' && inputs.passo != 'conto' && inputs.passo != 'rotture'
         run: python ricerca/alpaca/prova_catene.py "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
       - name: Ingressi in giornata su tutto l'universo
         if: ${{ !cancelled() && inputs.passo == 'prove' }}
@@ -95,11 +101,11 @@ jobs:
           path: ${{ runner.temp }}/barre/risultati
           retention-days: 5
       - name: Il libro contiene solo operazioni simulate, nessun prezzo
-        if: ${{ !cancelled() && inputs.passo == 'prove' }}
+        if: ${{ !cancelled() && (inputs.passo == 'prove' || inputs.passo == 'rotture') }}
         run: |
-          test "$(zcat "$BARRE/libro/libro.csv.gz" | head -1)" = "giorno,simbolo,regola,oltre100,R,bp,costo,notti"; ls -l "$BARRE/libro"
+          T="$(zcat "$BARRE/libro/libro.csv.gz" | head -1)"; if [ "$PASSO" = prove ]; then test "$T" = "giorno,simbolo,regola,oltre100,R,bp,costo,notti"; else case "$T" in schema,ing,g,s,ora,fascia_prezzo,d,*) ;; *) exit 1;; esac; fi; ls -l "$BARRE/libro"
       - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() && inputs.passo == 'prove' }}
+        if: ${{ !cancelled() && (inputs.passo == 'prove' || inputs.passo == 'rotture') }}
         with:
           name: libro
           path: ${{ runner.temp }}/barre/libro
@@ -128,11 +134,12 @@ jobs:
           git commit -q -m "prove sulle azioni, $PASSO"
           for i in 1 2 3 4; do git push && exit 0; sleep $((i * 5)); git pull --rebase --quiet; done; exit 1
       - uses: actions/download-artifact@v4
-        if: inputs.passo == 'prove'
+        if: inputs.passo == 'prove' || inputs.passo == 'rotture'
         with:
           name: libro
           path: ${{ runner.temp }}/libro
       - name: Il libro delle operazioni simulate va in un ramo a parte
-        if: inputs.passo == 'prove'
+        if: inputs.passo == 'prove' || inputs.passo == 'rotture'
         run: |
-          git switch -q --orphan libro-giornata; cp "$RUNNER_TEMP/libro/libro.csv.gz" .; git add libro.csv.gz; git commit -q -m "operazioni simulate in giornata"; git push -q -f origin libro-giornata
+          R="$([ "${{ inputs.passo }}" = prove ] && echo libro-giornata || echo libro-rotture)"
+          git switch -q --orphan "$R"; cp "$RUNNER_TEMP/libro/libro.csv.gz" .; git add libro.csv.gz; git commit -q -m "operazioni simulate"; git push -q -f origin "$R"
