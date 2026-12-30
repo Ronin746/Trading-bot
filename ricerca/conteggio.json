@@ -1,0 +1,52 @@
+{
+ "giri": [
+  {
+   "data": "2026-12-29",
+   "giro": 0,
+   "varianti": 593,
+   "cosa": "scelta iniziale delle 18 famiglie (varianti.csv)"
+  },
+  {
+   "data": "2026-12-29",
+   "giro": 1,
+   "varianti": 2150,
+   "cosa": "giro 1: 1.305 strategie su ETF, 108 combinazioni del bot con settori stagionali e pesi, 309 usi della cassa ferma, 72+138+156+19 costruzioni del bot intero, 31 segnali e 12 modelli su azioni. Dettaglio in lab/giro1.csv"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 2,
+   "varianti": 1660,
+   "cosa": "giro 2, sistemi del tutto diversi: 672 su azioni (breakout, pullback, contrazioni, gap su notizia, short), 146 crypto, 317+96 futures/CFD e rientro sugli indici, 62 opzioni, volatilita' ed ETF a leva, 32 fondi chiusi, 219 day trading, 24 coppie, circa 90 controlli e combinazioni. Dettaglio in lab/giro2"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 3,
+   "varianti": 55,
+   "cosa": "giro 3, fondi chiusi con meno operazioni: 40 varianti e 15 controlli (lab/giro2/cef3.py, cef4.py, lenti2.py)"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 3,
+   "varianti": 45,
+   "cosa": "verifica dei fondi chiusi: prove per rompere il risultato, nessuna usata per scegliere"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 4,
+   "varianti": 111,
+   "cosa": "giro 4: fondi chiusi senza prestito titoli (75), doppie classi di azioni (24), ETF obbligazionari contro fondo aperto (12)"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 5,
+   "varianti": 1213,
+   "cosa": "ingressi in giornata e day trading (lab/giro5): 270 ordini limite, 138 confronti di ingressi e 126 sugli ETF e 9 sui fondi con barre daily; 444 di day trading sui future degli indici; 96 azioni in movimento; 130 confronti di ingressi con barre orarie"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 5,
+   "varianti": 40,
+   "cosa": "strategie da studi pubblicati (STUDI.md): 10 repliche con SPY/ETF, 13 in giornata, 3 crypto e spin-off, 14 combinazioni"
+  }
+ ]
+}

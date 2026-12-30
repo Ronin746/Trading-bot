@@ -1,0 +1,75 @@
+{
+ "capitale": 100000.0,
+ "massimo": 100000.0,
+ "ultima": "2026-12-29",
+ "partito_dopo": "2026-12-29",
+ "valori": {},
+ "base": {},
+ "attesa": null,
+ "posizioni": {},
+ "ordini": [
+  {
+   "simbolo": "FCN",
+   "trig": 208.1779712219238,
+   "stop": 202.97681268310546,
+   "adr": 0.02089694044491609,
+   "lordo": 1.0,
+   "perche": "tra le azioni piu' forti, tornata alla media a 21 giorni",
+   "rif": 204.77999877929688
+  },
+  {
+   "simbolo": "EPAM",
+   "trig": 159.38922572326658,
+   "stop": 156.9628751220703,
+   "adr": 0.027878444863713915,
+   "lordo": 1.0,
+   "perche": "tra le azioni piu' forti, tornata alla media a 21 giorni",
+   "rif": 158.8800048828125
+  },
+  {
+   "simbolo": "ACM",
+   "trig": 81.27119244384765,
+   "stop": 79.73018756103515,
+   "adr": 0.026166341069275633,
+   "lordo": 1.0,
+   "perche": "tra le azioni piu' forti, tornata alla media a 21 giorni",
+   "rif": 81.01000213623047
+  },
+  {
+   "simbolo": "PCTY",
+   "trig": 182.64246672058104,
+   "stop": 179.41540621948243,
+   "adr": 0.0289045880928682,
+   "lordo": 1.0,
+   "perche": "tra le azioni piu' forti, tornata alla media a 21 giorni",
+   "rif": 182.39999389648438
+  },
+  {
+   "simbolo": "ZETA",
+   "trig": 37.02699168014526,
+   "stop": 35.784179695129396,
+   "adr": 0.053013129258303246,
+   "lordo": 1.0,
+   "perche": "tra le azioni piu' forti, tornata alla media a 21 giorni",
+   "rif": 36.7599983215332
+  },
+  {
+   "simbolo": "MRNA",
+   "trig": 253.65339389038084,
+   "stop": 233.7560154876709,
+   "adr": 0.07280610351606452,
+   "lordo": 1.0,
+   "perche": "tra le azioni piu' forti, tornata alla media a 21 giorni",
+   "rif": 251.0
+  },
+  {
+   "simbolo": "PAYC",
+   "trig": 251.41116366577145,
+   "stop": 245.91882829284668,
+   "adr": 0.03116498316354539,
+   "lordo": 1.0,
+   "perche": "tra le azioni piu' forti, tornata alla media a 21 giorni",
+   "rif": 250.8800048828125
+  }
+ ]
+}

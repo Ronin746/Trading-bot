@@ -1,0 +1,333 @@
+[
+ {
+  "mod": {
+   "rimbalzi.peso": "rischio"
+  },
+  "perche": "i titoli piu' mossi ricevono una posizione piu' piccola"
+ },
+ {
+  "mod": {
+   "quote.rimbalzi_etf": 0.2
+  },
+  "perche": "rimbalzi su ETF: niente titoli spariti dal listino, quindi storico piu' pulito"
+ },
+ {
+  "mod": {
+   "regime.voti": [
+    "prezzo",
+    "ampiezza",
+    "vix",
+    "credito",
+    "piccole"
+   ]
+  },
+  "perche": "forza delle piccole societa'"
+ },
+ {
+  "mod": {
+   "quote.momentum": 0.1
+  },
+  "perche": "momentum come quarta parte"
+ },
+ {
+  "mod": {
+   "quote.rotture": 0.1
+  },
+  "perche": "rotture dei massimi con stop che segue"
+ },
+ {
+  "mod": {
+   "quote.gap": 0.1
+  },
+  "perche": "gap con volume, tenuti fino a 60 giorni"
+ },
+ {
+  "mod": {
+   "trend.ogni": "settimana"
+  },
+  "perche": "trend rifatto ogni settimana"
+ },
+ {
+  "mod": {
+   "regime.strumenti": {
+    "SPY": 1.0
+   }
+  },
+  "perche": "azioni solo SPY, senza QQQ scelto col senno di poi"
+ },
+ {
+  "mod": {
+   "regime.voti": [
+    "prezzo",
+    "ampiezza",
+    "vix",
+    "credito",
+    "anno"
+   ]
+  },
+  "perche": "voto in piu': SPY meglio della cassa in un anno"
+ },
+ {
+  "mod": {
+   "regime.voti": [
+    "ampiezza",
+    "vix",
+    "credito"
+   ]
+  },
+  "perche": "senza il voto sul prezzo"
+ },
+ {
+  "mod": {
+   "regime.voti": [
+    "prezzo",
+    "vix",
+    "credito"
+   ]
+  },
+  "perche": "senza il voto sull'ampiezza"
+ },
+ {
+  "mod": {
+   "regime.voti": [
+    "prezzo",
+    "ampiezza",
+    "credito"
+   ]
+  },
+  "perche": "senza il voto sul VIX"
+ },
+ {
+  "mod": {
+   "regime.voti": [
+    "prezzo",
+    "ampiezza",
+    "vix"
+   ]
+  },
+  "perche": "senza il voto sul credito"
+ },
+ {
+  "mod": {
+   "regime.media": 150
+  },
+  "perche": "media del prezzo piu' corta"
+ },
+ {
+  "mod": {
+   "regime.media": 100
+  },
+  "perche": "media del prezzo piu' corta"
+ },
+ {
+  "mod": {
+   "regime.amp_soglia": 0.6
+  },
+  "perche": "ampiezza piu' severa"
+ },
+ {
+  "mod": {
+   "regime.amp_soglia": 0.4
+  },
+  "perche": "ampiezza piu' larga"
+ },
+ {
+  "mod": {
+   "regime.vix_soglia": 0.95
+  },
+  "perche": "VIX piu' severo"
+ },
+ {
+  "mod": {
+   "regime.cred_media": 100
+  },
+  "perche": "media del credito piu' lunga"
+ },
+ {
+  "mod": {
+   "regime.strumenti": {
+    "QQQ": 0.4,
+    "SPY": 0.4,
+    "IWM": 0.2
+   }
+  },
+  "perche": "aggiunge le piccole societa'"
+ },
+ {
+  "mod": {
+   "regime.strumenti": {
+    "QQQ": 1.0
+   }
+  },
+  "perche": "tutto su QQQ"
+ },
+ {
+  "mod": {
+   "trend.vol": 0.3
+  },
+  "perche": "trend con piu' rischio per strumento"
+ },
+ {
+  "mod": {
+   "trend.vol": 0.12
+  },
+  "perche": "trend con meno rischio per strumento"
+ },
+ {
+  "mod": {
+   "trend.tetto": 0.2
+  },
+  "perche": "tetto per strumento piu' basso"
+ },
+ {
+  "mod": {
+   "trend.lenta": 150
+  },
+  "perche": "trend piu' veloce"
+ },
+ {
+  "mod": {
+   "trend.lenta": 100,
+   "trend.veloce": 20
+  },
+  "perche": "trend piu' veloce"
+ },
+ {
+  "mod": {
+   "trend.veloce": 100
+  },
+  "perche": "trend piu' lento"
+ },
+ {
+  "mod": {
+   "trend.paniere": [
+    "SPY",
+    "EFA",
+    "EEM",
+    "VNQ",
+    "TLT",
+    "IEF",
+    "LQD",
+    "GLD",
+    "DBC",
+    "UUP"
+   ]
+  },
+  "perche": "paniere senza doppioni americani"
+ },
+ {
+  "mod": {
+   "trend.paniere": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "EFA",
+    "EEM",
+    "VNQ",
+    "TLT",
+    "IEF",
+    "LQD",
+    "HYG",
+    "TIP",
+    "GLD",
+    "SLV",
+    "DBC",
+    "USO",
+    "UUP",
+    "XLK",
+    "XLF",
+    "XLE",
+    "XLV",
+    "XLI",
+    "XLP",
+    "XLY",
+    "XLU",
+    "XLB"
+   ]
+  },
+  "perche": "paniere con i settori"
+ },
+ {
+  "mod": {
+   "rimbalzi.top": 100
+  },
+  "perche": "rimbalzi solo sui 100 piu' scambiati"
+ },
+ {
+  "mod": {
+   "rimbalzi.top": 350
+  },
+  "perche": "rimbalzi sui 350 piu' scambiati"
+ },
+ {
+  "mod": {
+   "rimbalzi.soglia": 5.0
+  },
+  "perche": "calo meno estremo"
+ },
+ {
+  "mod": {
+   "rimbalzi.uscita": 5
+  },
+  "perche": "uscita piu' veloce"
+ },
+ {
+  "mod": {
+   "rimbalzi.max_pos": 20
+  },
+  "perche": "piu' posizioni, piu' piccole"
+ },
+ {
+  "mod": {
+   "rimbalzi.max_giorni": 5
+  },
+  "perche": "si esce prima"
+ },
+ {
+  "mod": {
+   "rimbalzi.filtro": false
+  },
+  "perche": "rimbalzi anche quando SPY e' debole"
+ },
+ {
+  "mod": {
+   "rimbalzi.media": 100
+  },
+  "perche": "trend piu' corto per i rimbalzi"
+ },
+ {
+  "mod": {
+   "quote.trend": 0.5,
+   "quote.regime": 0.3
+  },
+  "perche": "piu' trend, meno regime"
+ },
+ {
+  "mod": {
+   "quote.regime": 0.5,
+   "quote.trend": 0.3
+  },
+  "perche": "piu' regime"
+ },
+ {
+  "mod": {
+   "quote.rimbalzi": 0.0,
+   "quote.trend": 0.5,
+   "quote.regime": 0.5
+  },
+  "perche": "senza rimbalzi"
+ },
+ {
+  "mod": {
+   "quote.rimbalzi": 0.0,
+   "quote.rimbalzi_etf": 0.2
+  },
+  "perche": "rimbalzi ETF al posto di quelli su azioni"
+ },
+ {
+  "mod": {
+   "cassa.attiva": true
+  },
+  "perche": "la cassa ferma in Treasury a 7-10 anni quando la curva e' in salita: premio per la durata, positivo nel 1963-87, 1987-2003, 2004-12 e 2012-20"
+ }
+]

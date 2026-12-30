@@ -1,0 +1,55 @@
+name: Miglioramento del sabato
+
+# Prima il giro del giorno, se manca; poi il ciclo che prova le idee in ricerca/idee.json. Il primo sabato del mese rinnova l'elenco dei titoli.
+on:
+  schedule:
+    - cron: "37 12 * * 6"
+    - cron: "37 15 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# un giro alla volta, tra tutti e tre i lavori: chi arriva dopo aspetta
+concurrency:
+  group: stato
+  cancel-in-progress: false
+
+jobs:
+  giro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: bot/requisiti.txt
+      - run: python -m pip install -q -r bot/requisiti.txt
+      - uses: actions/cache@v4
+        with:
+          path: dati/cinque_minuti
+          key: cinque-${{ github.run_id }}
+          restore-keys: cinque-
+      - name: Gia' fatto oggi?
+        id: fatto
+        run: if [ -f "risultati/revisione_$(date -u +%F).md" ]; then echo "si=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Giro e miglioramento
+        if: steps.fatto.outputs.si != '1'
+        run: |
+          set +e
+          python bot/esegui.py > giro.txt; u=$?; cat giro.txt; rm -f giro.txt
+          if [ "$u" = 2 ]; then echo "::warning::dati non pronti, riprova al prossimo orario"; exit 0; fi
+          [ "$u" = 0 ] || exit "$u"
+          U=""; [ "$(date -u +%-d)" -le 7 ] && U="--universo"
+          python bot/migliora.py --idee 8 $U; u=$?
+          if [ "$u" = 2 ]; then echo "::warning::dati non pronti, riprova al prossimo orario"; exit 0; fi
+          exit "$u"
+      - name: Salva
+        if: always()
+        run: bash .github/salva.sh "miglioramento del $(date -u +%F)"

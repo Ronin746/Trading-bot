@@ -1,0 +1,9 @@
+id,decisa_dopo,scritta_utc,simbolo,ordine,livello,stop,perche
+2026-12-29|minimi,2026-12-29,2026-12-30 10:22,minimi,pesa 13% del rischio,,,peso inverso alla volatilita'
+2026-12-29|gap,2026-12-29,2026-12-30 10:22,gap,pesa 8% del rischio,,,peso inverso alla volatilita'
+2026-12-29|pullback,2026-12-29,2026-12-30 10:22,pullback,pesa 9% del rischio,,,peso inverso alla volatilita'
+2026-12-29|fondi,2026-12-29,2026-12-30 10:22,fondi,pesa 21% del rischio,,,peso inverso alla volatilita'
+2026-12-29|bitcoin,2026-12-29,2026-12-30 10:22,bitcoin,pesa 10% del rischio,,,peso inverso alla volatilita'
+2026-12-29|trend,2026-12-29,2026-12-30 10:22,trend,pesa 10% del rischio,,,peso inverso alla volatilita'
+2026-12-29|put,2026-12-29,2026-12-30 10:22,put,pesa 19% del rischio,,,peso inverso alla volatilita'
+2026-12-29|volatilita,2026-12-29,2026-12-30 10:22,volatilita,pesa 11% del rischio,,,peso inverso alla volatilita'

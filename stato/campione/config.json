@@ -1,0 +1,99 @@
+{
+ "versione": 1,
+ "quote": {
+  "regime": 0.4,
+  "trend": 0.4,
+  "rimbalzi": 0.2,
+  "momentum": 0.0,
+  "rotture": 0.0,
+  "gap": 0.0,
+  "rimbalzi_etf": 0.0
+ },
+ "regime": {
+  "strumenti": {
+   "QQQ": 0.5,
+   "SPY": 0.5
+  },
+  "voti": [
+   "prezzo",
+   "ampiezza",
+   "vix",
+   "credito"
+  ],
+  "media": 200,
+  "amp_soglia": 0.5,
+  "amp_media": 50,
+  "vix_soglia": 1.0,
+  "cred_media": 50
+ },
+ "trend": {
+  "paniere": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "EFA",
+   "EEM",
+   "VNQ",
+   "TLT",
+   "IEF",
+   "LQD",
+   "HYG",
+   "TIP",
+   "GLD",
+   "SLV",
+   "DBC",
+   "USO",
+   "UUP"
+  ],
+  "lenta": 200,
+  "veloce": 50,
+  "vol": 0.2,
+  "tetto": 0.35,
+  "ogni": "mese"
+ },
+ "rimbalzi": {
+  "top": 200,
+  "soglia": 2.0,
+  "uscita": 10,
+  "max_pos": 10,
+  "max_giorni": 10,
+  "media": 200,
+  "filtro": true,
+  "peso": "uguale"
+ },
+ "rimbalzi_etf": {
+  "soglia": 10.0,
+  "uscita": 5,
+  "max_pos": 4,
+  "max_giorni": 10,
+  "media": 200,
+  "peso": "uguale"
+ },
+ "momentum": {
+  "top": 500,
+  "n": 20,
+  "da": 126,
+  "salta": 21,
+  "filtro": true
+ },
+ "rotture": {
+  "top": 500,
+  "massimo": 55,
+  "volume": 1.5,
+  "atr": 8.0,
+  "max_pos": 20,
+  "filtro": true
+ },
+ "gap": {
+  "top": 500,
+  "gap": 0.06,
+  "volume": 3.0,
+  "max_pos": 20,
+  "max_giorni": 60,
+  "filtro": false
+ },
+ "costi": {
+  "etf": 0.0003,
+  "azioni": 0.001
+ }
+}

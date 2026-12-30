@@ -1,0 +1,53 @@
+{
+ "capitale": 100000.0,
+ "cassa": 100000.0,
+ "posizioni": {},
+ "ordini": [
+  {
+   "parte": "regime",
+   "simbolo": "SPY",
+   "tipo": "porta",
+   "motivo": "regime: investito 62%",
+   "decisa": "2026-12-29",
+   "usd": 12500.0
+  },
+  {
+   "parte": "regime",
+   "simbolo": "QQQ",
+   "tipo": "porta",
+   "motivo": "regime: investito 62%",
+   "decisa": "2026-12-29",
+   "usd": 12500.0
+  },
+  {
+   "parte": "trend",
+   "simbolo": "SPY",
+   "tipo": "porta",
+   "motivo": "trend: sopra le medie, peso inverso alla volatilita'",
+   "decisa": "2026-12-29",
+   "usd": 2212.79660537799
+  },
+  {
+   "parte": "trend",
+   "simbolo": "VNQ",
+   "tipo": "porta",
+   "motivo": "trend: sopra le medie, peso inverso alla volatilita'",
+   "decisa": "2026-12-29",
+   "usd": 3122.4620339669023
+  },
+  {
+   "parte": "trend",
+   "simbolo": "UUP",
+   "tipo": "porta",
+   "motivo": "trend: sopra le medie, peso inverso alla volatilita'",
+   "decisa": "2026-12-29",
+   "usd": 4253.012687116757
+  }
+ ],
+ "ultima": "2026-12-29",
+ "capitale_iniziale": 100000.0,
+ "spy": 100000.0,
+ "massimo": 100000.0,
+ "versione": 1,
+ "avviato": true
+}

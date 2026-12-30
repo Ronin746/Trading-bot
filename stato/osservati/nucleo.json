@@ -1,0 +1,17 @@
+{
+ "capitale": 100000.0,
+ "massimo": 100000.0,
+ "ultima": "2026-12-29",
+ "partito_dopo": "2026-12-29",
+ "valori": {},
+ "base": {},
+ "attesa": null,
+ "posizioni": {},
+ "ordini": [],
+ "quote": {
+  "SPY": 0.472,
+  "fondi_lenti": 0.618,
+  "ribilanciamenti": 0.574,
+  "finemese": 2.115
+ }
+}
