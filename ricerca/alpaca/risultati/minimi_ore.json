@@ -1,0 +1,1463 @@
+{
+ "fonte": "Alpaca; solo statistiche",
+ "risultati": [
+  {
+   "strumento": "SPY",
+   "barre": "ora",
+   "regola": "base",
+   "tutto": [
+    727,
+    5.8,
+    0.028,
+    68
+   ],
+   "A": [
+    341,
+    -1.9,
+    -0.004,
+    64
+   ],
+   "B": [
+    386,
+    12.6,
+    0.056,
+    71
+   ],
+   "t": 1.69,
+   "barre_tenute": 3.8,
+   "caso_pb": 0.5,
+   "lordo_pb": 7.8
+  },
+  {
+   "strumento": "SPY",
+   "barre": "ora",
+   "regola": "limite 30 barre",
+   "tutto": [
+    720,
+    6.3,
+    0.034,
+    68
+   ],
+   "A": [
+    338,
+    -1.0,
+    0.009,
+    65
+   ],
+   "B": [
+    382,
+    12.7,
+    0.056,
+    71
+   ],
+   "t": 1.81,
+   "barre_tenute": 3.9,
+   "caso_pb": 0.5,
+   "lordo_pb": 8.3
+  },
+  {
+   "strumento": "SPY",
+   "barre": "ora",
+   "regola": "prima in salita",
+   "tutto": [
+    837,
+    1.2,
+    0.007,
+    66
+   ],
+   "A": [
+    399,
+    0.7,
+    0.021,
+    67
+   ],
+   "B": [
+    438,
+    1.7,
+    -0.006,
+    65
+   ],
+   "t": 0.57,
+   "barre_tenute": 1.7,
+   "caso_pb": -0.7,
+   "lordo_pb": 3.2
+  },
+  {
+   "strumento": "SPY",
+   "barre": "mezza giornata",
+   "regola": "base",
+   "tutto": [
+    214,
+    22.8,
+    0.128,
+    75
+   ],
+   "A": [
+    94,
+    22.2,
+    0.124,
+    73
+   ],
+   "B": [
+    120,
+    23.3,
+    0.131,
+    76
+   ],
+   "t": 1.9,
+   "barre_tenute": 3.2,
+   "caso_pb": 8.0,
+   "lordo_pb": 24.8
+  },
+  {
+   "strumento": "SPY",
+   "barre": "mezza giornata",
+   "regola": "limite 30 barre",
+   "tutto": [
+    213,
+    26.7,
+    0.132,
+    75
+   ],
+   "A": [
+    93,
+    21.7,
+    0.121,
+    73
+   ],
+   "B": [
+    120,
+    30.5,
+    0.141,
+    77
+   ],
+   "t": 2.3,
+   "barre_tenute": 3.3,
+   "caso_pb": 8.5,
+   "lordo_pb": 28.7
+  },
+  {
+   "strumento": "SPY",
+   "barre": "mezza giornata",
+   "regola": "prima in salita",
+   "tutto": [
+    241,
+    11.8,
+    0.057,
+    69
+   ],
+   "A": [
+    107,
+    4.7,
+    0.027,
+    66
+   ],
+   "B": [
+    134,
+    17.6,
+    0.08,
+    71
+   ],
+   "t": 1.47,
+   "barre_tenute": 1.6,
+   "caso_pb": 3.0,
+   "lordo_pb": 13.8
+  },
+  {
+   "strumento": "SPY",
+   "barre": "giorno",
+   "regola": "base",
+   "tutto": [
+    113,
+    83.1,
+    0.19,
+    80
+   ],
+   "A": [
+    50,
+    22.6,
+    0.072,
+    70
+   ],
+   "B": [
+    63,
+    131.0,
+    0.284,
+    87
+   ],
+   "t": 4.36,
+   "barre_tenute": 3.0,
+   "caso_pb": 14.5,
+   "lordo_pb": 85.1
+  },
+  {
+   "strumento": "SPY",
+   "barre": "giorno",
+   "regola": "limite 30 barre",
+   "tutto": [
+    113,
+    83.1,
+    0.19,
+    80
+   ],
+   "A": [
+    50,
+    22.6,
+    0.072,
+    70
+   ],
+   "B": [
+    63,
+    131.0,
+    0.284,
+    87
+   ],
+   "t": 4.36,
+   "barre_tenute": 3.0,
+   "caso_pb": 14.6,
+   "lordo_pb": 85.1
+  },
+  {
+   "strumento": "SPY",
+   "barre": "giorno",
+   "regola": "prima in salita",
+   "tutto": [
+    131,
+    46.7,
+    0.103,
+    76
+   ],
+   "A": [
+    62,
+    7.1,
+    0.036,
+    68
+   ],
+   "B": [
+    69,
+    82.3,
+    0.163,
+    84
+   ],
+   "t": 3.02,
+   "barre_tenute": 1.6,
+   "caso_pb": 7.4,
+   "lordo_pb": 48.7
+  },
+  {
+   "strumento": "QQQ",
+   "barre": "ora",
+   "regola": "base",
+   "tutto": [
+    695,
+    7.9,
+    0.049,
+    68
+   ],
+   "A": [
+    330,
+    2.9,
+    0.047,
+    68
+   ],
+   "B": [
+    365,
+    12.4,
+    0.05,
+    69
+   ],
+   "t": 1.89,
+   "barre_tenute": 3.8,
+   "caso_pb": 2.7,
+   "lordo_pb": 9.9
+  },
+  {
+   "strumento": "QQQ",
+   "barre": "ora",
+   "regola": "limite 30 barre",
+   "tutto": [
+    693,
+    8.7,
+    0.054,
+    69
+   ],
+   "A": [
+    329,
+    4.0,
+    0.058,
+    68
+   ],
+   "B": [
+    364,
+    13.0,
+    0.051,
+    69
+   ],
+   "t": 2.1,
+   "barre_tenute": 3.9,
+   "caso_pb": 3.1,
+   "lordo_pb": 10.7
+  },
+  {
+   "strumento": "QQQ",
+   "barre": "ora",
+   "regola": "prima in salita",
+   "tutto": [
+    791,
+    3.0,
+    0.006,
+    66
+   ],
+   "A": [
+    381,
+    0.6,
+    0.015,
+    67
+   ],
+   "B": [
+    410,
+    5.2,
+    -0.002,
+    65
+   ],
+   "t": 1.11,
+   "barre_tenute": 1.7,
+   "caso_pb": 0.4,
+   "lordo_pb": 5.0
+  },
+  {
+   "strumento": "QQQ",
+   "barre": "mezza giornata",
+   "regola": "base",
+   "tutto": [
+    194,
+    53.9,
+    0.152,
+    75
+   ],
+   "A": [
+    81,
+    37.2,
+    0.123,
+    73
+   ],
+   "B": [
+    113,
+    65.8,
+    0.173,
+    77
+   ],
+   "t": 3.96,
+   "barre_tenute": 3.1,
+   "caso_pb": 12.8,
+   "lordo_pb": 55.9
+  },
+  {
+   "strumento": "QQQ",
+   "barre": "mezza giornata",
+   "regola": "limite 30 barre",
+   "tutto": [
+    194,
+    54.1,
+    0.153,
+    75
+   ],
+   "A": [
+    81,
+    37.2,
+    0.123,
+    73
+   ],
+   "B": [
+    113,
+    66.3,
+    0.174,
+    77
+   ],
+   "t": 3.99,
+   "barre_tenute": 3.1,
+   "caso_pb": 12.9,
+   "lordo_pb": 56.1
+  },
+  {
+   "strumento": "QQQ",
+   "barre": "mezza giornata",
+   "regola": "prima in salita",
+   "tutto": [
+    211,
+    26.3,
+    0.076,
+    70
+   ],
+   "A": [
+    91,
+    23.4,
+    0.072,
+    69
+   ],
+   "B": [
+    120,
+    28.4,
+    0.078,
+    71
+   ],
+   "t": 2.59,
+   "barre_tenute": 1.7,
+   "caso_pb": 4.9,
+   "lordo_pb": 28.3
+  },
+  {
+   "strumento": "QQQ",
+   "barre": "giorno",
+   "regola": "base",
+   "tutto": [
+    108,
+    116.2,
+    0.229,
+    82
+   ],
+   "A": [
+    44,
+    86.4,
+    0.263,
+    77
+   ],
+   "B": [
+    64,
+    136.7,
+    0.205,
+    86
+   ],
+   "t": 4.81,
+   "barre_tenute": 3.1,
+   "caso_pb": 26.6,
+   "lordo_pb": 118.2
+  },
+  {
+   "strumento": "QQQ",
+   "barre": "giorno",
+   "regola": "limite 30 barre",
+   "tutto": [
+    108,
+    116.2,
+    0.229,
+    82
+   ],
+   "A": [
+    44,
+    86.4,
+    0.263,
+    77
+   ],
+   "B": [
+    64,
+    136.7,
+    0.205,
+    86
+   ],
+   "t": 4.81,
+   "barre_tenute": 3.1,
+   "caso_pb": 26.1,
+   "lordo_pb": 118.2
+  },
+  {
+   "strumento": "QQQ",
+   "barre": "giorno",
+   "regola": "prima in salita",
+   "tutto": [
+    126,
+    86.2,
+    0.164,
+    81
+   ],
+   "A": [
+    55,
+    73.6,
+    0.2,
+    82
+   ],
+   "B": [
+    71,
+    96.0,
+    0.137,
+    80
+   ],
+   "t": 5.26,
+   "barre_tenute": 1.5,
+   "caso_pb": 16.4,
+   "lordo_pb": 88.2
+  },
+  {
+   "strumento": "IWM",
+   "barre": "ora",
+   "regola": "base",
+   "tutto": [
+    831,
+    5.7,
+    0.023,
+    65
+   ],
+   "A": [
+    420,
+    -0.7,
+    0.002,
+    64
+   ],
+   "B": [
+    411,
+    12.3,
+    0.045,
+    67
+   ],
+   "t": 1.57,
+   "barre_tenute": 3.9,
+   "caso_pb": 1.5,
+   "lordo_pb": 7.7
+  },
+  {
+   "strumento": "IWM",
+   "barre": "ora",
+   "regola": "limite 30 barre",
+   "tutto": [
+    824,
+    6.3,
+    0.027,
+    66
+   ],
+   "A": [
+    417,
+    -0.4,
+    0.004,
+    65
+   ],
+   "B": [
+    407,
+    13.1,
+    0.049,
+    67
+   ],
+   "t": 1.71,
+   "barre_tenute": 4.0,
+   "caso_pb": 1.7,
+   "lordo_pb": 8.3
+  },
+  {
+   "strumento": "IWM",
+   "barre": "ora",
+   "regola": "prima in salita",
+   "tutto": [
+    979,
+    4.8,
+    0.022,
+    66
+   ],
+   "A": [
+    499,
+    2.1,
+    0.015,
+    67
+   ],
+   "B": [
+    480,
+    7.6,
+    0.029,
+    66
+   ],
+   "t": 2.05,
+   "barre_tenute": 1.8,
+   "caso_pb": -0.3,
+   "lordo_pb": 6.8
+  },
+  {
+   "strumento": "IWM",
+   "barre": "mezza giornata",
+   "regola": "base",
+   "tutto": [
+    215,
+    20.3,
+    0.061,
+    68
+   ],
+   "A": [
+    113,
+    26.9,
+    0.112,
+    70
+   ],
+   "B": [
+    102,
+    13.0,
+    0.006,
+    67
+   ],
+   "t": 1.47,
+   "barre_tenute": 3.8,
+   "caso_pb": 11.5,
+   "lordo_pb": 22.3
+  },
+  {
+   "strumento": "IWM",
+   "barre": "mezza giornata",
+   "regola": "limite 30 barre",
+   "tutto": [
+    213,
+    20.3,
+    0.061,
+    69
+   ],
+   "A": [
+    111,
+    26.9,
+    0.112,
+    70
+   ],
+   "B": [
+    102,
+    13.0,
+    0.006,
+    67
+   ],
+   "t": 1.46,
+   "barre_tenute": 3.8,
+   "caso_pb": 11.8,
+   "lordo_pb": 22.3
+  },
+  {
+   "strumento": "IWM",
+   "barre": "mezza giornata",
+   "regola": "prima in salita",
+   "tutto": [
+    249,
+    11.3,
+    0.025,
+    69
+   ],
+   "A": [
+    129,
+    3.1,
+    0.016,
+    66
+   ],
+   "B": [
+    120,
+    20.2,
+    0.035,
+    72
+   ],
+   "t": 1.24,
+   "barre_tenute": 1.7,
+   "caso_pb": 4.3,
+   "lordo_pb": 13.3
+  },
+  {
+   "strumento": "IWM",
+   "barre": "giorno",
+   "regola": "base",
+   "tutto": [
+    114,
+    47.7,
+    0.104,
+    72
+   ],
+   "A": [
+    57,
+    63.0,
+    0.157,
+    75
+   ],
+   "B": [
+    57,
+    32.3,
+    0.05,
+    68
+   ],
+   "t": 1.82,
+   "barre_tenute": 3.3,
+   "caso_pb": 27.7,
+   "lordo_pb": 49.7
+  },
+  {
+   "strumento": "IWM",
+   "barre": "giorno",
+   "regola": "limite 30 barre",
+   "tutto": [
+    113,
+    47.4,
+    0.103,
+    72
+   ],
+   "A": [
+    56,
+    63.4,
+    0.158,
+    75
+   ],
+   "B": [
+    57,
+    31.8,
+    0.049,
+    68
+   ],
+   "t": 1.79,
+   "barre_tenute": 3.4,
+   "caso_pb": 27.2,
+   "lordo_pb": 49.4
+  },
+  {
+   "strumento": "IWM",
+   "barre": "giorno",
+   "regola": "prima in salita",
+   "tutto": [
+    127,
+    41.6,
+    0.079,
+    71
+   ],
+   "A": [
+    64,
+    36.2,
+    0.1,
+    77
+   ],
+   "B": [
+    63,
+    47.2,
+    0.058,
+    65
+   ],
+   "t": 2.63,
+   "barre_tenute": 1.8,
+   "caso_pb": 14.4,
+   "lordo_pb": 43.6
+  },
+  {
+   "strumento": "GLD",
+   "barre": "ora",
+   "regola": "base",
+   "tutto": [
+    744,
+    5.9,
+    0.064,
+    67
+   ],
+   "A": [
+    375,
+    4.6,
+    0.052,
+    64
+   ],
+   "B": [
+    369,
+    7.2,
+    0.077,
+    69
+   ],
+   "t": 2.31,
+   "barre_tenute": 3.8,
+   "caso_pb": 0.2,
+   "lordo_pb": 7.9
+  },
+  {
+   "strumento": "GLD",
+   "barre": "ora",
+   "regola": "limite 30 barre",
+   "tutto": [
+    737,
+    6.1,
+    0.066,
+    68
+   ],
+   "A": [
+    370,
+    4.7,
+    0.053,
+    66
+   ],
+   "B": [
+    367,
+    7.5,
+    0.08,
+    69
+   ],
+   "t": 2.35,
+   "barre_tenute": 3.9,
+   "caso_pb": 0.0,
+   "lordo_pb": 8.1
+  },
+  {
+   "strumento": "GLD",
+   "barre": "ora",
+   "regola": "prima in salita",
+   "tutto": [
+    876,
+    3.4,
+    0.028,
+    65
+   ],
+   "A": [
+    444,
+    0.7,
+    0.005,
+    64
+   ],
+   "B": [
+    432,
+    6.1,
+    0.051,
+    65
+   ],
+   "t": 2.08,
+   "barre_tenute": 1.7,
+   "caso_pb": -0.1,
+   "lordo_pb": 5.4
+  },
+  {
+   "strumento": "GLD",
+   "barre": "mezza giornata",
+   "regola": "base",
+   "tutto": [
+    190,
+    9.1,
+    0.044,
+    69
+   ],
+   "A": [
+    93,
+    7.4,
+    0.014,
+    65
+   ],
+   "B": [
+    97,
+    10.7,
+    0.073,
+    73
+   ],
+   "t": 1.02,
+   "barre_tenute": 3.4,
+   "caso_pb": 2.5,
+   "lordo_pb": 11.1
+  },
+  {
+   "strumento": "GLD",
+   "barre": "mezza giornata",
+   "regola": "limite 30 barre",
+   "tutto": [
+    189,
+    9.2,
+    0.045,
+    69
+   ],
+   "A": [
+    92,
+    7.6,
+    0.015,
+    65
+   ],
+   "B": [
+    97,
+    10.7,
+    0.073,
+    73
+   ],
+   "t": 1.03,
+   "barre_tenute": 3.5,
+   "caso_pb": 2.7,
+   "lordo_pb": 11.2
+  },
+  {
+   "strumento": "GLD",
+   "barre": "mezza giornata",
+   "regola": "prima in salita",
+   "tutto": [
+    218,
+    10.7,
+    0.062,
+    72
+   ],
+   "A": [
+    112,
+    11.6,
+    0.075,
+    71
+   ],
+   "B": [
+    106,
+    9.8,
+    0.048,
+    74
+   ],
+   "t": 1.7,
+   "barre_tenute": 1.7,
+   "caso_pb": 1.9,
+   "lordo_pb": 12.7
+  },
+  {
+   "strumento": "GLD",
+   "barre": "giorno",
+   "regola": "base",
+   "tutto": [
+    96,
+    43.6,
+    0.141,
+    70
+   ],
+   "A": [
+    47,
+    32.2,
+    0.125,
+    62
+   ],
+   "B": [
+    49,
+    54.5,
+    0.156,
+    78
+   ],
+   "t": 2.51,
+   "barre_tenute": 3.4,
+   "caso_pb": 3.4,
+   "lordo_pb": 45.6
+  },
+  {
+   "strumento": "GLD",
+   "barre": "giorno",
+   "regola": "limite 30 barre",
+   "tutto": [
+    96,
+    42.0,
+    0.13,
+    70
+   ],
+   "A": [
+    47,
+    29.0,
+    0.104,
+    62
+   ],
+   "B": [
+    49,
+    54.5,
+    0.156,
+    78
+   ],
+   "t": 2.39,
+   "barre_tenute": 3.4,
+   "caso_pb": 3.1,
+   "lordo_pb": 44.0
+  },
+  {
+   "strumento": "GLD",
+   "barre": "giorno",
+   "regola": "prima in salita",
+   "tutto": [
+    112,
+    22.5,
+    0.078,
+    74
+   ],
+   "A": [
+    58,
+    16.6,
+    0.078,
+    67
+   ],
+   "B": [
+    54,
+    28.8,
+    0.079,
+    81
+   ],
+   "t": 2.02,
+   "barre_tenute": 1.5,
+   "caso_pb": 2.3,
+   "lordo_pb": 24.5
+  },
+  {
+   "strumento": "TLT",
+   "barre": "ora",
+   "regola": "base",
+   "tutto": [
+    874,
+    -0.5,
+    -0.001,
+    63
+   ],
+   "A": [
+    469,
+    -0.7,
+    -0.019,
+    64
+   ],
+   "B": [
+    405,
+    -0.2,
+    0.02,
+    63
+   ],
+   "t": -0.22,
+   "barre_tenute": 3.9,
+   "caso_pb": -1.1,
+   "lordo_pb": 1.5
+  },
+  {
+   "strumento": "TLT",
+   "barre": "ora",
+   "regola": "limite 30 barre",
+   "tutto": [
+    869,
+    -0.5,
+    -0.001,
+    64
+   ],
+   "A": [
+    466,
+    -0.7,
+    -0.018,
+    64
+   ],
+   "B": [
+    403,
+    -0.2,
+    0.019,
+    64
+   ],
+   "t": -0.22,
+   "barre_tenute": 4.0,
+   "caso_pb": -1.1,
+   "lordo_pb": 1.5
+  },
+  {
+   "strumento": "TLT",
+   "barre": "ora",
+   "regola": "prima in salita",
+   "tutto": [
+    1022,
+    -1.0,
+    -0.008,
+    62
+   ],
+   "A": [
+    558,
+    -0.8,
+    -0.01,
+    63
+   ],
+   "B": [
+    464,
+    -1.3,
+    -0.006,
+    61
+   ],
+   "t": -0.77,
+   "barre_tenute": 1.8,
+   "caso_pb": -1.0,
+   "lordo_pb": 1.0
+  },
+  {
+   "strumento": "TLT",
+   "barre": "mezza giornata",
+   "regola": "base",
+   "tutto": [
+    230,
+    -6.5,
+    -0.035,
+    63
+   ],
+   "A": [
+    116,
+    -5.0,
+    -0.042,
+    64
+   ],
+   "B": [
+    114,
+    -8.0,
+    -0.028,
+    62
+   ],
+   "t": -0.77,
+   "barre_tenute": 3.3,
+   "caso_pb": -1.5,
+   "lordo_pb": -4.5
+  },
+  {
+   "strumento": "TLT",
+   "barre": "mezza giornata",
+   "regola": "limite 30 barre",
+   "tutto": [
+    230,
+    -6.4,
+    -0.035,
+    63
+   ],
+   "A": [
+    116,
+    -5.1,
+    -0.043,
+    64
+   ],
+   "B": [
+    114,
+    -7.7,
+    -0.026,
+    62
+   ],
+   "t": -0.76,
+   "barre_tenute": 3.3,
+   "caso_pb": -1.5,
+   "lordo_pb": -4.4
+  },
+  {
+   "strumento": "TLT",
+   "barre": "mezza giornata",
+   "regola": "prima in salita",
+   "tutto": [
+    259,
+    -5.3,
+    -0.032,
+    65
+   ],
+   "A": [
+    130,
+    -7.7,
+    -0.054,
+    64
+   ],
+   "B": [
+    129,
+    -2.8,
+    -0.009,
+    67
+   ],
+   "t": -0.88,
+   "barre_tenute": 1.8,
+   "caso_pb": -1.1,
+   "lordo_pb": -3.3
+  },
+  {
+   "strumento": "TLT",
+   "barre": "giorno",
+   "regola": "base",
+   "tutto": [
+    116,
+    30.5,
+    0.107,
+    72
+   ],
+   "A": [
+    62,
+    20.1,
+    0.087,
+    69
+   ],
+   "B": [
+    54,
+    42.4,
+    0.131,
+    74
+   ],
+   "t": 2.46,
+   "barre_tenute": 3.1,
+   "caso_pb": 11.3,
+   "lordo_pb": 32.5
+  },
+  {
+   "strumento": "TLT",
+   "barre": "giorno",
+   "regola": "limite 30 barre",
+   "tutto": [
+    116,
+    30.5,
+    0.107,
+    72
+   ],
+   "A": [
+    62,
+    20.1,
+    0.087,
+    69
+   ],
+   "B": [
+    54,
+    42.4,
+    0.131,
+    74
+   ],
+   "t": 2.46,
+   "barre_tenute": 3.1,
+   "caso_pb": 11.4,
+   "lordo_pb": 32.5
+  },
+  {
+   "strumento": "TLT",
+   "barre": "giorno",
+   "regola": "prima in salita",
+   "tutto": [
+    126,
+    0.4,
+    0.002,
+    68
+   ],
+   "A": [
+    69,
+    4.9,
+    0.015,
+    68
+   ],
+   "B": [
+    57,
+    -5.2,
+    -0.013,
+    68
+   ],
+   "t": 0.04,
+   "barre_tenute": 1.7,
+   "caso_pb": 2.3,
+   "lordo_pb": 2.4
+  },
+  {
+   "strumento": "USO",
+   "barre": "ora",
+   "regola": "base",
+   "tutto": [
+    752,
+    -1.3,
+    -0.013,
+    64
+   ],
+   "A": [
+    351,
+    -9.1,
+    -0.05,
+    60
+   ],
+   "B": [
+    401,
+    5.6,
+    0.019,
+    67
+   ],
+   "t": -0.17,
+   "barre_tenute": 4.1,
+   "caso_pb": 38.0,
+   "lordo_pb": 0.7
+  },
+  {
+   "strumento": "USO",
+   "barre": "ora",
+   "regola": "limite 30 barre",
+   "tutto": [
+    746,
+    -0.8,
+    -0.011,
+    64
+   ],
+   "A": [
+    345,
+    -9.8,
+    -0.05,
+    60
+   ],
+   "B": [
+    401,
+    7.0,
+    0.023,
+    67
+   ],
+   "t": -0.11,
+   "barre_tenute": 4.2,
+   "caso_pb": 38.5,
+   "lordo_pb": 1.2
+  },
+  {
+   "strumento": "USO",
+   "barre": "ora",
+   "regola": "prima in salita",
+   "tutto": [
+    882,
+    0.7,
+    -0.011,
+    68
+   ],
+   "A": [
+    419,
+    -6.8,
+    -0.047,
+    64
+   ],
+   "B": [
+    463,
+    7.5,
+    0.023,
+    72
+   ],
+   "t": 0.15,
+   "barre_tenute": 1.8,
+   "caso_pb": 13.2,
+   "lordo_pb": 2.7
+  },
+  {
+   "strumento": "USO",
+   "barre": "mezza giornata",
+   "regola": "base",
+   "tutto": [
+    195,
+    21.7,
+    0.039,
+    66
+   ],
+   "A": [
+    111,
+    6.3,
+    -0.011,
+    60
+   ],
+   "B": [
+    84,
+    42.1,
+    0.106,
+    73
+   ],
+   "t": 0.71,
+   "barre_tenute": 3.4,
+   "caso_pb": 136.4,
+   "lordo_pb": 23.7
+  },
+  {
+   "strumento": "USO",
+   "barre": "mezza giornata",
+   "regola": "limite 30 barre",
+   "tutto": [
+    195,
+    19.7,
+    0.034,
+    66
+   ],
+   "A": [
+    111,
+    2.8,
+    -0.02,
+    60
+   ],
+   "B": [
+    84,
+    42.1,
+    0.106,
+    73
+   ],
+   "t": 0.64,
+   "barre_tenute": 3.4,
+   "caso_pb": 137.1,
+   "lordo_pb": 21.7
+  },
+  {
+   "strumento": "USO",
+   "barre": "mezza giornata",
+   "regola": "prima in salita",
+   "tutto": [
+    212,
+    15.0,
+    0.019,
+    67
+   ],
+   "A": [
+    120,
+    -0.0,
+    -0.011,
+    61
+   ],
+   "B": [
+    92,
+    34.7,
+    0.06,
+    74
+   ],
+   "t": 0.66,
+   "barre_tenute": 1.8,
+   "caso_pb": 12.7,
+   "lordo_pb": 17.0
+  },
+  {
+   "strumento": "USO",
+   "barre": "giorno",
+   "regola": "base",
+   "tutto": [
+    88,
+    707.7,
+    0.253,
+    66
+   ],
+   "A": [
+    52,
+    6.6,
+    -0.022,
+    62
+   ],
+   "B": [
+    36,
+    1720.5,
+    0.652,
+    72
+   ],
+   "t": 1.02,
+   "barre_tenute": 3.4,
+   "caso_pb": 221.4,
+   "lordo_pb": 709.7
+  },
+  {
+   "strumento": "USO",
+   "barre": "giorno",
+   "regola": "limite 30 barre",
+   "tutto": [
+    88,
+    707.7,
+    0.253,
+    66
+   ],
+   "A": [
+    52,
+    6.6,
+    -0.022,
+    62
+   ],
+   "B": [
+    36,
+    1720.5,
+    0.652,
+    72
+   ],
+   "t": 1.02,
+   "barre_tenute": 3.4,
+   "caso_pb": 222.5,
+   "lordo_pb": 709.7
+  },
+  {
+   "strumento": "USO",
+   "barre": "giorno",
+   "regola": "prima in salita",
+   "tutto": [
+    100,
+    -4.5,
+    -0.006,
+    69
+   ],
+   "A": [
+    63,
+    -9.7,
+    -0.033,
+    67
+   ],
+   "B": [
+    37,
+    4.3,
+    0.039,
+    73
+   ],
+   "t": -0.11,
+   "barre_tenute": 1.7,
+   "caso_pb": 205.6,
+   "lordo_pb": -2.5
+  }
+ ]
+}
