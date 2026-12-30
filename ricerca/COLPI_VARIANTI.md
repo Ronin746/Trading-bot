@@ -29,3 +29,11 @@ Si giudica solo coi titoli usciti dal listino, 2017-21 (S dal 2016), meta' a met
 **Altre barre.** S con la svolta su barre di 15 e 30 minuti (medie 6 e 20 di quelle barre). C e P su barre settimanali, 2004-20, solo per vedere se c'e' qualcosa: titoli di oggi, quindi non basta per scegliere.
 **Altri strumenti.** S sugli ETF piu' scambiati (escursione almeno 1,2%). C e P su ETF, future e crypto, barre di un giorno.
 **Soglia.** Le versioni sono molte e parenti: circa 14 per metodo sulle uscite, una sessantina in tutto. Serve t di almeno 3,6 invece di 3,4, due meta' positive, costi doppi positivi, meglio del caso, e la somma ancora positiva senza le 10 operazioni migliori. Una versione che migliora quella di oggi senza passare si dice, e al massimo va in un conto osservato.
+
+### Crypto a barre di un'ora (scritto prima del giro)
+
+Script `ricerca/crypto/prova3.py`, archivio pubblico Binance Vision (CC BY-NC-SA 4.0), monete tolte dal listino comprese, 2018-21 (scelta 2018-19 e 2020-21 separate). Il 2022-26 resta chiuso.
+- **Chiusura sui minimi** su Bitcoin ed Ether, barre di un'ora, 4 ore e un giorno: uscita sopra il massimo della barra prima, limite 10 o 30 barre, oppure prima chiusura in salita; 5 punti base per lato; confronto con ingressi a caso. 18 righe.
+- **Contrazioni** (30% piu' forte) e **ritracciamenti** (20% piu' forte, prime 100 monete) col giorno UTC: uscita di oggi, niente venduto prima, media a 20, al massimo 20 giorni, scia di 3 escursioni; 10 punti base per lato sulle prime 10 monete, 20 sulle altre. 10 righe.
+- **Contrazione vicino ai massimi con la svolta delle medie orarie** (6 e 20 ore, sopra il prezzo medio del giorno), stop al minimo del giorno: uscita di oggi e versione che lascia correre 60 giorni. 2 righe.
+Escluse monete stabili e gettoni a leva, chi ha meno di 5 milioni di dollari al giorno di scambi o un'escursione sotto il 2%. Soglia t 3,6 come le altre.
