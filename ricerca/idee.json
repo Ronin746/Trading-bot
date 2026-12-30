@@ -329,5 +329,53 @@
    "cassa.attiva": true
   },
   "perche": "la cassa ferma in Treasury a 7-10 anni quando la curva e' in salita: premio per la durata, positivo nel 1963-87, 1987-2003, 2004-12 e 2012-20"
+ },
+ {
+  "mod": {
+   "quote.regime": 0.35,
+   "quote.trend": 0.35,
+   "quote.rimbalzi_etf": 0.1
+  },
+  "perche": "piu' fonti indipendenti con parti di rischio simili: nelle prove tra sistemi il rischio diviso in parti uguali batte ogni scelta dei migliori"
+ },
+ {
+  "mod": {
+   "regime.amp_media": 100
+  },
+  "perche": "ampiezza misurata su una media piu' lenta: meno cambi e meno costi"
+ },
+ {
+  "mod": {
+   "trend.paniere": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "EFA",
+    "EEM",
+    "VNQ",
+    "TLT",
+    "IEF",
+    "LQD",
+    "TIP",
+    "GLD",
+    "DBC",
+    "UUP"
+   ]
+  },
+  "perche": "via HYG, che si muove come le azioni, e SLV e USO, che perdono nel rinnovo dei contratti o doppiano l'oro e le materie prime"
+ },
+ {
+  "mod": {
+   "rimbalzi.max_giorni": 7
+  },
+  "perche": "l'effetto dei ribassi rapidi si esaurisce in pochi giorni: liberare prima il posto"
+ },
+ {
+  "mod": {
+   "quote.rimbalzi": 0.1,
+   "quote.regime": 0.45,
+   "quote.trend": 0.45
+  },
+  "perche": "i rimbalzi su azioni sono la parte piu' gonfiata dai titoli spariti: provarne meta'"
  }
 ]
