@@ -53,3 +53,43 @@ Stesse quattro domande: non vendere tutto all'uscita, tenere di piu', altri temp
 4. **Vendita di put sull'indice.** Solo prezzi veri: l'indice PUT di Cboe (put mensile alla pari, 1996-2026) e gli ETF che vendono opzioni (WTPI, PBP, XYLD, QYLD, RYLD: la call coperta alla pari vale quanto la put). Una operazione al mese, dal giorno dopo il terzo venerdi'. Tenuta 5, 10, 15 sedute o fino alla scadenza; chiusura a +1%, a -3%, a tutt'e due; solo con VIX sopra 20, solo sopra la media a 200, solo con VIX sopra la volatilita' vera. Confronto: stesso rischio di mercato tenuto in SPY. **Non provabili:** put lontane dalla pari, scadenze settimanali e uscite a meta' premio, perche' non abbiamo prezzi veri; non si simulano.
 5. **Ultima mezz'ora contro la giornata.** Nata sul 2024-26: si prova sul 2016-21, mai guardato, con barre da 5 minuti. Base: alle 15:30 contro il rendimento dalla chiusura prima, fuori alle 16, su SPY, QQQ, IWM; 1 punto base a operazione. Una cosa alla volta: ingresso 14:30, 15:00, 15:45; solo giornate oltre 0,5% e 1%; uscita alla prima apertura, alle 10 del giorno dopo, alla chiusura dopo; meta' alle 16 e meta' all'apertura; strumenti DIA, TLT, GLD, USO, EFA, EEM, XLF, XLK, XLE e le dieci azioni piu' scambiate.
 6. **Fondi chiusi di fine anno**, come aggiunta ai fondi di colpi2: compra 10 sedute prima della fine dell'anno la meta' dei fondi piu' a sconto, coperti, fuori a fine gennaio. Una cosa alla volta: fuori dopo 5 e 10 sedute di gennaio, a fine febbraio, a fine marzo; meta' a fine gennaio e meta' a fine febbraio; fuori quando lo sconto torna normale.
+
+# Esiti (31 dicembre 2026)
+
+Costi da micro future per gli indici, 0,15% a lato per i fondi. "Sharpe" = rendimento sopra la cassa diviso il rischio. Il 2021-26 e' solo mostrato: era gia' servito.
+
+## `colpi`, 2% di rischio
+
+| uscita sui minimi | 2004-20 l'anno | calo | Sharpe | 2021-26 l'anno | calo | Sharpe |
+|---|---|---|---|---|---|---|
+| **oggi: tutto al segnale** | +15,7% | -13,8% | 1,40 | +17,5% | -9,0% | 1,37 |
+| meta' al segnale, resto sotto la media a 10 | +17,1% | -13,4% | 1,47 | +18,5% | -9,9% | 1,41 |
+| meta' al segnale, resto a 2 escursioni dal meglio | +16,3% | -10,5% | 1,44 | +15,3% | -9,7% | 1,15 |
+| meta' al segnale, resto sotto il minimo di 5 | +17,0% | -13,2% | 1,46 | +15,9% | -11,2% | 1,17 |
+| niente al segnale (cinque versioni) | +18,3 / +20,2% | -13 / -18% | 1,31 - 1,41 | +17,8 / +20,3% | -10,7 / -14,9% | 1,04 - 1,31 |
+| prima chiusura in salita | +12,3% | -12,1% | 1,33 | +16,2% | -6,7% | 1,51 |
+| al massimo 5 sedute invece di 10 | +14,6% | -13,8% | 1,33 | +18,3% | -6,4% | 1,50 |
+
+Meta' e media a 10 a pari rischio: t della differenza 0,8 e 0,2. Un po' meglio, non provato. Operazioni di fine mese tenute piu' a lungo: sempre peggio.
+**Tenuta.** Il guadagno in piu' rispetto a tenere l'indice e basta arriva entro 5-10 sedute (47 punti base a 5 e 54 a 10 su SPY, 65 a 7 su QQQ), poi nel 2021-26 si ferma.
+**Barre (2016-21, 1 punto base a lato).** Un'ora: 6-8 punti base a operazione (t 1,6-1,9). Mezza giornata: SPY 23, QQQ 54 (t 4,0), IWM 20. Giorno: SPY 83, QQQ 116. Settimana (2004-20): 150-250 a operazione ma quattro l'anno; nel 2021-26 SPY +63 e QQQ -38. Il giorno resta il migliore. La riga di USO a un giorno nel file dei risultati e' falsata da un raggruppamento di quote e non conta.
+**Strumenti.** Passa solo TLT (22 punti base, t 2,7) ma nel 2021-26 perde e abbassa lo Sharpe di `colpi` da 1,37 a 1,08. Oro 28 punti base, t 1,9. Argento e rame sembrano buoni coi future e negativi con gli ETF: il prezzo di chiusura del future e' preso prima della fine della seduta, quindi non contano. Petrolio, gas, agricole, valute, Bitcoin (t 1,5) ed Ether: niente. Azioni piu' scambiate: 49-62 punti base, zero coprendosi con SPY, cioe' la stessa scommessa dell'indice (titoli sopravvissuti; coi titoli usciti dal listino il giro e' in corso).
+
+## `colpi2`
+
+| versione | 2004-20 l'anno | calo | Sharpe | 2021-26 l'anno | calo | Sharpe |
+|---|---|---|---|---|---|---|
+| **oggi** | +24,1% | -11,4% | 2,22 | +22,5% | -5,7% | 2,14 |
+| indici: meta' e media a 10 | +25,2% | -10,7% | 2,25 | +23,2% | -6,3% | 2,17 |
+| piu' fondi di fine anno | +26,3% | -11,4% | 2,37 | +23,3% | -5,7% | 2,20 |
+| tutte e due | +27,4% | -10,7% | 2,41 | +24,0% | -6,3% | 2,23 |
+| fondi venduti a meta' (quattro versioni) | +19,7 / +21,8% | -8 / -11,8% | 1,88 - 2,12 | +17,8 / +19,3% | -6 / -8,8% | 1,70 - 1,81 |
+
+I fondi di fine anno (entrata 10 sedute prima della fine, uscita a fine gennaio) sono l'aggiunta piu' solida: 15 anni su 17, poi 5 su 6, ma dopo il 2020 rendono un quarto. Tenerli fino a febbraio o marzo non aggiunge niente. Prossima entrata possibile: dicembre 2027.
+Conto finto `colpi3`: come `colpi2`, con meta' venduta al segnale e il resto sotto la media a 10. Codice dal vivo contro ricerca, luglio 2024 - dicembre 2026: stesse entrate e stesse uscite in 65 operazioni chiuse su 65.
+
+## Ribilanciamento di fine mese
+Funziona su tutte le dieci coppie azioni-obbligazioni nel 2004-12, su nove nel 2012-20 e su tutte nel 2021-26 (da +3 a +84 punti base), non sui controlli con l'oro (GLD-TLT -1, GLD-SPY +35 con t 0,5): la causa e' il flusso dei fondi misti. La migliore e' SPY-LQD (92 punti base, t 3,7; 2021-26 +70). Messe insieme pero' sono la stessa scommessa: dieci coppie Sharpe 0,60 come SPY-TLT da sola, con un calo dimezzato (-5,9% contro -10,2%), e `colpi` non migliora. Entrare a 3-6 sedute da' lo stesso; soglia 3% un po' meglio (t 3,3); tenere 3, 5 o 10 sedute oltre la fine del mese toglie il guadagno nel 2004-12 e nel 2021-26; vendere a +1 escursione non cambia niente; ogni settimana perde.
+
+## Vendita di put (prezzi veri)
+2004-20: +40 punti base al mese, 77% vinte, mese peggiore -28%. Ma e' tutto rischio di mercato: contro la stessa quota di SPY -10 punti base (t -0,8); 2021-26 +5 (t 0,4). Tenere 5, 10 o 15 sedute, chiudere a +1% o a -3%, solo con VIX alto o sopra la media a 200: nessuna versione batte SPY a pari rischio (t massimo 1,1). ETF che vendono opzioni su S&P 500 e Nasdaq: -8 / -52 punti base al mese contro l'indice. Non provate per mancanza di prezzi veri: put lontane dalla pari, scadenze settimanali, uscita a meta' premio.
