@@ -1,12 +1,12 @@
 import json, os, sys, numpy as np, pandas as pd; sys.path.insert(0,'ricerca/crypto'); import prova_crypto as p
 def regolata(E,fin=0):
     d=pd.Series(E,p.ore)[23::24]; r=d.pct_change().fillna(0); i=np.flatnonzero(r.to_numpy()); r=r.iloc[i[0]:]; s=r.rolling(60,min_periods=20).std().shift(1)*365**.5; return r*(.15/s).clip(upper=1.5).fillna(0)
-def regola(a=20,b=10,mb=50,ore24=True,prime=50,lato=0):
+def regola(a=20,b=10,mb=50,ore24=True,prime=50,lato=0,rit=0):
     D=24; T,N=p.T,p.N; C=p.C; h=p.sh(p.hh(a*D),1); l=p.sh(p.ll(a*D),1); hu=p.sh(p.hh(b*D),1); lu=p.sh(p.ll(b*D),1); m=pd.Series(p.F.iloc[:,p.btc] if hasattr(p.F,'iloc') else p.F[:,p.btc]); bs=(m>m.rolling(mb*D,min_periods=int(mb*D*.8)).mean()).to_numpy()[:,None]
     if ore24:
         q=(p.hod==23)[:,None]; g=lambda x:x[23::24]; su=np.zeros((T,N),bool); gi=su.copy(); x=g(C>h); su[23::24]=x&~np.vstack([np.zeros((1,N),bool),x[:-1]]); x=g(C<l); gi[23::24]=x&~np.vstack([np.zeros((1,N),bool),x[:-1]]); e=((C<lu)&q,(C>hu)&q)
     else: su,gi=p.prima(C>h),p.prima(C<l); e=(C<lu,C>hu)
-    ok=p.rk<=prime; seg=np.where(su&bs&ok&(lato>=0),1,np.where(gi&~bs&ok&(lato<=0),-1,0)); return dict(seg=seg,stopd=1.5*p.adr,esci=e)
+    ok=p.rk<=prime; seg=np.where(su&bs&ok&(lato>=0),1,np.where(gi&~bs&ok&(lato<=0),-1,0)); seg=np.vstack([np.zeros((rit,N),int),seg[:T-rit]]) if rit else seg; return dict(seg=seg,stopd=1.5*p.adr,esci=e)
 def misura(n,k,costo=1.,taglio='2020-01-01'):
     E,ops,_=p.gira(**k,costo=costo); 
     # i corti pagano il finanziamento come i lunghi: si toglie dal conto, operazione per operazione, nel giorno d'uscita
@@ -18,6 +18,8 @@ def misura(n,k,costo=1.,taglio='2020-01-01'):
     return o
 if __name__=='__main__':
     dove,fase=sys.argv[1:3]; p.prepara(dove); G=dict(base={},**{'10/5':dict(a=10,b=5),'30/15':dict(a=30,b=15),'40/20':dict(a=40,b=20),'55/20':dict(a=55,b=20),'Bitcoin a 30':dict(mb=30),'Bitcoin a 100':dict(mb=100),'ogni ora':dict(ore24=False),'prime 20':dict(prime=20),'solo lunghi':dict(lato=1),'solo corti':dict(lato=-1)}); out=[]
+    if fase!='aperti':
+        G={k:v|dict(ore24=False) for k,v in G.items() if k!='ogni ora'}|{'ritardo di un\'ora':dict(ore24=False,rit=1)}
     if fase=='chiusi': G={k:G[k] for k in('base','solo lunghi','solo corti')}; i0=int(np.searchsorted(p.ore,pd.Timestamp('2022-01-01')))
     for n,k in G.items():
         q=regola(**k)

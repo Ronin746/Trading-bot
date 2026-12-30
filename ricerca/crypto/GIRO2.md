@@ -10,3 +10,9 @@ Nel primo giro (2017-21) la rottura 20/10 lunga e corta, presa solo quando Bitco
 **A caso:** stessi giorni e stesso numero di ingressi, monete e lato a caso, stesse uscite: lo Sharpe della base deve essere piu' alto di 9 estrazioni su 10.
 **Porta:** base con t almeno 3,4, 200 operazioni, due meta' e costi doppi positivi, e tutte le condizioni sopra. Solo allora `APERTURA.md` e il 2022-26, una volta sola, con la soglia delle aperture (t 2,55).
 Undici prove in piu'.
+
+## Esito del secondo giro
+La base con un controllo al giorno **non passa** (t 1,74; senza le 10 operazioni migliori perde). La stessa regola controllata ogni ora invece arriva a t 3,46, +36% l'anno col rischio regolato, calo -14%, e regge senza le 10 migliori.
+
+## Terzo giro, scritto prima dei numeri
+Una variante su undici che passa puo' essere fortuna. Quindi la versione oraria deve superare da sola le stesse condizioni, con le stesse soglie: vicini orari (10/5, 30/15, 40/20, 55/20, Bitcoin a 30 e a 100, prime 20) tutti con t almeno 2,3 e due meta' positive; solo lunghi t almeno 2; meglio di 9 estrazioni a caso su 10. In piu': ingresso ritardato di un'ora (t almeno 2,3), perche' un vantaggio che vive solo nel primo minuto non si puo' prendere. Nove prove in piu'. Se una condizione manca, il 2022-26 resta chiuso.

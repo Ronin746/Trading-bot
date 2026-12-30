@@ -7,7 +7,7 @@ on:
       passo:
         description: "aperti: agosto 2017 - dicembre 2021. chiusi: fino a oggi, solo dopo che una regola e' passata"
         type: choice
-        options: [aperti, chiusi, insiemi, giro2]
+        options: [aperti, chiusi, insiemi, giro2, giro3]
         default: aperti
 
 permissions:
@@ -41,8 +41,8 @@ jobs:
         if: inputs.passo == 'insiemi'
         run: python -W ignore ricerca/insiemi/serie.py "$BARRE"
       - name: Secondo giro
-        if: inputs.passo == 'giro2' || inputs.passo == 'chiusi'
-        run: python -W ignore ricerca/crypto/prova2.py "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
+        if: inputs.passo == 'giro2' || inputs.passo == 'giro3' || inputs.passo == 'chiusi'
+        run: python -W ignore ricerca/crypto/prova2.py "$BARRE" "$(case "$PASSO" in chiusi) echo chiusi;; giro3) echo orario;; *) echo aperti;; esac)"
       - name: Prova le regole
         if: inputs.passo == 'aperti'
         run: python -W ignore ricerca/crypto/prova_crypto.py "$BARRE" "$PASSO"
