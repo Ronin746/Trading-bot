@@ -93,3 +93,23 @@ Funziona su tutte le dieci coppie azioni-obbligazioni nel 2004-12, su nove nel 2
 
 ## Vendita di put (prezzi veri)
 2004-20: +40 punti base al mese, 77% vinte, mese peggiore -28%. Ma e' tutto rischio di mercato: contro la stessa quota di SPY -10 punti base (t -0,8); 2021-26 +5 (t 0,4). Tenere 5, 10 o 15 sedute, chiudere a +1% o a -3%, solo con VIX alto o sopra la media a 200: nessuna versione batte SPY a pari rischio (t massimo 1,1). ETF che vendono opzioni su S&P 500 e Nasdaq: -8 / -52 punti base al mese contro l'indice. Non provate per mancanza di prezzi veri: put lontane dalla pari, scadenze settimanali, uscita a meta' premio.
+
+## Aggiunta al punto 2: la stessa paura sull'indice (scritta prima dei numeri, 31 dicembre 2026)
+Sui titoli sopravvissuti buona parte del rimbalzo e' del mercato, non dei titoli scelti. Allora si prova l'indice da solo: alla prima chiusura con VIX sopra 30 e indice sceso nelle ultime 3 sedute si compra, si tiene 5 sedute (base) e si rientra finche' la condizione vale; stop 3 escursioni a 20 sedute. Una cosa alla volta: tenuta 1, 3, 10, 20; VIX sopra 25, 35, 40; senza la discesa; uscita quando il VIX torna sotto 25 (al massimo 40 sedute); meta' a 5 e meta' a 20; strumenti S&P 500, Nasdaq 100, Russell 2000, Europa, emergenti, obbligazioni ad alto rendimento, oro. Scelta 1990-2020 a meta' (2004), il 2021-26 mostrato. Confronto: stessa tenuta in giorni a caso. t sugli episodi separati.
+
+## Trend e rottura di Bitcoin (scritto prima dei numeri, 31 dicembre 2026)
+Falliti sugli anni recenti nella forma di oggi. Quattro domande, operazioni singole:
+- **trend**: 20 mercati come il conto `trend`; rottura del massimo o minimo a 100 giorni, uscita a 50, stop 3 escursioni a 20 sedute, rischio uguale. Una cosa alla volta: 20/10, 55/20, 200/100; solo lunghi; meta' a +3 escursioni; scia di 5 escursioni; barre settimanali 20/10 settimane; altri 15 future. 2004-12, 2012-20, mostrato 2021-26.
+- **Bitcoin**: rottura a 20 giorni, uscita a 10, stop 3 escursioni, solo lungo. Una cosa alla volta: 10/5, 55/20, 100/50; meta' a +3 escursioni; scia di 3 e 5 escursioni; settimane 8/4; Ether e le altre dieci monete piu' vecchie. 2015-17, 2018-20, mostrato 2021-26.
+
+### Esito: paura, comprando l'indice
+S&P 500, VIX sopra 30 e indice in discesa da 3 sedute, tenuta 5 sedute: 1990-2020 142 operazioni in 26 episodi, +73 punti base (a caso +12), t sulle operazioni 1,9; Nasdaq 100 +151 (a caso +35), t 3,0; tutte e due le meta' positive. 2021-26: +128 e +209 su 20 operazioni. Meta' a 5 e meta' a 20 sedute: +161 a operazione, 69% vinte, t 2,5, la versione piu' regolare. Tenere 10-20 sedute rende di piu'; soglia 25 rende meno; 35 e 40 di piu' ma quasi mai. Funziona anche su Europa, Giappone ed emergenti (46-137), poco su alto rendimento e oro.
+Il t calcolato sugli episodi (5) e' gonfiato: un episodio finisce proprio quando il mercato risale. Vale quello sulle operazioni, sotto la soglia di 3,6.
+Aggiunta a `colpi`, stop compreso: 2004-20 Sharpe da 1,40 a 1,31-1,36, 2021-26 da 1,37 a 1,40-1,44. Non entra. Conto finto a parte, `paura`, dal 31/12/2026: codice dal vivo contro ricerca, stesse 22 operazioni dal 2024.
+
+### Esito: trend e Bitcoin
+Trend su 20 mercati, 2004-20: oggi (100/50) +0,59 R (t 3,5), ma gli ingressi a caso con la stessa uscita fanno +0,43; solo lunghi 0,96 (t 4,0), piu' lento 0,70, piu' veloce niente (20/10 -0,02). Vendere meta' a +3 escursioni e la scia tolgono guadagno (0,32 e 0,26). Tenuta media 63-98 sedute: non e' piu' trading di poche settimane. 2021-26: 0,16 e 0,32 per i soli lunghi, t sotto 1. Settimane 0,17, poi 0,05. 29 future 0,06.
+Bitcoin 20/10: 38 operazioni nel 2015-20, 2,3 R, quasi tutto dalle dieci migliori (81 su 87); 2021-26 0,45 (t 1,5). Piu' veloce 0,06, meta' venduta 0,22, scia 0,40-0,45. Dieci monete vecchie 0,50 contro 0,29 a caso (t 1,9). Nessuna versione regge meglio di oggi sugli anni recenti.
+
+### Esito: crypto a barre di un'ora (2018-21, monete tolte dal listino comprese)
+Minimi su Bitcoin ed Ether: 4 ore +0,03-0,05 R (t massimo 2,1), un'ora circa zero dopo i costi doppi, un giorno t sotto 1,7. Ritracciamenti 1,1 R ma 287 R su 304 vengono da dieci operazioni, e a caso si fa 0,4-0,8. Svolta oraria 1,4 R come a caso (1,5). Contrazioni: un solo caso. Niente passa.
