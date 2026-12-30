@@ -21,3 +21,5 @@ Una variante su undici che passa puo' essere fortuna. Quindi la versione oraria 
 Tutte le condizioni reggono sul 2017-21: base oraria t 3,46; vicini tra 2,91 e 3,88 con le due meta' positive; solo lunghi 2,47; con un'ora di ritardo 3,56; Sharpe 1,91 contro 0,86-1,44 a caso.
 Prima di aprire: le sigle sospese e ripartite (per esempio una moneta fallita e rinata con lo stesso nome) ora contano come monete nuove. Il terzo giro si rifa' con questa correzione; se la base resta sopra 3,4 si apre.
 Rifatto con le sigle rinate separate: numeri uguali, la base resta a 3,46. Si apre.
+
+**Esito finale:** la versione a ogni ora e' stata aperta sul 2022-26 e non passa (t 0,80). Vedi APERTURA.md.
