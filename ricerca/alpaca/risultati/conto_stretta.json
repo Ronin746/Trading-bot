@@ -1,0 +1,28 @@
+{
+ "fonte": "Alpaca; solo statistiche",
+ "risultati": [
+  {
+   "regola": "conto intero, un terzo a 3 volte e media a 20",
+   "n": 696,
+   "vinti": 27.9,
+   "R": 0.198,
+   "anno": 4.7,
+   "volatilita": 12.8,
+   "sharpe": 0.42,
+   "calo": -13.2,
+   "beta": 0.15,
+   "t_extra": 0.52,
+   "spy_anno": 16.6,
+   "esposizione": 25.4,
+   "posizioni": 2.1,
+   "per_anno": {
+    "2016": -4.8,
+    "2017": 12.3,
+    "2018": -2.9,
+    "2019": 2.2,
+    "2020": 16.6,
+    "2021": 2.4
+   }
+  }
+ ]
+}
