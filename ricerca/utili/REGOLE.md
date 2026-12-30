@@ -28,3 +28,27 @@ Apre almeno il 10% sopra (variante 5% e 8%), controvalore dei primi minuti alto,
 Moduli 4 con acquisti sul mercato (codice P) di almeno 50.000 dollari. Grappolo: almeno due dirigenti o consiglieri diversi in 30 giorni. Compra all'apertura dopo il deposito che completa il grappolo, tiene 20 sedute (varianti 5, 10, 60), stop 3 escursioni, coperto e no. Varianti: un solo dirigente oltre 250.000; solo capo azienda o capo finanza; solo dopo un calo oltre il 20% in 63 sedute; solo sotto 50 milioni al giorno. Esclusi gli acquisti da piani programmati e i depositi oltre 5 giorni dopo l'acquisto.
 
 Righe previste: U1 17, U2 3, U3 2, U4 4, U5 2, U6 8, U7 9, piu' gli ingressi a caso.
+
+# Altri depositi e scadenze: chi e' costretto a vendere o a comprare (scritto prima dei numeri, 31 dicembre 2026)
+Stesso universo, costi, anni e porta. Si cercano guadagni che non vengono dal mercato: conta la versione coperta con SPY.
+## D1. Aumento di capitale
+Deposito 424B5 o 424B4 di una societa' gia' quotata da almeno 60 sedute. Se nella prima seduta utile il titolo perde almeno 5% con volume oltre 3 volte il solito, compra in chiusura: chi ha preso le azioni nuove le ha avute a sconto, la pressione finisce in pochi giorni. Tenuta 10 sedute, stop 3 escursioni. Varianti: 5 e 20 sedute, perdita oltre 10%, solo oltre 20 milioni al giorno.
+## D2. Socio attivo
+Deposito SC 13D (primo, non modifica): qualcuno ha superato il 5% e vuole contare. Compra in chiusura della prima seduta utile, 20 sedute, stop 3 escursioni. Varianti: 5, 10 e 60 sedute; solo se quel giorno sale oltre un'escursione.
+## D3. Bilancio in ritardo o da rifare
+NT 10-K, NT 10-Q, oppure 8-K voce 4.02: vende allo scoperto (oltre 5 milioni al giorno, prestito 5% l'anno) in chiusura, 20 sedute. Varianti: solo voce 4.02; solo se scende oltre un'escursione.
+## D4. Fine del blocco dopo la quotazione
+Titoli quotati da meno di un anno (prima barra dopo gennaio 2016, prezzo e scambi da universo, escluse le societa' veicolo: escursione oltre 2%). Il blocco dei soci finisce di solito dopo 180 giorni di calendario: vende allo scoperto 5 sedute prima, ricompra 2 sedute dopo, prestito 10% l'anno. Varianti: da 10 a 0; compra 2 sedute dopo e tiene 10.
+## D5. Azioni divise
+Divisione in piu' azioni (almeno 1,5 a 1): il giorno e' noto da prima. Compra 10 sedute prima, vende la seduta prima. Varianti: 5 prima; compra il giorno stesso e tiene 10.
+## D6. Vendite fiscali di fine anno
+Tra i titoli del 20% andato peggio da gennaio a meta' dicembre (almeno -30%): compra 6 sedute prima della fine dell'anno, tiene 15 sedute, stop 3 escursioni. Sei fine anno appena: si guarda, non puo' passare.
+Righe: D1 5, D2 5, D3 3, D4 3, D5 3, D6 1, piu' gli ingressi a caso.
+
+# Aperture lontane dalla chiusura, in giornata (scritto prima dei numeri, 31 dicembre 2026)
+**Idea:** un'apertura molto sotto o molto sopra senza una notizia e' spesso solo fretta di chi deve vendere o comprare, e rientra; con una notizia (gli utili) invece prosegue. Il vecchio conto `giornata` usava il prezzo di apertura, che sui titoli piccoli non si prende: qui si entra con barre vere da 5 minuti, titoli usciti dal listino compresi, 2016-21.
+**Titoli:** scambi mediani oltre 10 milioni al giorno (allo scoperto oltre 20), prezzo oltre 5 $. **Salto** = apertura contro chiusura prima, meno lo stesso di SPY; conta se supera 1 escursione e il 3%, e non oltre il 40%. Ogni giorno al massimo i 10 piu' grandi per lato e per tipo. **Tipo:** "utili" se un 8-K voce 2.02 e' arrivato tra le 16 del giorno prima e la mezzanotte del giorno stesso; altrimenti "senza utili". Il titolo deve avere le date.
+**G1, base:** salto in giu' senza utili, compra all'apertura della barra delle 9:35, stop 1 escursione, esce in chiusura. **G2:** salto in su senza utili, allo scoperto. **G3, G4:** con gli utili, nella direzione del salto. Tutte anche coperte con SPY.
+Una cosa alla volta su G1 e G2: ingresso 9:45, 10:00, 10:30; salto oltre 2 escursioni; senza stop; uscita alle 12; tenuta fino alla chiusura del giorno dopo e di 5 giorni dopo; solo oltre 50 milioni al giorno.
+**Costi:** mezzo differenziale d'ingresso prima delle 10 misurato: 9,5 punti base oltre 100 milioni al giorno, 16 da 20 a 100, 26 sotto; in uscita 4, 9, 13. Prestito trascurabile in giornata, 5% l'anno se si tiene. Porta uguale alle altre.
+Righe: 4 basi per 2 (con copertura), 9 cambi per 2, 2 a caso.

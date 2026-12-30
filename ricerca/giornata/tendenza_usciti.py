@@ -74,14 +74,26 @@ def sesta(d,no,da,a,meta):
         y=r.misura(d,x); q=r.riga(y,nome,mezzo=meta); q['anno']=y.groupby(y.g.str[:4]).R.mean().round(2).to_dict()
         for n,v in(('conto',None),('conto_spy200',v2)): q[n]=r.conto(d,y,da,a,verde=v)
         R.append(q); print(json.dumps(q),flush=True)
-    import minimi, uscite, libro as lb
-    minimi.azioni(d,no,da,a,meta,su)
-    try: import rimbalzo; R+=rimbalzo.prove(d,no,rimbalzo.paura(d.g),'2016-04-01',a)
-    except Exception as e: print('rimbalzo fermo:',type(e).__name__,e,flush=True)
-    uscite.tutto(d,no,su,lb.giorno,da,a,'CP')
+    import uscite, libro as lb
     try: uscite.tutto(d,no,su,lb.giorno,da,a,'S')
     except Exception as e: print('S fermata:',type(e).__name__,e,flush=True)
     return R+quinta(d,no,da,a,meta)
+def settima(d,no,da,a,meta):
+    """solo barre di un giorno: azioni attorno agli utili e ad altri depositi, rotazione, rimbalzo con VIX alto, minimi, contrazioni e ritracciamenti"""
+    R=[]; v2=(lambda x:x>pd.Series(x).rolling(200,min_periods=150).mean().to_numpy())(d.k[:,list(d.s).index('SPY')])
+    def su(nome,x):
+        if len(x)<20: R.append(dict(regola=nome,n=len(x))); return
+        y=r.misura(d,x); q=r.riga(y,nome,mezzo=meta); q['anno']=y.groupby(y.g.str[:4]).R.mean().round(2).to_dict()
+        for n,v in(('conto',None),('conto_spy200',v2)): q[n]=r.conto(d,y,da,a,verde=v)
+        R.append(q); print(json.dumps(q),flush=True)
+    sys.path.insert(0,'ricerca/utili'); import utili as ut, depositi as dp, rotazione_usciti as ru, minimi, rimbalzo, uscite, libro as lb; J=ut.carica_date(); E=ut.abbina(d,J)
+    for n,f in {'utili':lambda:ut.prove(d,E,no),'depositi':lambda:dp.prove(d,E,J,no),'rotazione':lambda:ru.prove(d,no),'rimbalzo':lambda:rimbalzo.prove(d,no,rimbalzo.paura(d.g),'2016-04-01',a),'minimi':lambda:minimi.azioni(d,no,da,a,meta,su),'uscite':lambda:uscite.tutto(d,no,su,lb.giorno,da,a,'CP')}.items():
+        try: R+=f() or []
+        except Exception as e: print(n,'fermo:',type(e).__name__,e,flush=True); R.append(dict(regola=n+' FERMO',errore=type(e).__name__))
+    return R
+def ottava(d,no,da,a,meta):
+    """aperture lontane dalla chiusura, in giornata, barre da 5 minuti"""
+    sys.path.insert(0,'ricerca/utili'); import utili as ut, aperture as ap, libro as lb; J=ut.carica_date(); return ap.prove(d,ut.abbina(d,J),J,no,lb.giorno)
 if __name__=='__main__':
-    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti','terza':'stadi_usciti','quarta':'ripresa_usciti','quinta':'bandiera_usciti','sesta':'uscite_usciti'}[quale]
-    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=dict(prima=tutto,seconda=seconda,terza=terza,quarta=quarta,quinta=quinta,sesta=sesta)[quale](d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)
+    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti','terza':'stadi_usciti','quarta':'ripresa_usciti','quinta':'bandiera_usciti','sesta':'uscite_usciti','settima':'azioni_usciti','ottava':'aperture_usciti'}[quale]
+    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=dict(prima=tutto,seconda=seconda,terza=terza,quarta=quarta,quinta=quinta,sesta=sesta,settima=settima,ottava=ottava)[quale](d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)

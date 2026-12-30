@@ -5,12 +5,12 @@ on:
     inputs:
       quale:
         type: choice
-        options: [sesta, quinta, quarta, terza, seconda, prima]
-        default: sesta
+        options: [ottava, settima, sesta, quinta, quarta, terza, seconda, prima]
+        default: settima
 permissions:
   contents: write
 concurrency:
-  group: tendenza
+  group: tendenza-${{ inputs.quale }}
 jobs:
   prova:
     if: github.ref == 'refs/heads/main'
@@ -28,7 +28,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-          ALPACA_AL_MINUTO: "120"
+          ALPACA_AL_MINUTO: ${{ inputs.quale == 'sesta' && '120' || '70' }}
           QUALE: ${{ inputs.quale }}
         run: |
           mkdir -p "$RUNNER_TEMP/barre/risultati"; python -W ignore ricerca/giornata/tendenza_usciti.py "$RUNNER_TEMP/barre" "$QUALE"
