@@ -1,0 +1,34 @@
+name: Notizie sui conti dietro i gap
+# Solo a mano. Escono solo indicatori per titolo e giorno, nessun testo; le chiavi arrivano solo al passo che scarica.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: notizie
+jobs:
+  notizie:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -q -r bot/requisiti.txt
+      - run: git fetch -q origin libro-rotture && git show FETCH_HEAD:libro.csv.gz > "$RUNNER_TEMP/libro.csv.gz"
+      - name: Leggi le notizie
+        env:
+          APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_AL_MINUTO: "100"
+        run: python -W ignore ricerca/giornata/notizie.py "$RUNNER_TEMP/libro.csv.gz" ricerca/alpaca/risultati/gap_notizie.csv
+      - run: |
+          test "$(head -1 ricerca/alpaca/risultati/gap_notizie.csv)" = "g,s,nnot,ntutte,utile,ricavi,sorpresa,stime,crescita,conti"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ricerca/alpaca/risultati; if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "notizie sui conti dietro i gap, solo indicatori"
+          for i in 1 2 3 4; do git push && exit 0; sleep $((i * 5)); git pull --rebase --quiet; done; exit 1
