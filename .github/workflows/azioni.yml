@@ -8,7 +8,7 @@ on:
       passo:
         description: "assaggio: 20 titoli per capire i dati. prove: scarica il 2016-21 e prova le catene. chiusi: anche il 2022-26, solo dopo che una regola e' passata"
         type: choice
-        options: [assaggio, prove, chiusi]
+        options: [assaggio, prove, chiusi, base]
         default: assaggio
 
 permissions:
@@ -46,17 +46,23 @@ jobs:
         run: |
           if [ -z "$APCA_API_KEY_ID" ] || [ -z "$APCA_API_SECRET_KEY" ]; then echo "::error::mancano le chiavi ALPACA_KEY_ID e ALPACA_SECRET_KEY nei segreti del repo"; exit 1; fi
           if [ "$PASSO" = assaggio ]; then python ricerca/alpaca/scarica_alpaca.py assaggio "$BARRE"; else python ricerca/alpaca/scarica_alpaca.py giornaliere "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"; fi
+      - name: Base stretta vicino ai massimi
+        if: inputs.passo == 'base'
+        env:
+          APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -W ignore ricerca/giornata/base_stretta.py "$BARRE"
       - name: Scegli i titoli di ogni giorno
-        if: inputs.passo != 'assaggio'
+        if: inputs.passo != 'assaggio' && inputs.passo != 'base'
         run: python ricerca/alpaca/scarica_alpaca.py scelte "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
       - name: Scarica i minuti dei titoli scelti
-        if: inputs.passo != 'assaggio'
+        if: inputs.passo != 'assaggio' && inputs.passo != 'base'
         env:
           APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python ricerca/alpaca/scarica_alpaca.py minuti "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
       - name: Prova le catene
-        if: inputs.passo != 'assaggio'
+        if: inputs.passo != 'assaggio' && inputs.passo != 'base'
         run: python ricerca/alpaca/prova_catene.py "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
       - name: Ingressi in giornata su tutto l'universo
         if: ${{ !cancelled() && inputs.passo == 'prove' }}
