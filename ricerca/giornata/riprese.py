@@ -77,6 +77,31 @@ def riprese(d,no,A,B):
                 Q.append((d.g[tt],z,tt,e*d.G[tt,z]/d.k[tt,z],sd,y[0],max(y[1],1),y[2],float(r.MEZZO(d.med[t-1,z]))))
         x=pd.DataFrame(Q,columns='g z t e d lordo h res mezzo'.split()); return x
     return pk
+def ripresa(d,no,A,B):
+    """solo il perno dopo lo scivolo dopo un giorno di volume alto, con ogni numero libero"""
+    e10,e20,A_=d.e[10],d.e[20],d.A; j=list(d.s).index('QQQ'); q20=d.k[:,j]>pd.Series(d.k[:,j]).ewm(span=20).mean().to_numpy(); vm=r.sh(R_(d.V,50,'mean')); lv=np.maximum(e10,e20); sl=R_(d.l,3,'min'); T=len(d.g)
+    def pk(forza=.7,dv=2e7,fin=60,volte=3.,giu=5,largo=3.,capA=1.5,uscita=20,mezza=False,mer=True,ott=False,spost=0):
+        with np.errstate(all='ignore'):
+            f63=pd.DataFrame(np.where(d.med>=dv,d.ret[63],np.nan)).rank(axis=1,pct=True).to_numpy(); sb=pd.DataFrame(((d.V>volte*vm)&(d.k>r.sh(d.k))).astype(float)).rolling(fin,min_periods=1).max().to_numpy()>0
+            S=(d.G>10)&(d.med>=dv)&(A_>=.03)&~no&(d.eta>=130)&(f63>forza)&sb&(R_((d.k<e20).astype(float),giu,'sum')>=giu)&(np.abs(e10/e20-1)<=.5*A_)&(R_(d.h,5,'max')/R_(d.l,5,'min')-1<=largo*A_)
+        M={10:e10,20:e20,50:d.m[50]}[uscita]; Q=[]; lib=np.full(len(d.s),-1); rg=np.random.default_rng(spost+5); i0,i1=np.searchsorted(d.g,A),min(np.searchsorted(d.g,B,'right'),T-1)
+        for t in range(i0,i1):
+            if mer and not q20[t-1]: continue
+            for z in np.flatnonzero(S[t-1]):
+                v=lv[t-1,z]
+                if lib[z]>=t or not d.h[t,z]>v: continue
+                a_=A_[t-1,z]; e=max(d.o[t,z],v); tt=t
+                if e/v-1>.5*a_: continue
+                sd=min(max(1-sl[t-1,z]*.999/e,.3*a_),capA*a_)
+                if spost:
+                    tt=t+int(rg.integers(30,120))
+                    if tt>=i1 or not d.o[tt,z]>0: continue
+                    e=d.o[tt,z]
+                St=e*(1-sd); y=(-sd,0,1.) if (d.k if ott else d.l)[tt,z]<=St else porte(d.o,d.h,d.l,d.k,M,e10,A_,tt,z,e,St,mezza,250)
+                if not spost: lib[z]=tt+y[1]
+                Q.append((d.g[tt],z,tt,e*d.G[tt,z]/d.k[tt,z],sd,y[0],max(y[1],1),y[2],float(r.MEZZO(d.med[t-1,z]))))
+        return pd.DataFrame(Q,columns='g z t e d lordo h res mezzo'.split())
+    return pk
 def aste(d,no,A,B):
     AS=asta(d.h,d.l,d.k,35,40); h5=pd.DataFrame(d.h).rolling(5,min_periods=3).max().to_numpy()
     def ph(su=1.9,n0=10,n1=25,giu=.25,liv="cima",stop=.08,media=20,spost=0,dv=2e6,insegue=.05,verde=False,ott=False):

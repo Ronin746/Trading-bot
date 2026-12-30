@@ -94,3 +94,17 @@ I gap restano **non giudicati**: sono stati provati solo come gap con volume alt
 
 ## Terza prova con gli usciti (scritta prima, `stadi.py`, `tendenza_usciti.py` terza)
 Tre idee, regole fissate prima, scelte solo qui sul 2017-21 con gli usciti. 1) Base lunga a settimane: media a 30 settimane piatta o in salita, chiusura settimanale sopra il massimo di 30 settimane con volume doppio delle 4 prima, forza sull'indice, stop sotto le ultime 4 settimane; anche con ordine in giornata e al ritorno. 2) Prezzo medio ancorato all'ultima notizia, al massimo e al minimo di 60 sedute: lo tocca, ci chiude sopra, si compra sopra il massimo di ieri. 3) Bandiera dopo +90% in 40 sedute, stop 5%, non oltre il 2% sopra la cima. Ognuna ha i vicini e il caso. "Ottimista" conta lo stop del giorno d'ingresso solo se la chiusura e' sotto: il vero sta in mezzo.
+
+### Risultato della seconda prova: nessuna passa
+2017-21, 8.762 titoli con gli usciti, costi del broker.
+
+| | operazioni | vinte | R | R 2017-giu 2019 | R lug 2019-21 | t | a caso |
+|---|---|---|---|---|---|---|---|
+| accumulo, stop di almeno un'escursione, 10% piu' forte | 5.905 | 22% | 0,08 | 0,11 | 0,04 | 0,8 | 0,01 |
+| perno dopo lo scivolo | 2.361 | 24% | 0,13 | -0,02 | 0,21 | 1,7 | -0,02 |
+| lo stesso dopo un giorno di volume triplo | 1.248 | 26% | 0,24 | 0,09 | 0,32 | 2,2 | -0,02 |
+| ripresa della 10 | 11.010 | 29% | 0,10 | 0,07 | 0,12 | 1,1 | 0,04 |
+| rottura di una pausa sopra la 20 | 2.424 | 31% | 0,03 | -0,05 | 0,07 | 0,4 | 0,04 |
+| bandiera dopo un raddoppio | 985 | 26% | -0,15 | -0,33 | -0,11 | -2,3 | 0,09 |
+
+La migliore, il perno dopo un volume triplo, e' stata riletta sugli anni prima coi soli superstiti, che semmai abbelliscono: 0,06 R nel 2004-10 e -0,22 R (t -3,5) da meta' 2010 al 2016. Guadagna solo nel 2017 e nel 2020, e nel 2017-20 le 10 operazioni migliori fanno 180 R su 198. Scartata senza aprire il 2022-26.

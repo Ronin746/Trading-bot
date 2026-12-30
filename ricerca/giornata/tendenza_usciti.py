@@ -46,6 +46,17 @@ def terza(d,no,da,a,meta):
     ph=rp.aste(d,no,da,a)
     for n,k in (('bandiera stop 5%',{}),('bandiera stop 5%, asta 70%',dict(su=1.7)),('bandiera stop 5%, uscita sulla 10',dict(media=10)),('bandiera stop 5%, mercato verde',dict(verde=True)),('bandiera stop 5%, ottimista',dict(ott=True)),('bandiera stop 5% a caso',dict(spost=1))): su(n,ph(stop=.05,insegue=.02,**k))
     return R
+def quarta(d,no,da,a,meta):
+    import riprese as rp; R=[]; v2=(lambda x:x>pd.Series(x).rolling(200,min_periods=150).mean().to_numpy())(d.k[:,list(d.s).index('SPY')])
+    def su(nome,x):
+        if len(x)<20: R.append(dict(regola=nome,n=len(x))); return
+        y=r.misura(d,x); q=r.riga(y,nome,mezzo=meta); q['anno']=y.groupby(y.g.str[:4]).R.mean().round(2).to_dict()
+        for n,v in(('conto',None),('conto_spy200',v2)): q[n]=r.conto(d,y,da,a,verde=v)
+        R.append(q); print(json.dumps(q),flush=True)
+    pk=rp.ripresa(d,no,da,a)
+    V={'base':{},'forza 0,5':dict(forza=.5),'forza 0,9':dict(forza=.9),'5 milioni':dict(dv=5e6),'50 milioni':dict(dv=5e7),'volume entro 30':dict(fin=30),'volume entro 120':dict(fin=120),'volume doppio':dict(volte=2.),'sotto da 3':dict(giu=3),'sotto da 8':dict(giu=8),'larghezza 2':dict(largo=2.),'larghezza 4':dict(largo=4.),'stop 1':dict(capA=1.),'stop 2':dict(capA=2.),'uscita 10':dict(uscita=10),'uscita 50':dict(uscita=50),'meta estesa':dict(mezza=True),'senza mercato':dict(mer=False),'ottimista':dict(ott=True),'caso 1':dict(spost=1),'caso 2':dict(spost=2),'caso 3':dict(spost=3)}
+    for n,k in V.items(): su('ripresa, '+n,pk(**k))
+    return R
 if __name__=='__main__':
-    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti','terza':'stadi_usciti'}[quale]
-    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=dict(prima=tutto,seconda=seconda,terza=terza)[quale](d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)
+    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti','terza':'stadi_usciti','quarta':'ripresa_usciti'}[quale]
+    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=dict(prima=tutto,seconda=seconda,terza=terza,quarta=quarta)[quale](d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)
