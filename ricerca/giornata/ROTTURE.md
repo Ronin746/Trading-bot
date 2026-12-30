@@ -85,3 +85,9 @@ Stesse date e soglie della prima: accumulo con stop di almeno un'escursione medi
 | contrazioni, 10% piu' forte | 1.212 | 29% | 0,10 | 0,18 | -0,03 | 1,4 |
 
 Nessuna passa e nessuna delle 74 versioni e' positiva nelle due meta' con t sopra 1,6. Comprare il giorno stesso vale circa 0,2 R piu' del giorno dopo e del caso, ma i costi ne prendono 0,14 e il resto sta in poche operazioni: le 10 migliori valgono piu' di tre volte la somma di tutte. Il 2022-26 resta chiuso.
+
+I gap restano **non giudicati**: sono stati provati solo come gap con volume alto. Lo schema vero chiede utili sorprendenti dietro il gap, e le notizie storiche non sono piu' disponibili dalla fonte dei dati. Il -0,15 riguarda tutti i gap insieme, non quelli sugli utili.
+
+## Due regole nuove per tutte le prove (30/12)
+1. Le regole sui titoli forti si scelgono solo su dati che contengono anche i titoli usciti dal listino. I dati coi soli superstiti servono a controllare le definizioni e il codice, mai a scegliere.
+2. Per ogni candidato si mostra la somma dei guadagni in R e quanto ne viene dalle 10 operazioni migliori (`somma` e `dieci` nelle tabelle). Se senza le 10 migliori la somma va sotto zero, va detto accanto al risultato.
