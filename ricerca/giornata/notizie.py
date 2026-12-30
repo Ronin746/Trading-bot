@@ -12,7 +12,12 @@ def prendi(sim,da,a):
             m=len(sim)//2; return prendi(sim[:m],da,a)+prendi(sim[m:],da,a)
         out+=j.get('news') or []; tok=j.get('next_page_token')
         if not tok: return out
+def saggio():
+    for n,q in {'solo simbolo':dict(symbols='AAPL'),'dal':dict(symbols='AAPL',start='2020-07-30T19:59:00Z'),'dal al':dict(symbols='AAPL',start='2020-07-30T19:59:00Z',end='2020-07-31T13:30:00Z'),'date':dict(symbols='AAPL',start='2020-07-30',end='2020-08-01'),'crescente':dict(symbols='AAPL',start='2020-07-30T00:00:00Z',end='2020-08-02T00:00:00Z',sort='asc'),'tutti i simboli':dict(start='2020-07-30T00:00:00Z',end='2020-08-02T00:00:00Z'),'2017':dict(symbols='AAPL',start='2017-01-30T00:00:00Z',end='2017-02-03T00:00:00Z'),'2025':dict(symbols='AAPL',start='2025-06-01T00:00:00Z',end='2025-06-10T00:00:00Z')}.items():
+        j=s.chiedi(s.DATI,'/v1beta1/news',limit=10,**q); w=j.get('news') or []; print(n,list(j),len(w),[z.get('created_at','')[:16] for z in w[:2]],j.get('errore'),flush=True)
 if __name__=='__main__':
+    saggio()
+    if len(sys.argv)<3: sys.exit()
     x=pd.read_csv(sys.argv[1],usecols=['schema','g','s','ing','salto','dv'],low_memory=False); q=x[(x.schema=='E')&(x.salto>=.08)&(x.dv>=1)][['g','s']].drop_duplicates(); q=q[q.s.str.match(r'^[A-Z]{1,5}(\.[AB])?$')]
     print('prova AAPL',len(prendi(['AAPL'],'2020-07-30T19:59:00Z','2020-07-31T13:30:00Z')),dict(err),flush=True)
     cal=sorted({str(z)[:10] for z in pd.bdate_range('2016-01-01','2021-12-31')}); pos={g:i for i,g in enumerate(cal)}; R=[]

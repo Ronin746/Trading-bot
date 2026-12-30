@@ -69,3 +69,19 @@ Stesse date e soglie della prima: accumulo con stop di almeno un'escursione medi
 
 ## Rientri di pochi giorni su azioni molto liquide, 2004-20 (`rientri.py`)
 500 titoli piu' scambiati, sopra la 200, RSI a 2 giorni sotto 5, comprati in chiusura e venduti sopra la media a 5: 33.200 operazioni, 67% vinte, +27 punti base, 0,03 R, t 2,3. Vendendo SPY contro, il guadagno sparisce: e' il rimbalzo dell'indice, che colpi compra gia' con una sola operazione. Scartati.
+
+## Al minuto con gli usciti, agosto 2016 - 2021: risultati
+8.762 titoli, costi del broker compresi. Mezzo differenziale quotato all'ingresso, mediana: 4-10 punti base sopra i 100 milioni scambiati al giorno, 9-16 tra 20 e 100, 13-26 tra 5 e 20, 22-33 tra 2 e 5; il valore piu' alto e' nella prima mezz'ora.
+
+| | operazioni | vinte | R | R 2016-mar 2019 | R apr 2019-21 | t |
+|---|---|---|---|---|---|---|
+| rottura stretta, massimo dei primi 5 minuti | 1.382 | 29% | 0,05 | -0,17 | 0,16 | 0,4 |
+| stesso, primi 60 minuti | 954 | 35% | 0,10 | -0,11 | 0,22 | 1,0 |
+| stesso, comprata il giorno dopo | 1.230 | 27% | -0,13 | -0,37 | 0,01 | -1,4 |
+| titoli forti in momenti a caso | 2.584 | 21% | -0,17 | -0,21 | -0,15 | -2,3 |
+| gap di almeno il 10% | 2.312 | 29% | -0,15 | 0,01 | -0,25 | -2,6 |
+| parabola al ribasso, grandi, sotto il prezzo medio | 1.396 | 27% | 0,12 | -0,37 | 0,18 | 0,8 |
+| rottura larga | 4.196 | 29% | 0,03 | -0,01 | 0,05 | 0,4 |
+| contrazioni, 10% piu' forte | 1.212 | 29% | 0,10 | 0,18 | -0,03 | 1,4 |
+
+Nessuna passa e nessuna delle 74 versioni e' positiva nelle due meta' con t sopra 1,6. Comprare il giorno stesso vale circa 0,2 R piu' del giorno dopo e del caso, ma i costi ne prendono 0,14 e il resto sta in poche operazioni: le 10 migliori valgono piu' di tre volte la somma di tutte. Il 2022-26 resta chiuso.
