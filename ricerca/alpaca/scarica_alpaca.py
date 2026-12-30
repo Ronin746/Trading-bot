@@ -75,7 +75,7 @@ def elenco(C):
     noti = {x["symbol"] for st in ("active", "inactive") for x in chiedi(CONTO, "/v2/assets", status=st, asset_class="us_equity")}; buoni = lambda s: s and s[0].isalpha() and all(c.isalnum() or c == "." for c in s) and s.isupper() and s.isascii()
     sig = sorted({"".join(x) for n in (1, 2, 3, 4) for x in product(Z, repeat=n)} | {s for s in noti if buoni(s) and len(s) < 8}, key=lambda s: (s not in ("SPY", "QQQ"), s)); sig = sig[:int(os.environ.get("ALPACA_SIGLE", 10 ** 9))]; anni, male, n = {}, [], 800
     for i in range(0, len(sig), n):
-        x, e = sicure(sig[i:i + n], INIZIO, FINE, "12Month", asof="-"); male += e
+        x, e = sicure(sig[i:i + n], "2015-12-01", FINE, "12Month", asof="-"); male += e          # la barra del 2016 porta la data del 1 gennaio
         for s, b in x: anni.setdefault(s, set()).add(int(b["t"][:4]))
         if i == 0 and len(e) > 200: sys.exit("Alpaca rifiuta le sigle sconosciute: serve un altro modo per l'elenco")
         if i // n % 100 == 0: print("sigle", i, "trovate", len(anni), flush=True)
@@ -85,6 +85,7 @@ def giornaliere(C, quali="aperti"):
     sim = elenco(C); print("titoli con barre", len(sim), flush=True); male = []
     for y in range(int(INIZIO[:4]), int(FINE[:4]) + 1 if quali == "chiusi" else CHIUSI):
         d = C / ("chiusi" if y >= CHIUSI else "aperti") / "giornaliere"; q_ = [s for s, a in sorted(sim.items()) if y in a or y - 1 in a]
+        if len(q_) < 1000 and "ALPACA_SIGLE" not in os.environ: sys.exit(f"solo {len(q_)} titoli nel {y}: elenco sbagliato")
         for i in range(0, len(q_), 1000):
             p = d / f"{y}_{i // 1000:02d}.csv.gz"
             if p.exists(): continue

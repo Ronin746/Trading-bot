@@ -58,15 +58,33 @@ jobs:
       - name: Prova le catene
         if: inputs.passo != 'assaggio'
         run: python ricerca/alpaca/prova_catene.py "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
+      - name: Ingressi in giornata su tutto l'universo
+        if: ${{ !cancelled() && inputs.passo == 'prove' }}
+        env:
+          APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -W ignore ricerca/giornata/libro.py "$BARRE"
       - name: Controlla che escano solo statistiche
+        if: ${{ !cancelled() }}
         run: |
           cd "$BARRE/risultati"; ls -l
           if find . -type f ! -name '*.json' ! -name '*.md' | grep -q .; then echo "::error::file inatteso nei risultati"; exit 1; fi
           if [ "$(du -sk . | cut -f1)" -gt 300 ]; then echo "::error::risultati troppo grandi per essere solo statistiche"; exit 1; fi
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: risultati
           path: ${{ runner.temp }}/barre/risultati
+          retention-days: 5
+      - name: Il libro contiene solo operazioni simulate, nessun prezzo
+        if: ${{ !cancelled() && inputs.passo == 'prove' }}
+        run: |
+          test "$(zcat "$BARRE/libro/libro.csv.gz" | head -1)" = "giorno,simbolo,regola,oltre100,R,bp,costo,notti"; ls -l "$BARRE/libro"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && inputs.passo == 'prove' }}
+        with:
+          name: libro
+          path: ${{ runner.temp }}/barre/libro
           retention-days: 5
       - name: Butta le barre
         if: always()
@@ -74,6 +92,7 @@ jobs:
 
   salva:
     needs: scarica-e-prova
+    if: ${{ !cancelled() && inputs.passo != '' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -90,3 +109,12 @@ jobs:
           git add ricerca/alpaca/risultati; if git diff --cached --quiet; then echo "Niente di nuovo."; exit 0; fi
           git commit -q -m "prove sulle azioni, $PASSO"
           for i in 1 2 3 4; do git push && exit 0; sleep $((i * 5)); git pull --rebase --quiet; done; exit 1
+      - uses: actions/download-artifact@v4
+        if: inputs.passo == 'prove'
+        with:
+          name: libro
+          path: ${{ runner.temp }}/libro
+      - name: Il libro delle operazioni simulate va in un ramo a parte
+        if: inputs.passo == 'prove'
+        run: |
+          git switch -q --orphan libro-giornata; cp "$RUNNER_TEMP/libro/libro.csv.gz" .; git add libro.csv.gz; git commit -q -m "operazioni simulate in giornata"; git push -q -f origin libro-giornata

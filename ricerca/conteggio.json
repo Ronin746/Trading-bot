@@ -101,6 +101,24 @@
    "giro": 10,
    "varianti": 39,
    "cosa": "rotazione e ingressi filtrati da un punteggio composito a piu' fattori (formula non pubblicata): non passa"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 11,
+   "varianti": 20,
+   "cosa": "ingressi giornalieri filtrati da un punteggio composito, su due universi per dollari scambiati: non passa"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 12,
+   "varianti": 26,
+   "cosa": "crypto a un'ora, 2017-21: nessuna passa. Regole in crypto/REGOLE.md"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 13,
+   "varianti": 19,
+   "cosa": "cambi a un'ora, 2012-18: nessuna passa. Regole in forex/REGOLE.md"
   }
  ]
 }
