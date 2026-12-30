@@ -57,7 +57,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-        run: python -W ignore bot/stretta.py prova "$BARRE"
+        run: python -W ignore ricerca/giornata/ciclo.py "$BARRE"; python -W ignore bot/stretta.py prova "$BARRE"
       - name: Basi lunghe rotte con volume doppio
         if: ${{ !cancelled() && inputs.passo == 'base' }}
         env:
