@@ -1,0 +1,29 @@
+{
+ "fonte": "Alpaca; solo statistiche",
+ "risultati": [
+  {
+   "regola": "D",
+   "n": 1837,
+   "vinti": 48.0,
+   "R": 0.007,
+   "R_1": 0.069,
+   "R_2": -0.045,
+   "bp": 22.4,
+   "bp_doppi": 2.4,
+   "t": 0.08,
+   "t_contro_caso": -0.55,
+   "passa": false
+  },
+  {
+   "regola": "D a caso",
+   "n": 18580,
+   "vinti": 49.7,
+   "R": 0.022,
+   "R_1": 0.02,
+   "R_2": 0.023,
+   "bp": 13.7,
+   "bp_doppi": -6.3,
+   "t": 0.46
+  }
+ ]
+}

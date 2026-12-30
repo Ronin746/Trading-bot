@@ -1,0 +1,125 @@
+{
+ "fonte": "Alpaca; solo statistiche",
+ "risultati": [
+  {
+   "regola": "a caso",
+   "n": 3555,
+   "vinti": 30.3,
+   "R": 0.023,
+   "R_1": -0.16,
+   "R_2": 0.112,
+   "bp": 4.9,
+   "bp_doppi": -9.5,
+   "t": 0.63,
+   "passa": false
+  },
+  {
+   "regola": "base",
+   "n": 1185,
+   "vinti": 29.2,
+   "R": 0.111,
+   "R_1": 0.109,
+   "R_2": 0.111,
+   "bp": 30.9,
+   "bp_doppi": 16.8,
+   "t": 1.43,
+   "passa": false
+  },
+  {
+   "regola": "senza forza",
+   "n": 1753,
+   "vinti": 29.2,
+   "R": 0.06,
+   "R_1": -0.003,
+   "R_2": 0.076,
+   "bp": 20.9,
+   "bp_doppi": 6.8,
+   "t": 1.49,
+   "passa": false
+  },
+  {
+   "regola": "senza massimi",
+   "n": 1817,
+   "vinti": 29.9,
+   "R": 0.104,
+   "R_1": 0.128,
+   "R_2": 0.098,
+   "bp": 27.5,
+   "bp_doppi": 13.4,
+   "t": 1.28,
+   "passa": false
+  },
+  {
+   "regola": "senza contrazione",
+   "n": 4822,
+   "vinti": 29.9,
+   "R": 0.033,
+   "R_1": 0.016,
+   "R_2": 0.038,
+   "bp": 12.8,
+   "bp_doppi": -1.5,
+   "t": 0.98,
+   "passa": false
+  },
+  {
+   "regola": "senza tirato",
+   "n": 1729,
+   "vinti": 28.0,
+   "R": 0.067,
+   "R_1": 0.121,
+   "R_2": 0.051,
+   "bp": 17.9,
+   "bp_doppi": 3.7,
+   "t": 0.88,
+   "passa": false
+  },
+  {
+   "regola": "un terzo, media a 20",
+   "n": 1185,
+   "vinti": 27.8,
+   "R": 0.269,
+   "R_1": 0.267,
+   "R_2": 0.27,
+   "bp": 62.0,
+   "bp_doppi": 47.9,
+   "t": 1.7,
+   "passa": false
+  },
+  {
+   "regola": "rottura di 5 sedute",
+   "n": 668,
+   "vinti": 27.1,
+   "R": 0.084,
+   "R_1": 0.245,
+   "R_2": 0.043,
+   "bp": 32.2,
+   "bp_doppi": 18.5,
+   "t": -0.03,
+   "passa": false
+  },
+  {
+   "regola": "senza ritardo",
+   "n": 1294,
+   "vinti": 30.2,
+   "R": 0.139,
+   "R_1": 0.098,
+   "R_2": 0.15,
+   "bp": 42.4,
+   "bp_doppi": 28.3,
+   "t": 1.42,
+   "passa": false
+  },
+  {
+   "regola": "senza attesa",
+   "n": 1267,
+   "vinti": 28.8,
+   "R": 0.114,
+   "R_1": 0.137,
+   "R_2": 0.108,
+   "bp": 29.8,
+   "bp_doppi": 15.7,
+   "t": 1.52,
+   "passa": false
+  }
+ ]
+}

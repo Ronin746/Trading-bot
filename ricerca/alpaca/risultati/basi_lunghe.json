@@ -1,0 +1,123 @@
+{
+ "fonte": "Alpaca; solo statistiche",
+ "titoli": 6073,
+ "risultati": [
+  {
+   "regola": "A a caso",
+   "n": 2663,
+   "vinti": 37.1,
+   "R": 0.112,
+   "R_1": 0.197,
+   "R_2": 0.018,
+   "bp": 90.9,
+   "bp_doppi": 70.9,
+   "mediana": -159.0,
+   "t": 1.36,
+   "passa": false
+  },
+  {
+   "regola": "A apertura",
+   "n": 529,
+   "vinti": 42.9,
+   "R": 0.249,
+   "R_1": 0.355,
+   "R_2": 0.133,
+   "bp": 248.6,
+   "bp_doppi": 228.6,
+   "mediana": -321.5,
+   "t": 2.01,
+   "passa": false
+  },
+  {
+   "regola": "A in giornata",
+   "n": 265,
+   "vinti": 14.0,
+   "R": 0.163,
+   "R_1": -0.052,
+   "R_2": 0.377,
+   "bp": 95.8,
+   "bp_doppi": 75.8,
+   "mediana": -173.3,
+   "t": 0.6,
+   "passa": false
+  },
+  {
+   "regola": "B a caso",
+   "n": 230,
+   "vinti": 41.7,
+   "R": 0.307,
+   "R_1": 0.278,
+   "R_2": 0.356,
+   "bp": 208.8,
+   "bp_doppi": 188.8,
+   "mediana": -138.2,
+   "t": 1.92,
+   "passa": false
+  },
+  {
+   "regola": "B apertura",
+   "n": 45,
+   "vinti": 40.0,
+   "R": 0.069,
+   "R_1": 0.184,
+   "R_2": -0.14,
+   "bp": 57.3,
+   "bp_doppi": 37.3,
+   "mediana": -444.4,
+   "t": 0.28,
+   "passa": false
+  },
+  {
+   "regola": "B in giornata",
+   "n": 21,
+   "vinti": 4.8,
+   "R": -0.754,
+   "R_1": -0.493,
+   "R_2": -1.277,
+   "bp": -135.1,
+   "bp_doppi": -155.1,
+   "mediana": -166.8,
+   "t": -1.69,
+   "passa": false
+  },
+  {
+   "regola": "C a caso",
+   "n": 1375,
+   "vinti": 37.2,
+   "R": 0.207,
+   "R_1": -0.033,
+   "R_2": 0.234,
+   "bp": 166.0,
+   "bp_doppi": 146.0,
+   "mediana": -168.6,
+   "t": 1.43,
+   "passa": false
+  },
+  {
+   "regola": "C apertura",
+   "n": 275,
+   "vinti": 24.7,
+   "R": 0.555,
+   "R_1": -0.186,
+   "R_2": 0.636,
+   "bp": 444.1,
+   "bp_doppi": 424.1,
+   "mediana": -820.0,
+   "t": 0.91,
+   "passa": false
+  },
+  {
+   "regola": "C in giornata",
+   "n": 136,
+   "vinti": 15.4,
+   "R": 0.351,
+   "R_1": -0.149,
+   "R_2": 0.4,
+   "bp": 221.6,
+   "bp_doppi": 201.6,
+   "mediana": -402.7,
+   "t": 0.6,
+   "passa": false
+  }
+ ]
+}
