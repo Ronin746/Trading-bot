@@ -28,3 +28,7 @@ Escursione = media a 14 giorni di massimo meno minimo del giorno. Ore UTC per i 
 12-13 vicino alla media pesata: tendenza dalle 9:30 oltre 0,5 escursioni e ritorno alla media pesata; si segue fino a sera. Tutti; SPY e QQQ.
 14 pomeriggio contro mattina: alle 13 oltre 0,75 escursioni dalle 9:30, si va contro fino a sera.
 15-16 rottura a 20 giorni vista in giornata: esce sotto il minimo a 10 giorni; solo oro, argento, petrolio e gas.
+
+## Risultati (30 dicembre 2026)
+**Cambi:** nessuna delle 19 passa. La migliore, seguire una scossa per 4 ore, ha t 0,68 e perde a costi doppi.
+**CFD:** nessuna delle 16 passa. In giornata quasi tutte perdono piu' o meno i costi. La zona di rumore su SPY e QQQ va in pari (t 0,70). La rottura a 20 giorni guadagna 0,17 volte il rischio su 490 operazioni, ma ha t 0,16 una volta tolto il mercato e perde a costi doppi.
