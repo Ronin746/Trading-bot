@@ -75,7 +75,10 @@ def sesta(d,no,da,a,meta):
         for n,v in(('conto',None),('conto_spy200',v2)): q[n]=r.conto(d,y,da,a,verde=v)
         R.append(q); print(json.dumps(q),flush=True)
     import minimi, uscite, libro as lb
-    minimi.azioni(d,no,da,a,meta,su); uscite.tutto(d,no,su,lb.giorno,da,a,'CP')
+    minimi.azioni(d,no,da,a,meta,su)
+    try: import rimbalzo; R+=rimbalzo.prove(d,no,rimbalzo.paura(d.g),'2016-04-01',a)
+    except Exception as e: print('rimbalzo fermo:',type(e).__name__,e,flush=True)
+    uscite.tutto(d,no,su,lb.giorno,da,a,'CP')
     try: uscite.tutto(d,no,su,lb.giorno,da,a,'S')
     except Exception as e: print('S fermata:',type(e).__name__,e,flush=True)
     return R+quinta(d,no,da,a,meta)
