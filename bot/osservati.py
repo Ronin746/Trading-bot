@@ -28,6 +28,7 @@ COSA = {"minimi": ("compra gli indici che chiudono sui minimi del giorno", "osse
         "pullback_sera": ("come pullback, ma compra alle 15:30 con stop a un'escursione", "osservato"),
         "ribilanciamenti": ("anticipa i fondi 60/40 che riportano i pesi a posto: S&P 500 contro Treasury a 10 anni", "osservato: porta 1 si, porta 2 no"), "finemese": ("Treasury a 10 anni negli ultimi 3 giorni del mese", "osservato: porta 1 si, porta 2 no"),
         "nucleo": ("meta' rischio S&P 500, meta' i tre sistemi che passano la porta 1", "osservato"), "mezzora": ("ultima mezz'ora contro la direzione della giornata, tre indici", "osservato: idea nata dai dati 2024-26"),
+        "rotazione": ("i 5 migliori di 20 ETF per forza, trend, volatilita' e correlazione; un quarto si rifa' ogni settimana", "osservato: porta 1 non superata"), "rotazione_haa": ("rotazione di Keller e Keuning (HAA, 2023), una volta al mese", "osservato: porta 1 non superata"),
         "insieme": ("i primi otto messi insieme a parita' di rischio", "osservato")}
 PRIMI = ["minimi", "gap", "pullback", "fondi", "bitcoin", "trend", "put", "volatilita"]
 
@@ -279,6 +280,7 @@ class Dati_:
             import dati as D
             u = D.universo(); tenuti = {k for n in ("gap", "pullback", "pullback_sera") for k in (leggi_o(STATO / f"{n}.json").get("posizioni") or {})}; x = prendi(["SPY", "QQQ", "^IRX"] + sorted(set(u["storico"]) | set(u["giornaliero"]) | tenuti), s.fine, 560); d = D.in_matrici(x, s.fine, 30); return d, Segnali(d)
         return s._("azioni", f)
+    def rotazione(s): return s._("rotazione", lambda: (lambda x: Quadro(x, x["Close"]["SPY"].dropna().index))(prendi(ROTA + ["SHY"], s.fine, 640)))
     def bitcoin(s):
         def f():
             import yfinance as yf
@@ -464,6 +466,39 @@ def c_nucleo(st, da, tetto=4.0):
     g = pd.Timestamp(st["ultima"]); st["quote"] = {a: round(float(b), 3) for a, b in P.iloc[-1].items()}
     for a, b in st["quote"].items(): m.dec.append(dict(id=f"{g.date()}|{a}", decisa_dopo=str(g.date()), scritta_utc=adesso(), simbolo=a, ordine=f"pesa {b * 100:.0f}% del capitale", livello="", stop="", perche="stessa parte di rischio"))
     st.pop("nuovo", None); return m
+ROTA = "SPY QQQ IWM EFA EEM EWJ VNQ XLK XLF XLE XLV XLP XLU IEF TLT LQD HYG TIP GLD DBC".split()
+def _numero(g):
+    """Sedute dal 2 giugno 2003: decide quale quarto del portafoglio tocca rifare."""
+    d = pd.Timestamp("2003-06-02").date(); return sum(K.seduta(d + timedelta(i)) for i in range((g.date() - d).days))
+def pesi_rotazione(q):
+    c = q.C[ROTA]; R = c.pct_change(fill_method=None); F = sum(c / c.shift(n) - 1 for n in (21, 63, 126, 252)) / 4; V = R.rolling(63).std(); T = c > c.rolling(200).mean(); n0 = _numero(q.cal[0]); fatti = {}
+    def scelta(t):
+        f = F.iloc[t]; ok = [k for k in ROTA if np.isfinite(f[k]) and T.iloc[t][k]]; w = {}
+        if ok:
+            pf, pv, Q = f[ok].rank(pct=True), V.iloc[t][ok].rank(ascending=False, pct=True), R[ok].iloc[t - 125:t + 1].corr(); presi = []
+            while len(presi) < min(5, len(ok)):
+                r = [k for k in ok if k not in presi]; z = pf[r] + pv[r]
+                if presi: z = z + Q.loc[r, presi].mean(axis=1).rank(ascending=False, pct=True)
+                presi.append(z.idxmax())
+            w = {k: .2 for k in presi}
+        vuoti = 1 - sum(w.values())
+        if vuoti > 1e-9 and T.iloc[t]["IEF"]: w["IEF"] = w.get("IEF", 0) + vuoti
+        return w
+    W = pd.DataFrame(0., q.cal, ROTA); ora = {}
+    for t in range(253, len(q.cal)):
+        if (n0 + t) % 5 == 0: ora[((n0 + t) // 5) % 4] = scelta(t)
+        for w in ora.values():
+            for k, x in w.items(): W.iat[t, ROTA.index(k)] += x / 4
+    return W
+def c_rotazione(st, da): q = da.rotazione(); n0 = _numero(q.cal[0]); return conto_pesi("rotazione", st, da, q, pesi_rotazione(q), lambda k: .0005, "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200", lambda g, o, v: (n0 + q.cal.get_loc(g)) % 5 == 0)
+def c_haa(st, da):
+    """Forza = media dei rendimenti a 1, 3, 6 e 12 mesi. Se TIP e' negativo tutto nel meglio tra IEF e cassa (SHY); se no i 4 migliori di 8, e chi e' negativo lascia il posto alla difesa."""
+    q = da.rotazione(); fini = [g for g in q.cal if _fine(g) == 0]; M = q.C.loc[fini]; F = sum(M / M.shift(n) - 1 for n in (1, 3, 6, 12)) / 4; W = {}
+    for g in fini[12:]:
+        f = F.loc[g]; dif = "IEF" if f["IEF"] > f["SHY"] else "SHY"; w = {}
+        for k in sorted("SPY IWM EFA EEM VNQ DBC IEF TLT".split(), key=lambda k: -f[k])[:4]: k = k if f["TIP"] > 0 and f[k] > 0 else dif; w[k] = w.get(k, 0) + .25
+        W[g] = w
+    tab = pd.DataFrame.from_dict(W, orient="index").reindex(columns=ROTA + ["SHY"]).fillna(0).reindex(q.cal).ffill().fillna(0); return conto_pesi("rotazione_haa", st, da, q, tab, lambda k: .0005, "tra i 4 piu' forti a fine mese, o difesa se TIP scende", lambda g, o, v: _fine(g) == 0)
 def c_mezzora(st, da):
     """Alle 15:30 di New York va contro il rendimento da ieri in chiusura, su SPY, QQQ e IWM (un terzo l'uno, costo da micro future), e chiude alle 16. Le sedute corte si saltano."""
     q = da.quadro(); S = ["SPY", "QQQ", "IWM"]; spy, tas = da.spy(), da.tasso() / 252
@@ -505,7 +540,7 @@ def c_insieme(st, da):
     st.pop("nuovo", None); return m
 
 
-CONTI = {"minimi": c_minimi, "gap": c_azioni("gap"), "pullback": c_azioni("pullback"), "fondi": c_fondi, "fondi_lenti": c_fondi_lenti, "bitcoin": c_btc, "trend": c_trend, "put": c_put, "volatilita": c_vol, "giornata": c_giornata, "pullback_sera": c_azioni("pullback_sera"), "ribilanciamenti": c_ribil, "finemese": c_finemese, "mezzora": c_mezzora, "nucleo": c_nucleo, "insieme": c_insieme}
+CONTI = {"minimi": c_minimi, "gap": c_azioni("gap"), "pullback": c_azioni("pullback"), "fondi": c_fondi, "fondi_lenti": c_fondi_lenti, "bitcoin": c_btc, "trend": c_trend, "put": c_put, "volatilita": c_vol, "giornata": c_giornata, "pullback_sera": c_azioni("pullback_sera"), "ribilanciamenti": c_ribil, "finemese": c_finemese, "mezzora": c_mezzora, "nucleo": c_nucleo, "rotazione": c_rotazione, "rotazione_haa": c_haa, "insieme": c_insieme}
 
 
 def riga_stato(n):
