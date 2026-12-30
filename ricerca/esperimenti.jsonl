@@ -52,3 +52,11 @@
 {"tipo": "apertura", "cosa": "studi, IEF ultimi 3 giorni del mese (Hartley, Schwarz), regole congelate in STUDI.md", "esito": "non superata: t 1,25", "quando": "2026-12-30"}
 {"tipo": "apertura", "cosa": "studi, IEI ultimi 2 giorni del mese, regole congelate in STUDI.md", "esito": "non superata: t 0,81", "quando": "2026-12-30"}
 {"tipo": "apertura", "cosa": "studi, alto rendimento sopra la media a 200, regole congelate in STUDI.md", "esito": "non superata: t 0,11", "quando": "2026-12-30"}
+{"tipo": "apertura", "cosa": "fondi chiusi, effetto di gennaio (GIRO6.md)", "esito": "non superata: t 1,2", "quando": "2026-12-30"}
+{"tipo": "apertura", "cosa": "fondi scelti sul 2000-2004 (GIRO6.md)", "esito": "superata: t 3,3", "quando": "2026-12-30"}
+{"tipo": "apertura", "cosa": "quattordicesima, giro 6 (GIRO6.md)", "esito": "vedi GIRO6.md", "quando": "2026-12-30"}
+{"tipo": "apertura", "cosa": "nucleo2 (GIRO6.md)", "esito": "superata: t 2,65", "quando": "2026-12-30"}
+{"tipo": "apertura", "cosa": "trading a cinque pezzi (GIRO7.md)", "esito": "non superata: t 2,40", "quando": "2026-12-30"}
+{"tipo": "apertura", "cosa": "colpi (GIRO7.md)", "esito": "superata con riserva: t 2,88", "quando": "2026-12-30"}
+{"tipo": "apertura", "cosa": "colpi2 (GIRO8.md)", "esito": "superata: t 4,63", "quando": "2026-12-30"}
+{"tipo": "apertura", "cosa": "rotture crypto 20/10 a ogni ora, 2022-26 (crypto/APERTURA.md)", "esito": "non superata: t 0,80", "quando": "2026-12-30"}
