@@ -14,3 +14,6 @@ Costi per lato 0,05% oltre 200 milioni al giorno, 0,08% sotto. Porta: 200 operaz
 Titoli usciti compresi. **Base:** 1.185 operazioni, 29% vinte, 0,11 volte il rischio in media in tutte e due le meta', positiva a costi doppi, t 1,43. **Uscita di un terzo e media a 20:** 0,27 volte il rischio (0,27 e 0,27), +62 punti base a operazione, +48 a costi doppi, t 1,70: ne servono 3,4. Titoli a caso con lo stesso ingresso: 0,02.
 Ogni anello tolto lascia meno guadagno o lo lascia uguale; pesano soprattutto la contrazione (0,11 -> 0,03) e la forza (-> 0,06). Il filtro sul ritardo non serve (0,14 senza). La rottura del massimo di 5 sedute e' peggio della svolta delle medie.
 Il 2022-26 resta chiuso.
+
+## Il conto intero, 2016-21
+Con le regole del conto osservato (un terzo a 3 volte il rischio, uscita sulla media a 20, massimo 15 posizioni): 696 operazioni, 28% vinte, 0,20 volte il rischio, +4,7% l'anno, calo massimo -13%, contro +16,6% dell'S&P 500. Due posizioni aperte in media, un quarto del capitale impegnato. Il conto resta solo in osservazione.

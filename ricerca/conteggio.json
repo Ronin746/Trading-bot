@@ -167,6 +167,30 @@
    "giro": 21,
    "varianti": 18,
    "cosa": "base stretta con svolta in giornata (9), basi lunghe con volume doppio (6), dieci sedute strette (1), altre 2 figure di swing: nessuna passa. giornata/BASE_STRETTA.md e BASI_LUNGHE.md"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "18",
+   "varianti": 21,
+   "cosa": "ciclo intorno alle medie a 10 e 20: 13 prove sul 2004-20 e 8 sul 2016-21"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "19",
+   "varianti": 105,
+   "cosa": "rottura il giorno stesso, gap, versione larga e vicini, ETF e corto, 2004-20"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "20",
+   "varianti": 14,
+   "cosa": "scatole dopo il massimo dell anno, 2004-20"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "21",
+   "varianti": 13,
+   "cosa": "contrazioni via via piu strette, 2004-20"
   }
  ]
 }

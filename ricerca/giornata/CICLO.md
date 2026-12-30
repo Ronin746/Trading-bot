@@ -7,3 +7,6 @@ A = escursione media a 20 sedute; medie esponenziali. **Titoli:** primi 1.500 pe
 
 ## 2004-2020, titoli ancora vivi
 Nessuna passa. In sequenza tutte insieme: 384 operazioni, 21% vinte, -0,03 volte il rischio, t 0,4. Fuori sequenza: 2.134 operazioni, 27% vinte, 0,06, t 1,0. La sequenza non aggiunge niente. Il pezzo migliore e' il primo ritorno in sequenza, 0,46 volte il rischio, ma su 129 operazioni e con le due meta' opposte (-0,22 e +0,98). Un ingresso a caso: 0,03.
+
+## 2016-2021, anche i titoli usciti dal listino
+Nessuna passa. In sequenza tutte insieme: 228 operazioni, 19% vinte, -0,04 volte il rischio, t -0,8. Fuori sequenza: 1.035 operazioni, 24% vinte, 0,02, t -0,1. Da sole: ripresa 532 operazioni, 0,27 (-0,08 e +0,49), t 1,3; ritorno 883, 0,13, t 0,4; rottura 84, 0,36, t 1,2. A caso 0,06. Ingresso all'apertura del giorno dopo: quello durante la giornata resta da provare.
