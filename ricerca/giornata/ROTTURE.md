@@ -16,3 +16,15 @@ Stop al minimo del giorno (massimo per i corti), mai oltre un'escursione media p
 - Confronti: gli stessi segnali comprati il giorno dopo in apertura; titoli forti a caso e titoli liquidi a caso con lo stesso ingresso, stop e uscita.
 - Su prezzi inventati a caso (8 serie) il programma non trova guadagni.
 - Passa se: almeno 200 operazioni, t almeno 3,4, positivo nelle due meta' e a costi doppi, meglio del caso. Il 2022-26 resta chiuso.
+
+## La versione larga (W)
+Chi ha provato a scrivere questa operazione in regole ferme dichiara che lo stop stretto rende male su barre di un giorno e che serve piu' spazio. Rifatta sui titoli USA che abbiamo (2004-20, solo quelli ancora in borsa, quindi numeri gonfiati): tra i primi 100 per forza a 1, 3, 6 o 12 mesi e su di almeno il 30%, chiusura entro un'escursione dalla media a 10 e due dalla 20, si compra al superamento del massimo di 20 giorni, stop a 2,5 escursioni, uscita alla prima chiusura sotto la media a 50, solo con SPY sopra la sua media esponenziale a 140.
+
+| 2004-20, costi del broker compresi | operazioni | vinte | R media | R 2004-12 | R 2012-20 | t |
+|---|---|---|---|---|---|---|
+| base | 6.853 | 35% | 0,26 | 0,19 | 0,32 | 4,6 |
+| 25 versioni vicine (stop 2-4, media 20-100, primi 50-200, massimi di 10-50 giorni...) | | 32-56% | 0,11-0,40 | tutte positive | tutte positive | 3,0-5,0 |
+| stessi titoli forti in giorni a caso | 13.300 | 37% | 0,13-0,14 | 0,07-0,09 | 0,17-0,19 | 3,6-3,8 |
+
+Meta' del guadagno viene dall'aver scelto titoli forti che oggi esistono ancora. Percio' conta la prova sul 2016-21 con gli usciti e l'ingresso al minuto: passa solo se resta positiva nelle due meta', con t almeno 3,4 e meglio dei titoli forti a caso. Versione scelta prima di guardare: base, sui primi 100. Le altre combinazioni si contano.
+La versione stretta, 2004-20: 944 operazioni, 45% vinte, 0,10 R, t 1,4; comprata il giorno dopo 0,07 R; titoli forti a caso -0,06 R. Il gap comprato all'apertura senza guardare il volume non rende nulla (12 versioni, t da -0,9 a 1,6).

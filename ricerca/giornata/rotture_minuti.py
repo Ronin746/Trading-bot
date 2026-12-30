@@ -24,7 +24,8 @@ def giorno0(raw,q,b,e,ie,S,lato):
     if i<0: return np.nan
     u,_=dopo(raw,i); return u if np.isfinite(u) else float(c[-1])
 USC={'m10':(10,4,.5,1),'m20':(20,4,.5,1),'m50':(50,4,.5,1),'m10_terzo':(10,4,1/3,1),'m10_g3':(10,3,.5,1),'m10_g5':(10,5,.5,1),'m10_tutto':(10,4,0.,0),'m20_tutto':(20,4,0.,0),'m10_senzapari':(10,4,.5,0),'g5':(50,5,1.,0)}
-def lancia(d,barre,notizie=None,da='2016-08-01',a='2021-12-31',seme=5,ncaso=6,stampa=print):
+def lancia(d,barre,notizie=None,da='2016-08-01',a='2021-12-31',seme=5,ncaso=6,stampa=print,no=None):
+    SW,lw,posto,BW=r.larga(d,top=400,no=no); nf=d.fondo.sum(1)
     S,l5=r.rottura(d,q=.95,adr=.03,dv=1e6,mossa=1.2,nmin=5,nmax=62,cresce=False,stringe=False,medie=False); mx=d.b[7]; lead=r.leader(d,.98)&(d.A>=.03)&(d.med>=1e6); liq=(d.A>=.03)&(d.med>=2e6)&(d.G>=1)&(d.eta>=126); lar=r.leader(d,.98); G=r.gap(d,.08,False); P1=r.parabola(d,'grande',.4,2); P2=r.parabola(d,'piccolo',1.,2)
     with np.errstate(all='ignore'): c5=pd.DataFrame(d.h).rolling(5,min_periods=3).max().to_numpy(); mi=pd.DataFrame(d.l).rolling(30,min_periods=15).min().to_numpy(); X30=pd.DataFrame(d.h).rolling(30,min_periods=15).max().to_numpy(); CR=(d.k/c5-1<=-.4)&(X30/mi>=2)&(d.med>=2e6)&(d.G>=1)
     rg=np.random.default_rng(seme); R=[]; i0,i1=np.searchsorted(d.g,da),np.searchsorted(d.g,a,'right'); campi='schema ingresso g z ora e d perc0 h res mezzo'.split(); fz=d.k/d.G; T=len(d.g)
@@ -32,7 +33,9 @@ def lancia(d,barre,notizie=None,da='2016-08-01',a='2021-12-31',seme=5,ncaso=6,st
         g=d.g[t]; h,o=d.h[t],d.o[t]
         with np.errstate(all='ignore'): jb=np.flatnonzero(S[t-1]&(h>l5[t-1])&(o/d.k[t-1]-1<=d.A[t-1]))
         jg=np.flatnonzero(G[t]); jp=np.flatnonzero((P1[t-1]|P2[t-1])&np.isfinite(o)); jl=np.flatnonzero(CR[t-1]&np.isfinite(o)); cl=np.flatnonzero(lead[t-1]&~S[t-1]&np.isfinite(o)); cq=np.flatnonzero(liq[t-1]&~lar[t-1]&np.isfinite(o)); cl=rg.permutation(cl)[:ncaso]; cq=rg.permutation(cq)[:ncaso]
-        tut=np.unique(np.concatenate([jb,jg,jp,jl,cl,cq])).astype(int)
+        with np.errstate(all='ignore'): jw=np.flatnonzero(SW[t-1]&(h>lw[t-1])&np.isfinite(o))
+        wc=np.flatnonzero(BW[t-1]&~SW[t-1]&(posto[t-1]<200)&(h>d.h[t-1])&np.isfinite(o)); wc=rg.permutation(wc)[:8]
+        tut=np.unique(np.concatenate([jb,jg,jp,jl,cl,cq,jw,wc])).astype(int)
         if not len(tut): continue
         X=barre(g,list(d.s[tut]))
         for a_,z in enumerate(tut):
@@ -62,6 +65,21 @@ def lancia(d,barre,notizie=None,da='2016-08-01',a='2021-12-31',seme=5,ncaso=6,st
                         else: y=r.porta(d.o,d.h,d.l,d.k,d.m[10],t+1,z,e2,S3,1,4,.5,True,5,250,True)
                         base|=dict(dopo=y[0],dopo_d=s2)
                 R.append(base)
+            for sc,w,v in(('W',jw,lw[t-1,z]/f),('WC',wc,d.h[t-1,z]/f)):       # rottura larga, stop in escursioni; WC: gli stessi titoli forti in giorni senza segnale
+                if z not in w: continue
+                b=primo(h_>v)
+                if b<0: continue
+                e,ie=dopo(x[0],b)
+                if ie<0: continue
+                w_=dict(schema=sc,ing='0',g=g,s=d.s[z],ora=ie,e=round(e,3),d=round(2.5*A,5),lato=1,adr=round(A,4),dv=round(float(d.med[t-1,z])/1e6,2),mezzo=mz,verde=bool(d.verde[t-1]),spy=bool(d.spy[t-1]),posto=int(posto[t-1,z]),su100=round(float(posto[t-1,z]/max(nf[t-1],1)),4),salto=round(o_[0]/ieri-1,4) if np.isfinite(o_[0]) else np.nan,scarto=round((e/max(v,o_[b] if np.isfinite(o_[b]) else v)-1)*1e4,1))
+                for ks in(1.5,2,2.5,3,4):
+                    S_=e*(1-min(ks*A,.9)); u=giorno0(x[0],q,b,e,ie,S_,1)
+                    for mm in((10,20,50,100) if ks==2.5 else (20,50)):
+                        y=(u/e-1,0,1.) if np.isfinite(u) else r.porta(d.o,d.h,d.l,d.k,d.m[mm],t,z,e*f,S_*f,1,4,0.,False,1,250,True); w_|={f'w{ks}_{mm}':y[0],f'w{ks}_{mm}_h':max(1,y[1]) if not np.isfinite(u) else 0}
+                e2=d.o[t+1,z]
+                if np.isfinite(e2) and e2>0:
+                    S3=e2*(1-min(2.5*A,.9)); y=(-min(2.5*A,.9),1) if d.l[t+1,z]<=S3 else r.porta(d.o,d.h,d.l,d.k,d.m[50],t+1,z,e2,S3,1,4,0.,False,1,250,True); w_|=dict(wdopo=y[0],wdopo_h=max(1,y[1]))
+                R.append(w_)
             if z in jb:
                 L5=l5[t-1,z]/f; n=d.b[0][t-1,z]; k0=len(R)
                 for nome,k in(('0',0),('1',1),('5',5),('60',60)):
@@ -136,6 +154,9 @@ def notizie(q,cal):
                 if n<=5: y|={a_:b for a_,b in leggi(t).items() if b is not None}
             out.append(y)
     return pd.DataFrame(out)
+def fondi_quotati():
+    """sigle che sono ETF o simili, dal nome nell'elenco; gli usciti senza nome restano"""
+    pat=re.compile(r"\b(ETF|ETN|ETNs|ETFs|Fund|iShares|ProShares|Direxion|SPDR|VelocityShares|MicroSectors|WisdomTree|Invesco|VanEck|Vanguard|GraniteShares|iPath|Bull|Bear|2X|3X|Ultra|UltraPro|Index)\b",re.I); return {x['symbol'] for st in('active','inactive') for x in s.chiedi(s.CONTO,'/v2/assets',status=st,asset_class='us_equity') if pat.search(x.get('name') or '')}|{'SPY','QQQ','IWM','DIA'}
 def differenziale(x,n=1200,seme=3):
     """mezzo differenziale quotato nel minuto dell'ingresso, su un campione"""
     y=x[(x.schema!='CQ')&(x.ing.isin(['5','1']))].drop_duplicates(['g','s']); y=y.sample(min(n,len(y)),random_state=seme); R=[]
@@ -146,7 +167,7 @@ def differenziale(x,n=1200,seme=3):
 def carica(D_,anni=range(2016,2022),soglia=1.5e6):
     x=pd.concat([s.tabella(D_,y)[['simbolo','d','o','h','l','c','v','c_split']] for y in anni]); x['dv']=x.c*x.v; q=x.groupby('simbolo').dv.quantile(.9); x=x[x.simbolo.isin(q.index[q>=soglia])]; P=lambda c:x.pivot_table(index='d',columns='simbolo',values=c).astype(float); O,H,L,G,V,CS=map(P,('o','h','l','c','v','c_split')); f=CS/G; return O*f,H*f,L*f,CS,G,V/f
 if __name__=='__main__':
-    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); x=lancia(d,minuti,notizie); os.makedirs(C/'risultati',exist_ok=True); num=x.select_dtypes('float').columns; x[num]=x[num].round(5); os.makedirs(C/'libro',exist_ok=True); y=x.copy(); y['e']=[float(f'{v:.2g}') for v in y.e]; y=y.rename(columns={'e':'fascia_prezzo'}); y.to_csv(C/'libro/libro.csv.gz',index=False)       # nessun prezzo: solo la fascia, a due cifre; print(x.groupby(['schema','ing']).size().to_string())
+    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); spy=d.k[:,list(d.s).index('SPY')]; d.spy=spy>pd.Series(spy).ewm(span=140,min_periods=60).mean().to_numpy(); et=fondi_quotati(); no=np.isin(d.s,list(et)); print('fondi quotati',int(no.sum()),flush=True); x=lancia(d,minuti,notizie,no=no); x['etf']=x.s.isin(et); os.makedirs(C/'risultati',exist_ok=True); num=x.select_dtypes('float').columns; x[num]=x[num].round(5); os.makedirs(C/'libro',exist_ok=True); y=x.copy(); y['e']=[float(f'{v:.2g}') for v in y.e]; y=y.rename(columns={'e':'fascia_prezzo'}); y.to_csv(C/'libro/libro.csv.gz',index=False)       # nessun prezzo: solo la fascia, a due cifre; print(x.groupby(['schema','ing']).size().to_string())
     try: z=differenziale(x)
     except Exception as e: z=type(e).__name__
     json.dump(dict(fonte='Alpaca; solo operazioni simulate',titoli=Q[0].shape[1],differenziale=z),open(C/'risultati/rotture.json','w'),indent=1)

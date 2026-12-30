@@ -32,7 +32,7 @@ class D: pass
 def prepara(O,H,L,K,G,V,fil):
     """O,H,L,K corretti (frazionamenti), G prezzo vero, V nella scala di K; fil = simbolo del filtro di mercato"""
     d=D(); d.g=np.array([str(x)[:10] for x in O.index]); d.s=np.array(O.columns); d.o,d.h,d.l,d.k,d.G,d.V=[x.to_numpy(float) for x in(O,H,L,K,G,V)]; R=lambda X,n,q,m=.8:getattr(pd.DataFrame(X).rolling(n,min_periods=max(2,int(n*m))),q)().to_numpy()
-    d.dv=d.k*d.V; d.med=R(d.dv,20,'median'); d.vm=R(d.V,20,'mean'); d.A=R(d.h/d.l-1,20,'mean'); d.m={n:R(d.k,n,'mean') for n in(10,20,50)}; d.e={n:pd.DataFrame(d.k).ewm(span=n,min_periods=n).mean().to_numpy() for n in(10,20)}
+    d.dv=d.k*d.V; d.med=R(d.dv,20,'median'); d.vm=R(d.V,20,'mean'); d.A=R(d.h/d.l-1,20,'mean'); d.m={n:R(d.k,n,'mean') for n in(10,20,50,100)}; d.e={n:pd.DataFrame(d.k).ewm(span=n,min_periods=n).mean().to_numpy() for n in(10,20)}
     c=np.isfinite(d.k); n=np.zeros(c.shape[1]); d.eta=np.zeros(c.shape); buco=np.full(c.shape[1],99); ult=np.full(c.shape[1],np.nan)
     for t in range(len(c)):
         with np.errstate(all='ignore'): salto=c[t]&(np.abs(np.log(d.k[t]/ult))>np.log(4))
@@ -53,6 +53,14 @@ def rottura(d,q=.98,adr=.04,dv=2e6,mossa=1.3,nmin=10,nmax=42,tiene=.5,cresce=Tru
         if stringe: s&=r5<r1
         if medie: s&=(d.m[20]>sh(d.m[20],5))&(d.m[10]>=.98*d.m[20])&((np.abs(d.k/d.m[10]-1)<=d.A)|(np.abs(d.k/d.m[20]-1)<=d.A))
     return s,(h5 if liv=='5' else mx)
+def larga(d,top=100,su=.3,vic=1.,vic2=2.,adr=.03,nh=20,per=(21,63,126,252),dv=2e6,no=None):
+    """rottura larga: tra i primi `top` per forza su uno dei periodi e su di almeno `su`, chiusura vicina alle medie a 10 e 20 in escursioni; livello = massimo di nh giorni. Rende segnale, livello, posto migliore, universo dei forti"""
+    f=d.fondo if no is None else d.fondo&~no; posto=np.full(d.k.shape,99999)
+    for n in per:
+        x=np.where(f&np.isfinite(d.ret[n]),d.ret[n],-9.); rk=(-x).argsort(1,kind='stable').argsort(1,kind='stable'); posto=np.where((x>=su)&(rk<posto),rk,posto)
+    h=pd.DataFrame(d.h).rolling(nh,min_periods=int(nh*.75)).max().to_numpy(); t=posto<top
+    with np.errstate(all='ignore'): base=t&(d.A>=adr)&(d.med>=dv)&(d.G>=1); s=base&(np.abs(d.k/d.m[10]-1)<=vic*d.A)&(np.abs(d.k/d.m[20]-1)<=vic2*d.A)&(d.m[10]>d.m[20]*.98)&(d.k<h)
+    return s,h,posto,base
 def gap(d,g=.10,fermo=True,dv=1e6):
     """decisione all'apertura di t: usa di t solo l'apertura"""
     with np.errstate(all='ignore'):
