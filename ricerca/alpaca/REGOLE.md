@@ -45,3 +45,11 @@ Una sola per catena, da provare dopo la base: A e B con uscita sempre alle 15:55
 - **Sigle riusate da un'altra azienda:** la serie riparte da zero dopo piu' di 3 sedute mancanti o un salto oltre 2,5 volte; un titolo si puo' scegliere solo dopo 65 sedute di fila della stessa serie.
 - Si contano e si pubblicano le scelte rimaste senza barre a 1 minuto.
 - Collaudo su prezzi inventati a caso: le catene perdono circa i costi, nessuna guadagna, quindi il programma non guarda avanti.
+
+## Risultati 2016-21 (30 dicembre 2026): nessuna delle 36 passa
+2.885 titoli, 462 usciti dal listino, 24.918 titoli-giorno; dati a 1 minuto presenti in tutte le scelte tranne 4.
+- **A, notizia, tenuta, rottura, notte:** 1.740 operazioni, 30% vinte, -20 punti base l'una, t -2,5. Senza la notte o tenendo sempre va meno peggio, ma perde. Al ribasso -15.
+- **B, il giorno dopo:** 265 operazioni, -8 punti base. **C, ritracciamento ribaltato:** 2.474, -22, t -3,0. **D, salto di stanchezza:** 268, -37. **E, studio pubblicato:** 4.435, -8, t -1,9: su questi anni non guadagna dopo i costi.
+- **F, il giorno dopo la paura:** la sola col segno giusto, +29 punti base, ma 162 operazioni e perde nella prima meta'; senza l'anello della tenuta +68, t 1,07.
+- Gli anelli che contano: la rottura (toglierla peggiora A e F) e la ripresa in C. Quasi mai pero' portano il guadagno sopra lo zero. L'ingresso a un minuto a caso, con lo stesso stop, va spesso meglio della regola.
+Il 2022-26 resta chiuso.

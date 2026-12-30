@@ -15,3 +15,6 @@ Escursione = media a 20 sedute di massimo/minimo meno 1.
 
 Le prime quattro con due uscite: a fine giornata, oppure tenute fino a 5 sedute con uscita se chiudono sotto il minimo del giorno prima. Nove regole.
 **Porta:** almeno 200 operazioni, guadagno medio netto positivo nelle due meta' (2016-18 a giugno, poi), t delle medie giornaliere almeno 3,4, positivo a costi doppi.
+
+## Risultati (30 dicembre 2026): nessuna delle 9 passa
+Tutti i titoli oltre 50 milioni al giorno, una settimana su tre, 2016-2020, titoli usciti compresi. Tenute fino a sera perdono da 17 a 19 punti base a operazione (t tra -9 e -11), cioe' piu' o meno i costi: nei primi 30 minuti, nel minimo di ieri ripreso, nel ritorno alla media pesata e nel massimo a 20 sedute non c'e' vantaggio. Tenute fino a 5 sedute perdono meno (da -4 a -26), la migliore e' la rottura dei primi 30 minuti, -4 con t -1,8. Comprare a fine giornata chi e' crollato: -21.

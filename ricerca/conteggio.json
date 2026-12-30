@@ -149,6 +149,18 @@
    "giro": 18,
    "varianti": 57,
    "cosa": "22 figure classiche di swing trading su azioni 2004-20, 2 controlli sul prezzo vero, 32 versioni delle tre migliori, 1 insieme: nessuna passa"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 19,
+   "varianti": 36,
+   "cosa": "azioni a 1 minuto con titoli usciti dal listino, 2016-21, regole concatenate: nessuna passa. alpaca/REGOLE.md"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 20,
+   "varianti": 9,
+   "cosa": "ingressi in giornata su tutti i titoli liquidi, 2016-20: nessuna passa. giornata/REGOLE.md"
   }
  ]
 }
