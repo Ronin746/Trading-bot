@@ -6,7 +6,7 @@ Un bot che gestisce soldi finti e prova a migliorarsi da solo. **Nessun collegam
 Tutto parte da GitHub Actions, che salva stato e registro nel repo:
 | Lavoro | Quando (UTC) | Cosa fa |
 |---|---|---|
-| Giro del giorno | martedi'-sabato 5:23, poi 7:23, 9:23 e 11:23 per riprovare | porta il bot e i conti osservati all'ultima seduta chiusa di New York |
+| Giro del giorno | martedi'-sabato 5:23, poi 7:23, 9:23, 11:23 e 12:47 per riprovare | porta il bot e i conti osservati all'ultima seduta chiusa di New York |
 | Bitcoin nel fine settimana | domenica e lunedi' 5:23 e 9:23 | solo il conto Bitcoin |
 | Miglioramento del sabato | sabato 12:37 e 15:37 | prova le idee in `ricerca/idee.json` e scrive una revisione in `risultati/` |
 
@@ -20,7 +20,7 @@ A mano: `pip install -r bot/requisiti.txt`, poi `python bot/esegui.py` (`--stato
 | `registro/operazioni.csv`, `registro/capitale.csv` | ogni operazione del bot e il conto giorno per giorno, accanto a SPY |
 | `registro/osservati/` | lo stesso per ogni conto osservato, con le decisioni scritte prima del prezzo |
 | `stato/oggi.md` | riepilogo dell'ultimo giro |
-| `ricerca/STUDI.md` | le strategie prese da studi pubblicati, con fonti ed esito |
+| `ricerca/STUDI.md`, `ricerca/GIRO6.md` | le strategie prese da studi pubblicati, con fonti ed esito |
 | `ricerca/esperimenti.jsonl`, `conteggio.json` | che cosa e' stato provato e quante prove in tutto |
 
 ## Il bot
@@ -34,7 +34,7 @@ Dal 2021 al 2026, periodo mai usato per scegliere le regole, ha reso circa il 7,
 Una modifica entra solo se passa tre porte: meglio sul 2004-2020 con una soglia che sale col numero di prove fatte; conferma dal 2021; 60 sedute vere in un conto a parte. Quasi tutto viene scartato, ed e' voluto.
 
 ## I conti osservati
-Sistemi diversi, 100.000 $ finti l'uno, che il bot non guarda: `python bot/osservati.py --stato` li elenca. Il piu' promettente compra i fondi chiusi a sconto rispetto al loro solito e vende i piu' cari, ma dipende da quanto costa prendere in prestito quei titoli.
+Sistemi diversi, 100.000 $ finti l'uno, che il bot non guarda: `python bot/osservati.py --stato` li elenca. Il piu' promettente e' `nucleo2`: meta' del rischio all'S&P 500, meta' a tre flussi con cause diverse (fondi chiusi non municipali a sconto contro cari, ribilanciamenti dei fondi misti, Treasury a fine mese). Sullo storico 2021-26 fa +20,9% l'anno con calo -12,7%, contro +13,6% e -24,5% di SPY, col prestito titoli stimato da commissioni vere; con costi peggiori il vantaggio si riduce (`ricerca/GIRO6.md`). Mancano 60 sedute vere.
 
 ## Limiti
 Yahoo non ha i titoli usciti dal listino, quindi i risultati storici sulle azioni sono gonfiati. Le esecuzioni sono a prezzi pubblicati piu' un costo, non un mercato vero.

@@ -71,6 +71,12 @@
    "giro": 6,
    "varianti": 75,
    "cosa": "future S&P 500 a 1, 5 e 15 minuti (FUTURES_1MIN.md): 64 sistemi in giornata e 11 tra medie, filtri e contesto; 2026 non aperto"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 6,
+   "varianti": 112,
+   "cosa": "seconda ricerca negli studi (STUDI.md, GIRO6.md): fondi chiusi a fine anno, senza municipali, coperti con ETF, 12 metodi pubblicati, combinazione nucleo2; 4 aperture, totale 15"
   }
  ]
 }

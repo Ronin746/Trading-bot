@@ -8,6 +8,7 @@ on:
     - cron: "23 7 * * 2-6"
     - cron: "23 9 * * 2-6"
     - cron: "23 11 * * 2-6"
+    - cron: "47 12 * * 2-6"   # il patrimonio dei fondi chiusi arriva la mattina, prima dell'apertura
   workflow_dispatch:
     inputs:
       prova:

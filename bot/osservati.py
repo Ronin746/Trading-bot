@@ -19,9 +19,11 @@ CASA = Path(__file__).resolve().parent.parent; STATO = CASA / "stato/osservati";
 OPER = ["id", "seduta", "simbolo", "azione", "prezzo", "usd", "costo", "motivo", "risultato_pct"]; CAP = ["data", "capitale", "rendimento_pct", "tasso_pct", "esposizione_lunga", "esposizione_corta", "posizioni", "spy_pct"]
 DEC = ["id", "decisa_dopo", "scritta_utc", "simbolo", "ordine", "livello", "stop", "perche"]
 FONDI = """PDI PTY PCN PFL PFN PHK PKO RCS PCM PMF PML PCQ PCK PNF PYN PZC PNI GAB GDV GGZ GGT GUT GLU GRX GNT GGN UTF RQI RNP RFI PSF LDP FOF UTG BTO BDJ BOE BME BST BGR BCX BGY CII HYT BIT BTZ BKT BLW BHK BGT FRA DSU MUI MYI MQY MYD MUJ MVF MHD MUE BLE BKN BFK BYM BTA MIY MPA MYN NEA NVG NZF NAD NUV NXP NIM NMZ NKX NAC NRK NAN NMI NMT NQP NUM NXJ NXC NXN NBB JPC JPI JPS JQC JFR JRI JRS JGH NFJ NCV NCZ NIE ACV AGD AOD AWP IGR ETV ETW ETY ETG ETO ETB ETJ EXG EOS EOI EVT EVV EVG EFT EFR EVN EIM EOT ENX EVM TDF TWN KF MXF IIF CEE GF SWZ JOF CAF CHN IFN TEI EDD EMF ASA CEF USA ZTR PEO CRF CLM SPE TY SOR BIF RVT RMT RGT FAX FCO IAF AEF HQH HQL THQ DNP DPG VGI FFC FLC PFD PFO DFP HPI HPF HPS PDT HTD BTT KYN NML SRV TYG NTG FEN FMO GOF GBAB AVK CHI CHY CSQ CHW CGO CCD EHI HIX HIO HYI WEA WIA WIW SBI MMU MHF MNP GDO PAI KTF KSM VKQ VMO VGM VKI VTN VPV VCV VBF VVR OIA IIM IQI PPT PIM PMM PMO MCR MFM MIN CIF MMT CXE CXH DHY CIK DHF DSM DMF DMB LEO FT FTF FMN FPF FFA FAM FCT FIF FHY FEO MGU MFD MCI MPV EAD ERC ERH ARDC ACP AFT AIF GHY ISD SCD SPXX QQQX DIAX BXMX IGA IGD IGI IAE IDE IHD""".split()
+# fondi chiusi NON municipali: prenderli in prestito costa circa il 2% l'anno, i municipali il 10% e oltre (commissioni vere di fine 2026)
+PRESTABILI = """PDI PTY PCN PFL PFN PHK PKO RCS PCM GAB GDV GGZ GGT GUT GLU GRX GNT GGN UTF RQI RNP RFI PSF LDP FOF UTG BTO BDJ BOE BME BST BGR BCX BGY CII HYT BIT BTZ BKT BLW BHK BGT FRA DSU NBB JPC JPI JPS JQC JFR JRI JRS JGH NFJ NCV NCZ NIE ACV AGD AOD AWP IGR ETV ETW ETY ETG ETO ETB ETJ EXG EOS EOI EVT EVV EVG EFT EFR TDF TWN KF MXF IIF CEE GF SWZ JOF CAF CHN IFN TEI EDD EMF ASA CEF USA ZTR PEO CRF CLM SPE TY SOR BIF RVT RMT RGT FAX FCO IAF AEF HQH HQL THQ DNP DPG VGI FFC FLC PFD PFO DFP HPI HPF HPS PDT HTD KYN NML SRV TYG NTG FEN FMO GOF GBAB AVK CHI CHY CSQ CHW CGO CCD EHI HIX HIO HYI WEA WIA WIW GDO PAI VBF VVR PPT PIM MCR MIN CIF MMT DHY CIK DHF FT FTF FPF FFA FAM FCT FIF FHY FEO MGU MFD MCI MPV EAD ERC ERH ARDC ACP AFT AIF GHY ISD SCD SPXX QQQX DIAX BXMX IGA IGD IGI IAE IDE IHD ECF EDF EEA EMO FMY GLO GLQ GLV JLS MGF MXE MSD NHS NRO PCF RSF VLT""".split()
 MINIMI = "SPY QQQ IWM EFA EEM GLD TLT".split()
 MERCATI = "SPY QQQ IWM EFA EEM EWJ FXI TLT IEF GLD SLV USO UNG DBA DBB FXE FXY FXB FXA FXC".split(); CARI = set("SLV USO UNG DBA DBB FXB FXA FXC FXY FXE EEM FXI".split())
-QUADRO = MERCATI + ["VIXY", "WTPI", "^VIX", "^VIX3M", "^IRX"]
+QUADRO = MERCATI + ["VIXY", "WTPI", "^VIX", "^VIX3M", "^IRX", "LQD"]
 COSA = {"minimi": ("compra gli indici che chiudono sui minimi del giorno", "osservato"), "gap": ("azioni esplose su una notizia", "osservato"), "pullback": ("azioni forti che tornano alla media a 21", "osservato"),
         "fondi": ("fondi chiusi: compra i piu' a sconto, vende i piu' cari", "in prova: porta 2 superata di misura"), "fondi_lenti": ("come fondi, ma cambia solo quando serve", "in prova: porta 1 superata, porta 2 in parte"), "bitcoin": ("Bitcoin solo quando sale", "osservato"), "trend": ("trend su 20 mercati, lungo e corto, come CFD", "osservato"),
         "put": ("vende put sull'indice (ETF WTPI) sopra la media a 200", "osservato"), "volatilita": ("corto sul VIX quando la curva e' in salita", "osservato"), "giornata": ("day trading: contro i gap esagerati, chiude in giornata", "osservato"),
@@ -30,6 +32,8 @@ COSA = {"minimi": ("compra gli indici che chiudono sui minimi del giorno", "osse
         "nucleo": ("meta' rischio S&P 500, meta' i tre sistemi che passano la porta 1", "osservato"), "mezzora": ("ultima mezz'ora contro la direzione della giornata, tre indici", "osservato: idea nata dai dati 2024-26"),
         "rotazione": ("i 5 migliori di 20 ETF per forza, trend, volatilita' e correlazione; un quarto si rifa' ogni settimana", "osservato: porta 1 non superata"), "rotazione_haa": ("rotazione di Keller e Keuning (HAA, 2023), una volta al mese", "osservato: porta 1 non superata"),
         "azioni_notizie": ("rotazione su 15 azioni: le reazioni piu' forti a una notizia negli ultimi tre mesi", "osservato: porta 1 non superata"), "azioni_graduali": ("rotazione su 15 azioni: salite in un anno a piccoli passi", "osservato: porta 1 non superata"),
+        "fondi_scelti": ("fondi chiusi non municipali: 15 a sconto comprati, 15 cari venduti, prestito titoli stimato fondo per fondo", "in prova: porte 1 e 2 superate"), "ribilanciamenti4": ("come ribilanciamenti, media di quattro mercati (SPY e EFA contro IEF, LQD, TLT)", "in prova: porta 1 superata"),
+        "nucleo2": ("meta' rischio S&P 500, meta' fondi_scelti, ribilanciamenti4 e finemese", "in prova: porte 1 e 2 superate"),
         "insieme": ("i primi otto messi insieme a parita' di rischio", "osservato")}
 PRIMI = ["minimi", "gap", "pullback", "fondi", "bitcoin", "trend", "put", "volatilita"]
 
@@ -61,7 +65,7 @@ class Pesi:
             if not (np.isfinite(a) and np.isfinite(b) and b > 0): return 1.0
             return float(a / b) if .45 < a / b < 1.9 else 1.0
         cassa = E0 - sum(v.values()); costo = 0.0; corti = sum(-x for x in v.values() if x < 0); lordo = sum(abs(x) for x in v.values())
-        inter = max(cassa, 0) * tasso - max(-cassa, 0) * (tasso + s.fin_leva / s.anno) - corti * s.presto / s.anno - lordo * s.fin_tutto / s.anno
+        inter = max(cassa, 0) * tasso - max(-cassa, 0) * (tasso + s.fin_leva / s.anno) - sum(-x * (s.presto(k) if callable(s.presto) else s.presto) for k, x in v.items() if x < 0) / s.anno - lordo * s.fin_tutto / s.anno
         cp = {k: q.C[k].loc[:ieri].dropna().iloc[-1] if q.C[k].loc[:ieri].notna().any() else np.nan for k in set(v) | set(tgt or {}) if k in q.C}
         fp = {k: (F.at[g, k] if k in F and np.isfinite(F.at[g, k]) else np.nan) for k in cp}; ch = {k: q.C.at[g, k] for k in cp}
         def muovi(k, x):
@@ -224,10 +228,10 @@ def prendi(sim, fine, giorni, cal=None, rifai=True):
                     with contextlib.redirect_stdout(io.StringIO()): D.rifai_seduta(x, g)
             g -= timedelta(1)
     return x
-def _nav(fine):
+def _nav(fine, lista=None):
     """Valore patrimoniale dei fondi: Yahoo lo da' come titolo XnomeX, una seduta in ritardo."""
     import yfinance as yf
-    sim = [f"X{t}X" for t in FONDI]; p = []
+    sim = [f"X{t}X" for t in lista or FONDI]; p = []
     for i in range(0, len(sim), 120):
         for prova in range(3):
             x = yf.download(sim[i:i + 120], start=(fine - timedelta(420)).isoformat(), end=(fine + timedelta(1)).isoformat(), auto_adjust=False, progress=False, threads=8)
@@ -276,6 +280,9 @@ class Dati_:
     def fondi(s):
         def f(): x = prendi(FONDI, s.fine, 420); n = _nav(s.fine); cal = s.quadro().cal; cal = cal[cal >= x["Close"].index[0]]; q = Quadro(x, cal); q.F = (q.H + q.L + q.C) / 3; return q, n.reindex(cal)      # prezzo medio del giorno, non l'apertura: coi prezzi orari veri l'apertura e' ottimista di 7-9 punti base
         return s._("fondi", f)
+    def prestabili(s):
+        def f(): x = prendi(PRESTABILI, s.fine, 420); n = _nav(s.fine, PRESTABILI); cal = s.quadro().cal; cal = cal[cal >= x["Close"].index[0]]; q = Quadro(x, cal); q.F = q.C; return q, n.reindex(cal)      # si esegue alla chiusura, il caso severo usato nelle prove
+        return s._("prestabili", f)
     def azioni(s):
         def f():
             import dati as D
@@ -348,6 +355,37 @@ def c_fondi_lenti(st, da, n=20, esce=.5):
         t = {k: (None if k not in nuovi and v.get(k, 0) * (1 if k in L else -1) > 0 and .6 < abs(v[k]) / E * n < 1.4 else (1 if k in L else -1) / n) for k in L | S}
         m.decidi(g, t, {k: ("tra i 20 piu' a sconto rispetto al solito" if k in L else "tra i 20 piu' cari rispetto al solito") for k in t})
     if st.pop("nuovo", None): decidi(pd.Timestamp(st["ultima"]))
+    for g in sedute(st["ultima"], da.fine):
+        serve = [x for x in set(st["valori"]) | set(st.get("attesa") or {}) if x in q.C]
+        if g not in q.cal or (serve and q.C.loc[g, serve].isna().mean() > .1): raise NonPronti(f"{g.date()}: mancano troppi prezzi")
+        m.seduta(q, g, float(tas.at[g]) / 252, spy=float(spy.at[g])); decidi(g)
+    return m
+
+
+def commissione(dv):
+    """Prestito titoli stimato, % l'anno, dagli scambi del giorno in milioni: formula su 32 commissioni vere di fine 2026, compreso lo scarto medio. Mai sotto lo 0,3%."""
+    return max(3.53 * max(float(dv) if np.isfinite(dv) else .3, .05) ** -.64, .3) / 100
+def c_fondi_scelti(st, da, n=15, esce=.35):
+    """Come fondi_lenti, senza municipali. Decide la mattina col patrimonio della sera prima (serve il dato dell'ultima seduta) ed esegue alla chiusura. Si vendono solo fondi con almeno un milione al giorno di scambi."""
+    q, nav = da.prestabili(); ok = [t for t in PRESTABILI if t in q.gC and f"X{t}X" in nav]; P = q.gC[ok]; N = nav[[f"X{t}X" for t in ok]].copy(); N.columns = ok; D = P / N - 1; D = D.where(D.abs() < .6); dv = (P * q.V[ok]).rolling(20).median(); tas, spy = da.tasso(), da.spy()
+    if N.loc[pd.Timestamp(da.fine)].notna().sum() < 100: raise NonPronti("manca il patrimonio dei fondi dell'ultima seduta")
+    Z = (sum((D - D.rolling(w, min_periods=int(w * .7)).mean()) / D.rolling(w, min_periods=int(w * .7)).std() for w in (60, 120, 250)) / 3).where((dv > 3e5) & (P > 3)); com = {}; m = Pesi("fondi_scelti", st, lambda k: .0020, presto=lambda k: com.get(k, .05), fin_leva=.005)
+    def decidi(g):
+        s = Z.loc[g].dropna().sort_values(kind="stable"); v = st["valori"]; E = st["capitale"]; r = pd.Series(np.arange(len(s)) / max(len(s), 1), s.index); com.update({k: commissione(x / 1e6) for k, x in dv.loc[g].items()})
+        if len(r) < 40: return m.decidi(g, None, "")
+        L = {k for k, x in v.items() if x > 0 and r.get(k, 9) <= esce}; S = {k for k, x in v.items() if x < 0 and r.get(k, -9) >= 1 - esce}; nuovi = {}
+        for k in r.index:
+            if len(L) >= n: break
+            if k not in S and k not in L: L.add(k); nuovi[k] = 1
+        for k in r.index[::-1]:
+            if len(S) >= n or r[k] < 1 - esce: break
+            if k not in L and k not in S and dv.at[g, k] >= 1e6: S.add(k); nuovi[k] = -1
+        giusto = lambda k: .6 < abs(v[k]) / E * n < 1.4
+        if not nuovi and L | S == set(v) and all(giusto(k) for k in v): return m.decidi(g, None, "")
+        t = {k: (None if k not in nuovi and k in v and giusto(k) else (1 if k in L else -1) / n) for k in L | S}
+        m.decidi(g, t, {k: (f"tra i {n} piu' a sconto rispetto al solito" if k in L else f"tra i {n} piu' cari rispetto al solito, prestito stimato {com[k] * 100:.1f}%") for k in t})
+    if st.pop("nuovo", None): decidi(pd.Timestamp(st["ultima"]))
+    com.update({k: commissione(x / 1e6) for k, x in dv.loc[pd.Timestamp(st["ultima"])].items()})
     for g in sedute(st["ultima"], da.fine):
         serve = [x for x in set(st["valori"]) | set(st.get("attesa") or {}) if x in q.C]
         if g not in q.cal or (serve and q.C.loc[g, serve].isna().mean() > .1): raise NonPronti(f"{g.date()}: mancano troppi prezzi")
@@ -441,17 +479,21 @@ def alla_chiusura(nome, st, da, pesi, costo, perche, soglia=.02):
         if not uguale:
             for k in sorted(set(w) | set(ora)): m.dec.append(dict(id=f"{g.date()}|{k}", decisa_dopo=f"{g.date()} chiusura", scritta_utc=adesso(), simbolo=k, ordine=f"porta a {w.get(k, 0) * 100:+.1f}% del capitale", livello="chiusura", stop="", perche=perche))
     return m
-def pesi_ribil(q):
+def pesi_ribil(q, az="SPY", ob="IEF", c1=.004558, c2=.02086, c3=.007152):
     """Harvey, Mazzoleni, Melone 2025. Il peso azionario di un 60/40 si sposta coi rendimenti; piu' e' sopra 60%, piu' vendite sono in arrivo. Costanti misurate fino al 28/12/2026 e congelate."""
-    s, b = [q.C[k].pct_change(fill_method=None).fillna(0).to_numpy() for k in ("SPY", "IEF")]; ds = np.arange(0, .02501, .001); w = np.full(len(ds), .6); wc = .6; n = len(s); T = np.zeros(n); D = np.zeros(n); fine = [_fine(g) for g in q.cal]
+    s, b = [q.C[k].pct_change(fill_method=None).fillna(0).to_numpy() for k in (az, ob)]; ds = np.arange(0, .02501, .001); w = np.full(len(ds), .6); wc = .6; n = len(s); T = np.zeros(n); D = np.zeros(n); fine = [_fine(g) for g in q.cal]
     for t in range(n):
         g = w * (1 + s[t]); w = g / (g + (1 - w) * (1 + b[t])); T[t] = (w - .6).mean(); w = np.where(np.abs(w - .6) >= ds, .6, w); g = wc * (1 + s[t]); wc = g / (g + (1 - wc) * (1 + b[t])); D[t] = wc - .6; wc = .6 if fine[t] == 0 else wc
-    so = -np.clip(T / .004558, -4, 4); me = np.array([-np.sign(D[t]) if 1 <= fine[t] <= 5 else np.sign(D[t - 4]) if fine[t] == 0 and t >= 4 else 0. for t in range(n)]); p = np.clip((so / .02086 + me / .007152) / 2 * .0058, -3, 3); return pd.DataFrame({"SPY": p, "IEF": -p}, q.cal)
+    so = -np.clip(T / c1, -4, 4); me = np.array([-np.sign(D[t]) if 1 <= fine[t] <= 5 else np.sign(D[t - 4]) if fine[t] == 0 and t >= 4 else 0. for t in range(n)]); p = np.clip((so / c2 + me / c3) / 2 * .0058, -3, 3); return pd.DataFrame({az: p, ob: -p}, q.cal)
 def c_ribil(st, da): return alla_chiusura("ribilanciamenti", st, da, pesi_ribil(da.quadro()), lambda k: .0002, "peso azionario di un 60/40 lontano dal 60%, e fine mese")
+def c_ribil4(st, da):
+    """Lo stesso segnale su quattro mercati, un quarto l'uno; le gambe uguali si sommano. Costanti misurate fino al 28/12/2026 e congelate."""
+    q = da.quadro(); W = sum(pesi_ribil(q, *x).reindex(columns=["SPY", "EFA", "IEF", "LQD", "TLT"]).fillna(0) for x in (("SPY", "IEF"), ("SPY", "LQD", .004175, .01738, .006423), ("SPY", "TLT", .005261, .02618, .008807), ("EFA", "IEF", .004813, .02266, .007661))) / 4
+    return alla_chiusura("ribilanciamenti4", st, da, W, lambda k: .0002, "pesi azionari dei fondi misti lontani dal 60%, e fine mese")
 def c_finemese(st, da): q = da.quadro(); return alla_chiusura("finemese", st, da, pd.DataFrame({"IEF": [float(1 <= _fine(g) <= 3) for g in q.cal]}, q.cal), lambda k: .0002, "ultimi tre giorni del mese", soglia=.05)
-def c_nucleo(st, da, tetto=4.0):
+def c_nucleo(st, da, tetto=4.0, storia="storia_nucleo.csv"):
     """Meta' del rischio all'S&P 500 e meta' a fondi_lenti, ribilanciamenti e finemese (pesi inversi alla volatilita' a 120 sedute), rischio totale come l'S&P 500, esposizione lorda dei pezzi al massimo 4 volte. Leva finanziata a tasso + 0,5%."""
-    sem = pd.read_csv(CASA / "stato/osservati/storia_nucleo.csv", index_col=0, parse_dates=True); tas = da.tasso() / 252; spy = da.spy(); cal = da.quadro().cal; dal = pd.Timestamp(st["partito_dopo"]); nuovi = cal[cal > dal]; V = pd.DataFrame({"spy": spy.reindex(nuovi)}); S = list(sem.columns[1:])
+    sem = pd.read_csv(CASA / "stato/osservati" / storia, index_col=0, parse_dates=True); tas = da.tasso() / 252; spy = da.spy(); cal = da.quadro().cal; dal = pd.Timestamp(st["partito_dopo"]); nuovi = cal[cal > dal]; V = pd.DataFrame({"spy": spy.reindex(nuovi)}); S = list(sem.columns[1:])
     for n in S:
         p = REG / n / "capitale.csv"
         if len(nuovi) == 0: V[n] = []; continue
@@ -568,7 +610,7 @@ def c_insieme(st, da):
     st.pop("nuovo", None); return m
 
 
-CONTI = {"minimi": c_minimi, "gap": c_azioni("gap"), "pullback": c_azioni("pullback"), "fondi": c_fondi, "fondi_lenti": c_fondi_lenti, "bitcoin": c_btc, "trend": c_trend, "put": c_put, "volatilita": c_vol, "giornata": c_giornata, "pullback_sera": c_azioni("pullback_sera"), "ribilanciamenti": c_ribil, "finemese": c_finemese, "mezzora": c_mezzora, "nucleo": c_nucleo, "rotazione": c_rotazione, "rotazione_haa": c_haa, "azioni_notizie": c_rot_azioni("azioni_notizie", voto_notizie), "azioni_graduali": c_rot_azioni("azioni_graduali", voto_graduali), "insieme": c_insieme}
+CONTI = {"minimi": c_minimi, "gap": c_azioni("gap"), "pullback": c_azioni("pullback"), "fondi": c_fondi, "fondi_lenti": c_fondi_lenti, "bitcoin": c_btc, "trend": c_trend, "put": c_put, "volatilita": c_vol, "giornata": c_giornata, "pullback_sera": c_azioni("pullback_sera"), "ribilanciamenti": c_ribil, "finemese": c_finemese, "mezzora": c_mezzora, "nucleo": c_nucleo, "fondi_scelti": c_fondi_scelti, "ribilanciamenti4": c_ribil4, "nucleo2": lambda st, da: c_nucleo(st, da, storia="storia_nucleo2.csv"), "rotazione": c_rotazione, "rotazione_haa": c_haa, "azioni_notizie": c_rot_azioni("azioni_notizie", voto_notizie), "azioni_graduali": c_rot_azioni("azioni_graduali", voto_graduali), "insieme": c_insieme}
 
 
 def riga_stato(n):

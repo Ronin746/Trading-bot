@@ -69,3 +69,38 @@ Conti nuovi: `ribilanciamenti`, `finemese`, `nucleo`, `mezzora` (va contro l'ult
 | barre a un minuto dal 2008, ES e SPY | area di rumore ogni mezz'ora, ultima mezz'ora | FirstRate Data (una tantum), Databento (a consumo) |
 | tassi di prestito dei singoli titoli | dire se i fondi chiusi rendono davvero | broker; Interactive Brokers li mostra a chi ha un conto |
 | opzioni sull'indice, storia giornaliera | vendita di volatilita' con copertura | Cboe DataShop, ORATS |
+
+---
+# Seconda ricerca, piu' larga (30/12/2026)
+Regole, numeri e prove in GIRO6.md. "Letto" = testo completo o quasi; "sintesi" = solo riassunto o pagina che lo descrive.
+
+## Cosa imparano insieme questi studi
+Le anomalie sui prezzi delle singole azioni si sono spente dopo la pubblicazione e dopo il 2005 (Chen e Velikov; Martineau; annunci degli utili da 43 a 0 punti base a settimana dopo il 2004). Quello che resta ha quasi sempre una causa meccanica: qualcuno **deve** comprare o vendere (ribilanciamenti, fine mese, perdite fiscali), oppure il prezzo si puo' confrontare con un valore noto (fondi chiusi). Le prove di oggi dicono lo stesso.
+
+| posto | metodo e fonte | perche' dovrebbe rendere | dichiarato | dopo la pubblicazione | dati | esito qui |
+|---|---|---|---|---|---|---|
+| 1 | Sconto dei fondi chiusi, rientro. Pontiff 1995-96 (sintesi); Patro, Piccotti, Wu 2017 (sintesi) | il patrimonio e' noto ogni sera, chi compra e' piccolo investitore, arbitraggio costoso | 18,2% l'anno, Sharpe 1,9 lordo, 1984-2011 | nessuno studio trovato | Yahoo, prezzi e patrimonio dal 1999 | **regge su dati mai usati e, senza municipali, col prestito vero** |
+| 2 | Ribilanciamenti dei fondi misti. Harvey, Mazzoleni, Melone 2025 (letto) | vendite e acquisti obbligati | Sharpe circa 1 | gli autori: ancora presente fino al 2025 | ETF | confermato su tre mercati mai provati fino al 2020 (t 3,5-5,2), piu' debole dopo |
+| 3 | Fondi chiusi municipali a gennaio. Starks, Yong, Zheng 2006 (letto); Carrion, Zhang 2024 (versione 2021, letta) | vendite di fine anno per le tasse | gennaio +3,3% 2007-19 | piu' forte dopo il primo studio | Yahoo dal 1990 | replicato 1991-2020 (t 3,8), un quarto dopo il 2020: non passa |
+| 4 | Trend solo sui contratti a scatto grande. arXiv 2607.01550, 2026 (letto) | i market maker veloci tolgono liquidita' davanti al trend dove lo scatto e' piccolo | Sharpe 1,0-1,2 dopo il 2009 contro zero | e' gia' uno studio sul dopo | con soli tre ETF di bond e' una prova debole | t 1,2: non passa |
+| 5 | Bond e azioni si segnalano a vicenda. Pitkajarvi, Suominen, Vaittinen 2020 (sintesi) | il capitale si muove piano tra mercati | Sharpe +45% sul trend normale | non trovato | ETF | t 2,2 su SPY: non passa |
+| 6 | Curva delle materie prime. Mou 2011 (sintesi) | chi segue l'indice paga il rollover | alto fino al 2010 | ridotto | USL, USO, UNL, UNG | petrolio t 1,7, gas negativo |
+| 7 | Mese del dividendo. Hartzmark, Solomon 2013 (sintesi); Kreidl, Scholz 2021 (letto) | acquisti prima dello stacco | 0,5% al mese | regge in Germania fino al 2017 | Yahoo | dopo i costi -3,5% l'anno |
+| 8 | Stesso mese dell'anno. Heston, Sadka 2008; Keloharju e altri 2016 (sintesi) | flussi stagionali | forte lordo | in calo | Yahoo | negativo |
+| 9 | Momentum dei fattori. Gupta, Kelly 2019 (sintesi) | i fattori hanno memoria | Sharpe 0,84 | non trovato | ETF di stile | zero |
+| 10 | Premio per la volatilita' che anticipa il mercato. Bollerslev, Tauchen, Zhou 2009 (sintesi) | la paura si paga | forte a 3 mesi | debole | VIX | negativo |
+| 11 | Aste dei Treasury. Lou, Yan, Zhang 2013 (letto); New York Fed 2026 (letto) | gli operatori scaricano il rischio | 9-18 punti base a emissione | piu' debole dal 2015 | calendario ufficiale non raggiungibile, date approssimate | niente |
+| 12 | Oro di notte | fissaggio di Londra | varie | | GLD | niente |
+
+**Studi sulle combinazioni:** DeMiguel, Martin-Utrera, Uppal 2024 (letto): pesare nove fattori insieme secondo la volatilita' porta lo Sharpe netto da 0,94 a 1,06. DeMiguel e altri 2020 (sintesi): piu' segnali insieme si dividono i costi. Qui: unire 16 segnali in una regressione sui fondi chiusi ha **peggiorato** il risultato (scambi triplicati), mentre unire tre sistemi con cause diverse a rischio uguale ha funzionato. E' `nucleo2`.
+
+**Non provati, e perche'**
+| metodo | che cosa manca |
+|---|---|
+| Momentum a un mese sulle azioni molto scambiate (Medhat, Schmeling 2022: +1,4% al mese, regge ai costi sulle grandi) | azioni in circolazione nel tempo e titoli spariti: Norgate Data, pacchetto Platinum, 630 $ l'anno (listino del 30/12/2026) |
+| Modelli di apprendimento automatico (Azevedo, Hoegner, Velikov 2023: fino a 1,4% al mese netto, 2005-21) | bilanci storici e titoli spariti: CRSP e Compustat, di solito tramite un'universita' |
+| Utili, qualita', accantonamenti | gli stessi dati; e sulle azioni grandi gli studi li danno per spenti |
+| Acquisti degli amministratori | archivio SEC non raggiungibile da qui |
+| Carry e curva su molti future | prezzi delle singole scadenze (Norgate, Databento) |
+| Vendita di volatilita' con copertura | storia delle opzioni (Cboe DataShop, ORATS) |
+| Notizie e testo | archivi datati, a pagamento |
