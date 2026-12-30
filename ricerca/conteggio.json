@@ -65,6 +65,12 @@
    "giro": 5,
    "varianti": 54,
    "cosa": "rotazione su singole azioni, piu' criteri (ROTAZIONE_AZIONI.md): 20 con quattro quarti, 14 con al massimo 10-15 posizioni, 20 giorni di partenza"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 6,
+   "varianti": 75,
+   "cosa": "future S&P 500 a 1, 5 e 15 minuti (FUTURES_1MIN.md): 64 sistemi in giornata e 11 tra medie, filtri e contesto; 2026 non aperto"
   }
  ]
 }
