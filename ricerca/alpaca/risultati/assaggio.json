@@ -1,0 +1,362 @@
+{
+ "tutte le borse": true,
+ "volume sip diviso iex": 56,
+ "titoli": {
+  "AAPL": {
+   "nome di oggi": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "senza legame": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "minuti nell'ultimo mese": 15769
+  },
+  "SPY": {
+   "nome di oggi": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "senza legame": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "minuti nell'ultimo mese": 15922
+  },
+  "TSLA": {
+   "nome di oggi": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "senza legame": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "minuti nell'ultimo mese": 18187
+  },
+  "GME": {
+   "nome di oggi": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "senza legame": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "minuti nell'ultimo mese": 9503
+  },
+  "XYZ": {
+   "nome di oggi": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "senza legame": {
+    "sedute": 488,
+    "prima": "2025-01-21",
+    "ultima": "2026-12-29"
+   },
+   "minuti nell'ultimo mese": 0
+  },
+  "META": {
+   "nome di oggi": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "senza legame": {
+    "sedute": 1381,
+    "prima": "2021-06-30",
+    "ultima": "2026-12-29"
+   },
+   "minuti nell'ultimo mese": 11478
+  },
+  "TWTR": {
+   "nome di oggi": {
+    "sedute": 1718,
+    "prima": "2016-01-04",
+    "ultima": "2022-10-27"
+   },
+   "senza legame": {
+    "sedute": 1718,
+    "prima": "2016-01-04",
+    "ultima": "2022-10-27"
+   },
+   "nome di allora": {
+    "sedute": 1718,
+    "prima": "2016-01-04",
+    "ultima": "2022-10-27"
+   },
+   "minuti nell'ultimo mese": 11989,
+   "trovato": true
+  },
+  "ATVI": {
+   "nome di oggi": {
+    "sedute": 1959,
+    "prima": "2016-01-04",
+    "ultima": "2023-10-13"
+   },
+   "senza legame": {
+    "sedute": 1959,
+    "prima": "2016-01-04",
+    "ultima": "2023-10-13"
+   },
+   "nome di allora": {
+    "sedute": 1959,
+    "prima": "2016-01-04",
+    "ultima": "2023-10-13"
+   },
+   "minuti nell'ultimo mese": 3726,
+   "trovato": true
+  },
+  "SIVB": {
+   "nome di oggi": {
+    "sedute": 1808,
+    "prima": "2016-01-04",
+    "ultima": "2023-03-09"
+   },
+   "senza legame": {
+    "sedute": 1808,
+    "prima": "2016-01-04",
+    "ultima": "2023-03-09"
+   },
+   "nome di allora": {
+    "sedute": 1808,
+    "prima": "2016-01-04",
+    "ultima": "2023-03-09"
+   },
+   "minuti nell'ultimo mese": 2676,
+   "trovato": true
+  },
+  "FRC": {
+   "nome di oggi": {
+    "sedute": 1843,
+    "prima": "2016-01-04",
+    "ultima": "2023-04-28"
+   },
+   "senza legame": {
+    "sedute": 1843,
+    "prima": "2016-01-04",
+    "ultima": "2023-04-28"
+   },
+   "nome di allora": {
+    "sedute": 1843,
+    "prima": "2016-01-04",
+    "ultima": "2023-04-28"
+   },
+   "minuti nell'ultimo mese": 14638,
+   "trovato": true
+  },
+  "BBBY": {
+   "nome di oggi": {
+    "sedute": 2086,
+    "prima": "2016-01-04",
+    "ultima": "2026-08-14"
+   },
+   "senza legame": {
+    "sedute": 2086,
+    "prima": "2016-01-04",
+    "ultima": "2026-08-14"
+   },
+   "nome di allora": {
+    "sedute": 1845,
+    "prima": "2016-01-04",
+    "ultima": "2023-05-02"
+   },
+   "minuti nell'ultimo mese": 17544,
+   "trovato": true
+  },
+  "SHLD": {
+   "nome di oggi": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "senza legame": {
+    "sedute": 2763,
+    "prima": "2016-01-04",
+    "ultima": "2026-12-29"
+   },
+   "nome di allora": {
+    "sedute": 1455,
+    "prima": "2016-01-04",
+    "ultima": "2021-10-12"
+   },
+   "minuti nell'ultimo mese": 4117,
+   "trovato": true
+  },
+  "CELG": {
+   "nome di oggi": {
+    "sedute": 979,
+    "prima": "2016-01-04",
+    "ultima": "2019-11-20"
+   },
+   "senza legame": {
+    "sedute": 979,
+    "prima": "2016-01-04",
+    "ultima": "2019-11-20"
+   },
+   "nome di allora": {
+    "sedute": 979,
+    "prima": "2016-01-04",
+    "ultima": "2019-11-20"
+   },
+   "minuti nell'ultimo mese": 5279,
+   "trovato": true
+  },
+  "TWX": {
+   "nome di oggi": {
+    "sedute": 617,
+    "prima": "2016-01-04",
+    "ultima": "2018-06-14"
+   },
+   "senza legame": {
+    "sedute": 617,
+    "prima": "2016-01-04",
+    "ultima": "2018-06-14"
+   },
+   "nome di allora": {
+    "sedute": 617,
+    "prima": "2016-01-04",
+    "ultima": "2018-06-14"
+   },
+   "minuti nell'ultimo mese": 3969,
+   "trovato": true
+  },
+  "WFM": {
+   "nome di oggi": {
+    "sedute": 416,
+    "prima": "2016-01-04",
+    "ultima": "2017-08-25"
+   },
+   "senza legame": {
+    "sedute": 416,
+    "prima": "2016-01-04",
+    "ultima": "2017-08-25"
+   },
+   "nome di allora": {
+    "sedute": 416,
+    "prima": "2016-01-04",
+    "ultima": "2017-08-25"
+   },
+   "minuti nell'ultimo mese": 7619,
+   "trovato": true
+  },
+  "JCP": {
+   "nome di oggi": {
+    "sedute": 1101,
+    "prima": "2016-01-04",
+    "ultima": "2020-05-18"
+   },
+   "senza legame": {
+    "sedute": 1101,
+    "prima": "2016-01-04",
+    "ultima": "2020-05-18"
+   },
+   "nome di allora": {
+    "sedute": 1101,
+    "prima": "2016-01-04",
+    "ultima": "2020-05-18"
+   },
+   "minuti nell'ultimo mese": 7325,
+   "trovato": true
+  },
+  "XLNX": {
+   "nome di oggi": {
+    "sedute": 1540,
+    "prima": "2016-01-04",
+    "ultima": "2022-02-11"
+   },
+   "senza legame": {
+    "sedute": 1540,
+    "prima": "2016-01-04",
+    "ultima": "2022-02-11"
+   },
+   "nome di allora": {
+    "sedute": 1540,
+    "prima": "2016-01-04",
+    "ultima": "2022-02-11"
+   },
+   "minuti nell'ultimo mese": 4074,
+   "trovato": true
+  },
+  "VMW": {
+   "nome di oggi": {
+    "sedute": 1986,
+    "prima": "2016-01-04",
+    "ultima": "2023-11-21"
+   },
+   "senza legame": {
+    "sedute": 1986,
+    "prima": "2016-01-04",
+    "ultima": "2023-11-21"
+   },
+   "nome di allora": {
+    "sedute": 17,
+    "prima": "2023-10-30",
+    "ultima": "2023-11-21"
+   },
+   "minuti nell'ultimo mese": 3577,
+   "trovato": true
+  },
+  "LK": {
+   "nome di oggi": {
+    "sedute": 281,
+    "prima": "2019-05-17",
+    "ultima": "2020-06-26"
+   },
+   "senza legame": {
+    "sedute": 281,
+    "prima": "2019-05-17",
+    "ultima": "2020-06-26"
+   },
+   "nome di allora": {
+    "sedute": 281,
+    "prima": "2019-05-17",
+    "ultima": "2020-06-26"
+   },
+   "minuti nell'ultimo mese": 15027,
+   "trovato": true
+  },
+  "RAD": {
+   "nome di oggi": {
+    "sedute": 1131,
+    "prima": "2019-04-22",
+    "ultima": "2023-10-16"
+   },
+   "senza legame": {
+    "sedute": 1960,
+    "prima": "2016-01-04",
+    "ultima": "2023-10-16"
+   },
+   "nome di allora": {
+    "sedute": 1131,
+    "prima": "2019-04-22",
+    "ultima": "2023-10-16"
+   },
+   "minuti nell'ultimo mese": 4397,
+   "trovato": true
+  }
+ },
+ "elenco": {
+  "attivi": 14458,
+  "inattivi": 19121,
+  "usciti nell'elenco col loro simbolo": [
+   "SHLD",
+   "CELG",
+   "XLNX"
+  ],
+  "numerici": 362
+ },
+ "usciti trovati": 14,
+ "si va avanti": true
+}
