@@ -29,6 +29,7 @@ COSA = {"minimi": ("compra gli indici che chiudono sui minimi del giorno", "osse
         "ribilanciamenti": ("anticipa i fondi 60/40 che riportano i pesi a posto: S&P 500 contro Treasury a 10 anni", "osservato: porta 1 si, porta 2 no"), "finemese": ("Treasury a 10 anni negli ultimi 3 giorni del mese", "osservato: porta 1 si, porta 2 no"),
         "nucleo": ("meta' rischio S&P 500, meta' i tre sistemi che passano la porta 1", "osservato"), "mezzora": ("ultima mezz'ora contro la direzione della giornata, tre indici", "osservato: idea nata dai dati 2024-26"),
         "rotazione": ("i 5 migliori di 20 ETF per forza, trend, volatilita' e correlazione; un quarto si rifa' ogni settimana", "osservato: porta 1 non superata"), "rotazione_haa": ("rotazione di Keller e Keuning (HAA, 2023), una volta al mese", "osservato: porta 1 non superata"),
+        "azioni_notizie": ("rotazione su 15 azioni: le reazioni piu' forti a una notizia negli ultimi tre mesi", "osservato: porta 1 non superata"), "azioni_graduali": ("rotazione su 15 azioni: salite in un anno a piccoli passi", "osservato: porta 1 non superata"),
         "insieme": ("i primi otto messi insieme a parita' di rischio", "osservato")}
 PRIMI = ["minimi", "gap", "pullback", "fondi", "bitcoin", "trend", "put", "volatilita"]
 
@@ -278,7 +279,7 @@ class Dati_:
     def azioni(s):
         def f():
             import dati as D
-            u = D.universo(); tenuti = {k for n in ("gap", "pullback", "pullback_sera") for k in (leggi_o(STATO / f"{n}.json").get("posizioni") or {})}; x = prendi(["SPY", "QQQ", "^IRX"] + sorted(set(u["storico"]) | set(u["giornaliero"]) | tenuti), s.fine, 560); d = D.in_matrici(x, s.fine, 30); return d, Segnali(d)
+            u = D.universo(); tenuti = {k for n in ("gap", "pullback", "pullback_sera") for k in (leggi_o(STATO / f"{n}.json").get("posizioni") or {})} | {k for n in ("azioni_notizie", "azioni_graduali") for c in ("valori", "attesa") for k in (leggi_o(STATO / f"{n}.json").get(c) or {})}; x = prendi(["SPY", "QQQ", "^IRX"] + sorted(set(u["storico"]) | set(u["giornaliero"]) | tenuti), s.fine, 560); d = D.in_matrici(x, s.fine, 30); return d, Segnali(d)
         return s._("azioni", f)
     def rotazione(s): return s._("rotazione", lambda: (lambda x: Quadro(x, x["Close"]["SPY"].dropna().index))(prendi(ROTA + ["SHY"], s.fine, 640)))
     def bitcoin(s):
@@ -499,6 +500,33 @@ def c_haa(st, da):
         for k in sorted("SPY IWM EFA EEM VNQ DBC IEF TLT".split(), key=lambda k: -f[k])[:4]: k = k if f["TIP"] > 0 and f[k] > 0 else dif; w[k] = w.get(k, 0) + .25
         W[g] = w
     tab = pd.DataFrame.from_dict(W, orient="index").reindex(columns=ROTA + ["SHY"]).fillna(0).reindex(q.cal).ffill().fillna(0); return conto_pesi("rotazione_haa", st, da, q, tab, lambda k: .0005, "tra i 4 piu' forti a fine mese, o difesa se TIP scende", lambda g, o, v: _fine(g) == 0)
+def voto_notizie(d, t):
+    """Reazione: rendimento, tolto quello di SPY, del giorno piu' mosso tra quelli con volume almeno doppio nelle ultime 63 sedute."""
+    r = d.C[t - 62:t + 1] / d.C[t - 63:t] - 1; r = np.where(np.isfinite(r) & (np.abs(r) < .8), r, 0); e = np.where(d.rv()[t - 62:t + 1] > 2, r - r[:, [d.ix["SPY"]]], 0.0); v = e[np.abs(e).argmax(0), np.arange(d.N)]; return np.where((v != 0) & (d.C[t] > d.med(200)[t]), v, np.nan)
+def voto_graduali(d, t):
+    """Tra le 100 piu' salite in un anno, saltando l'ultimo mese, quelle con piu' giorni positivi che negativi."""
+    r = d.C[t - 251:t - 20] / d.C[t - 252:t - 21] - 1; m = d.C[t - 21] / d.C[t - 252] - 1; m = np.where(d.lista[t], m, np.nan); p = np.where(np.isfinite(r), np.sign(r), np.nan); g = np.where(np.isfinite(p).mean(0) > .8, np.nanmean(p, 0), np.nan); o = np.where(np.isfinite(m) & np.isfinite(g))[0]; o = o[np.argsort(-m[o], kind="stable")][:100]; v = np.full(d.N, np.nan); v[o] = g[o]; return v
+def c_rot_azioni(nome, voto, n=15):
+    """Al massimo n azioni tra le 500 piu' scambiate. Controllo ogni 5 sedute: esce chi scende sotto il posto 3n, il posto va al primo che non c'e' con 1/n del capitale; chi supera 2/n si riporta li'. In cassa se SPY e' sotto la media a 200."""
+    def f(st, da):
+        d, _ = da.azioni(); tas, spy = da.tasso(), da.spy(); cal = pd.DatetimeIndex(d.date); q = Quadro.__new__(Quadro); q.C, q.O = pd.DataFrame(d.C, cal, d.sim), pd.DataFrame(d.O, cal, d.sim); q.cal, q.F = cal, q.O; m = Pesi(nome, st, lambda k: .0010); j = d.ix["SPY"]; m200 = d.med(200); n0 = _numero(cal[0])
+        if str(d.date[-1]) != da.fine.isoformat() or np.isfinite(d.C[-1]).mean() < .9: raise NonPronti("mancano prezzi dell'ultima seduta")
+        d.lista = (d.rango <= 500) & ~np.array(d.etf, bool)[None, :] & ~np.array([x.startswith("^") for x in d.sim])[None, :] & np.isfinite(np.vstack([np.full((252, d.N), np.nan), d.C[:-252]]))
+        def decidi(g, primo=False):
+            t = cal.get_loc(g); ha = dict(st["valori"]); E = st["capitale"]
+            if not primo and (n0 + t) % 5: return m.decidi(g, None, "")
+            if not d.C[t, j] > m200[t, j]: return m.decidi(g, {} if ha else None, "SPY sotto la media a 200")
+            v = np.where(d.lista[t], voto(d, t), np.nan); o = np.where(np.isfinite(v))[0]; o = [d.sim[i] for i in o[np.argsort(-v[o], kind="stable")]]; buoni = set(o[:3 * n]); resta = [k for k in ha if k in buoni]; entra = [k for k in o if k not in resta][:n - len(resta)]
+            if not entra and len(resta) == len(ha): return m.decidi(g, None, "")
+            w = {k: (None if ha[k] / E <= 2 / n else 2 / n) for k in resta}; lib = 1 - sum(min(ha[k] / E, 2 / n) for k in resta)
+            for k in entra: w[k] = max(min(1 / n, lib), 0); lib -= w[k]
+            m.decidi(g, w, {k: COSA[nome][0].split(": ")[1] + f", posto {o.index(k) + 1}" for k in w})
+        if st.pop("nuovo", None): decidi(pd.Timestamp(st["ultima"]), True)
+        for g in sedute(st["ultima"], da.fine):
+            if g not in cal: raise NonPronti(f"manca la seduta {g.date()}")
+            m.seduta(q, g, float(tas.reindex([g], method="ffill").iloc[0]) / 252, spy=float(spy.get(g, np.nan))); decidi(g)
+        return m
+    return f
 def c_mezzora(st, da):
     """Alle 15:30 di New York va contro il rendimento da ieri in chiusura, su SPY, QQQ e IWM (un terzo l'uno, costo da micro future), e chiude alle 16. Le sedute corte si saltano."""
     q = da.quadro(); S = ["SPY", "QQQ", "IWM"]; spy, tas = da.spy(), da.tasso() / 252
@@ -540,7 +568,7 @@ def c_insieme(st, da):
     st.pop("nuovo", None); return m
 
 
-CONTI = {"minimi": c_minimi, "gap": c_azioni("gap"), "pullback": c_azioni("pullback"), "fondi": c_fondi, "fondi_lenti": c_fondi_lenti, "bitcoin": c_btc, "trend": c_trend, "put": c_put, "volatilita": c_vol, "giornata": c_giornata, "pullback_sera": c_azioni("pullback_sera"), "ribilanciamenti": c_ribil, "finemese": c_finemese, "mezzora": c_mezzora, "nucleo": c_nucleo, "rotazione": c_rotazione, "rotazione_haa": c_haa, "insieme": c_insieme}
+CONTI = {"minimi": c_minimi, "gap": c_azioni("gap"), "pullback": c_azioni("pullback"), "fondi": c_fondi, "fondi_lenti": c_fondi_lenti, "bitcoin": c_btc, "trend": c_trend, "put": c_put, "volatilita": c_vol, "giornata": c_giornata, "pullback_sera": c_azioni("pullback_sera"), "ribilanciamenti": c_ribil, "finemese": c_finemese, "mezzora": c_mezzora, "nucleo": c_nucleo, "rotazione": c_rotazione, "rotazione_haa": c_haa, "azioni_notizie": c_rot_azioni("azioni_notizie", voto_notizie), "azioni_graduali": c_rot_azioni("azioni_graduali", voto_graduali), "insieme": c_insieme}
 
 
 def riga_stato(n):

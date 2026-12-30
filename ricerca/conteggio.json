@@ -59,6 +59,12 @@
    "giro": 5,
    "varianti": 8,
    "cosa": "fondi chiusi di paese contro l'ETF del paese: niente"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 5,
+   "varianti": 54,
+   "cosa": "rotazione su singole azioni, piu' criteri (ROTAZIONE_AZIONI.md): 20 con quattro quarti, 14 con al massimo 10-15 posizioni, 20 giorni di partenza"
   }
  ]
 }
