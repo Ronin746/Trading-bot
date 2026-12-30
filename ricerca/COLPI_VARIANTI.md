@@ -113,3 +113,25 @@ Bitcoin 20/10: 38 operazioni nel 2015-20, 2,3 R, quasi tutto dalle dieci miglior
 
 ### Esito: crypto a barre di un'ora (2018-21, monete tolte dal listino comprese)
 Minimi su Bitcoin ed Ether: 4 ore +0,03-0,05 R (t massimo 2,1), un'ora circa zero dopo i costi doppi, un giorno t sotto 1,7. Ritracciamenti 1,1 R ma 287 R su 304 vengono da dieci operazioni, e a caso si fa 0,4-0,8. Svolta oraria 1,4 R come a caso (1,5). Contrazioni: un solo caso. Niente passa.
+
+# `colpi2` coi fondi chiusi presi come CFD (31 dicembre 2026)
+
+Un cliente al dettaglio in Italia di solito non puo' comprare i fondi chiusi USA. Coi CFD su azioni si': qui il conto rifatto operazione per operazione, stesse regole, nessuna scelta nuova. Finanziamento a tasso piu' 1,5% e un altro 1% al dettaglio sui comprati, tasso meno gli stessi 2,5 punti sui venduti; prestito stimato fondo per fondo; commissione 0,005 $ ad azione (minimo 1 $, conto da 100.000 $); mezzo differenziale 10 punti base; dividendi pagati per intero sui venduti e meno il 15% di ritenuta sui comprati. Indici e Treasury con micro future.
+
+| | 2004-20 l'anno | calo | Sharpe | 2021-26 l'anno | calo | Sharpe |
+|---|---|---|---|---|---|---|
+| `colpi2` com'e' (azioni) | +24,1% | -11,4% | 2,21 | +22,5% | -5,7% | 2,14 |
+| fondi come CFD | +20,4% | -12,3% | 1,89 | +18,7% | -6,9% | 1,75 |
+| CFD, prestito dei venduti doppio | +18,9% | -12,7% | 1,76 | +17,1% | -7,4% | 1,58 |
+| CFD, differenziale doppio | +17,5% | -13,1% | 1,64 | +16,1% | -7,5% | 1,48 |
+| CFD, conto da 10.000 $ | +18,2% | -12,9% | 1,70 | +16,8% | -7,2% | 1,55 |
+| CFD, solo fondi da 500 milioni in su e 600 mila $ al giorno | +19,3% | -11,0% | 1,83 | +17,5% | -8,0% | 1,62 |
+| CFD, solo fondi comprati | +19,1% | -24,2% | 1,25 | +18,0% | -12,7% | 1,26 |
+| solo indici e Treasury, future, 1,4% di rischio | +11,3% | -9,7% | 1,40 | +13,2% | -6,2% | 1,37 |
+| solo indici e Treasury, future, 2% di rischio | +15,7% | -13,8% | 1,40 | +17,5% | -9,0% | 1,37 |
+
+La parte sui fondi perde circa il 40% del guadagno nel 2021-26 (da +8,0% a +4,8% l'anno). Coi soli fondi grandi il totale rende come `colpi` a rischio pieno, con un calo un po' minore. Capitalizzazione stimata con le quote di oggi. Non verificato: quali fondi chiusi il broker offra davvero come CFD e se si possano vendere allo scoperto; senza i venduti il calo raddoppia.
+
+**Quali gambe.** Fondi chiusi, comprati e venduti: CFD su azioni. SPY e QQQ: micro future S&P 500 e Nasdaq 100. IEF e mezza gamba di TLT: future sui Treasury. Future: 1 punto base a lato e 0,2% l'anno di costo implicito.
+**Capitale.** Con i future circa 100.000 $: le operazioni sui Treasury a 7-10 anni arrivano a oltre 1,3 volte il capitale con l'1,4% di rischio, e un contratto a 10 anni vale circa 110.000 $. Con 10.000 $ si puo' solo coi CFD anche su indici e Treasury: stima, non prova, circa +15,5% l'anno nel 2021-26 (il +16,8% della riga qui sopra meno 0,7 volte la differenza fra future e CFD gia' misurata sulla parte indici, 17,5 contro 15,6).
+**Altre righe viste.** CFD senza l'1% in piu' del cliente al dettaglio: +22,5% e +20,7%. Senza ritenuta sui dividendi: +21,2% e +19,5%; con ritenuta del 30%: +19,6% e +17,9%. Solo fondi da 500 milioni e 2 milioni al giorno: +15,8% (calo -9,4%, Sharpe 1,53) e +18,3% (-6,9%, 1,74). Dodici righe in tutto, script `cfd.py` nella copia privata.
