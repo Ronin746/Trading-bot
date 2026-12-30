@@ -24,7 +24,7 @@ def giorno0(raw,q,b,e,ie,S,lato):
     if i<0: return np.nan
     u,_=dopo(raw,i); return u if np.isfinite(u) else float(c[-1])
 USC={'m10':(10,4,.5,1),'m20':(20,4,.5,1),'m50':(50,4,.5,1),'m10_terzo':(10,4,1/3,1),'m10_g3':(10,3,.5,1),'m10_g5':(10,5,.5,1),'m10_tutto':(10,4,0.,0),'m20_tutto':(20,4,0.,0),'m10_senzapari':(10,4,.5,0),'g5':(50,5,1.,0)}
-def lancia(d,barre,notizie=None,da='2016-08-01',a='2021-12-31',seme=5,ncaso=6,stampa=print,no=None):
+def lancia(d,barre,notizie=None,da='2016-08-01',a='2021-12-31',seme=5,ncaso=6,stampa=print,no=None,schemi=None):
     SW,lw,posto,BW=r.larga(d,top=400,no=no); nf=d.fondo.sum(1)
     TT,rs,asc,v50=r.tendenza(d,no); CO=r.contrazioni(d.h,d.l,d.k,d.A,150)
     with np.errstate(all='ignore'): SM=TT&(CO[0]>=2)&(CO[2]<=.12)&(CO[1]<=.4)&(CO[5]>=15)&(d.k<CO[3])
@@ -39,6 +39,7 @@ def lancia(d,barre,notizie=None,da='2016-08-01',a='2021-12-31',seme=5,ncaso=6,st
         wc=np.flatnonzero(BW[t-1]&~SW[t-1]&(posto[t-1]<200)&(h>d.h[t-1])&np.isfinite(o)); wc=rg.permutation(wc)[:8]
         with np.errstate(all='ignore'): jm=np.flatnonzero(SM[t-1]&(h>CO[3][t-1])&np.isfinite(o))
         mc=np.flatnonzero(TT[t-1]&~SM[t-1]&(h>d.h[t-1])&np.isfinite(o)); mc=rg.permutation(mc)[:6]
+        if schemi: v0=np.zeros(0,int); jb,jg,jp,jl,cl,cq,jw,wc,jm,mc=[j if q in schemi else v0 for q,j in zip(('B','E','P','L','CL','CQ','W','WC','M','MC'),(jb,jg,jp,jl,cl,cq,jw,wc,jm,mc))]
         tut=np.unique(np.concatenate([jb,jg,jp,jl,cl,cq,jw,wc,jm,mc])).astype(int)
         if not len(tut): continue
         X=barre(g,list(d.s[tut]))

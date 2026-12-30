@@ -202,3 +202,75 @@ def giornaliero(d,S,lev,da,a,ingresso='livello',stop='adr',k_stop=1.,media=10,se
             else: x=porta(d.o,d.h,d.l,d.k,M,tt,z,e,P,lato,np_,q,pari,m_da,fine,True)
             lib[z]=tt+x[1]+pausa; R.append((d.g[tt],z,tt,e*d.G[tt,z]/d.k[tt,z] if np.isfinite(d.G[tt,z]) else e,sd,x[0],max(x[1],1),x[2],float(MEZZO(d.med[t-1,z]))))
     return pd.DataFrame(R,columns='g z t e d lordo h res mezzo'.split())
+@njit(cache=False,error_model='numpy')
+def portaK(O,H,L,K,M10,M50,t,z,e,S,fissa,fine):
+    T=len(O); u=e; h=0; sotto=False
+    for h in range(1,fine+1):
+        if t+h>=T: break
+        o,l,k=O[t+h,z],L[t+h,z],K[t+h,z]
+        if not k==k: continue
+        if o<=S: u=o; break
+        if l<=S: u=S; break
+        u=k
+        if fissa==20:
+            if k<M10[t+h,z]: break
+            continue
+        if k<M50[t+h,z]: break
+        if k<M10[t+h,z]:
+            if h>=35 and not sotto: break
+            sotto=True
+    return u/e-1,h
+def accumulo(d,forza=.8,vicino=.02,no=None):
+    """alla chiusura di t: giorno in salita con volume sopra il piu' alto dei volumi in calo delle 10 sedute prima, sopra la media a 10 dopo averla toccata o vicino, sopra 50 e 200, forte"""
+    T,rs,_,_=tendenza(d,no); m50,m200=[pd.DataFrame(d.k).rolling(n,min_periods=int(n*.8)).mean().to_numpy() for n in(50,200)]; f=d.fondo if no is None else d.fondo&~no
+    with np.errstate(all='ignore'): ch=d.k/sh(d.k)-1; mV=sh(pd.DataFrame(np.where(ch<0,d.V,0.)).rolling(10,min_periods=8).max().to_numpy()); return f&(ch>0)&(d.V>mV)&(d.k>d.m[10])&((d.l<=d.m[10])|(d.k/d.m[10]-1<=vicino))&(d.k>m50)&(d.k>m200)&(rs>=forza)&(d.med>=2e6)&(d.G>=5),m50
+def prova_accumulo(d,S,m50,da,a,modo='chiusura',stop=.07,seme=4):
+    """modo: 'chiusura' lo stesso giorno, 'dopo' all'apertura dopo, 'caso' stesso titolo 30-120 sedute dopo"""
+    X=[]; lib=np.full(len(d.s),-1); rg=np.random.default_rng(seme); i0,i1=np.searchsorted(d.g,da),min(np.searchsorted(d.g,a,'right'),len(d.g)-1); Mx=d.m[10]
+    for t in range(i0,i1):
+        for z in np.flatnonzero(S[t]):
+            if lib[z]>=t: continue
+            e=d.k[t,z]; tt=t; sd=min(max(1-d.l[t,z]*.999/e,.3*d.A[t,z]),stop)
+            if modo!='chiusura':
+                tt=t+1 if modo=='dopo' else t+int(rg.integers(30,120))
+                if tt>=i1 or not d.o[tt,z]>0: continue
+                e=d.o[tt,z]; P=e*(1-sd); y=(-sd,0) if d.l[tt,z]<=P else portaK(d.o,d.h,d.l,d.k,Mx,m50,tt,z,e,P,0,250)
+            else: y=portaK(d.o,d.h,d.l,d.k,Mx,m50,tt,z,e,e*(1-sd),0,250)
+            if modo!='caso': lib[z]=tt+y[1]
+            X.append((d.g[tt],z,tt,e*d.G[tt,z]/d.k[tt,z],sd,y[0],max(y[1],1),1.,float(MEZZO(d.med[t,z]))))
+    return pd.DataFrame(X,columns='g z t e d lordo h res mezzo'.split())
+def prova_contrazioni(d,TT,rs,asc,CO,da,a,forza=.7,kR=3.,q=.5,stop=.08,modo='livello',seme=3):
+    """barre di un giorno: ordine al perno; 'caso' = stesso titolo 30-120 sedute dopo; 'dopo' = apertura del giorno dopo"""
+    c,pr,ul,pe,ml,n=CO; X=[]; lib=np.full(len(d.s),-1); rg=np.random.default_rng(seme); i0,i1=np.searchsorted(d.g,da),min(np.searchsorted(d.g,a,'right'),len(d.g)-1)
+    with np.errstate(all='ignore'): S0=TT&(rs>=forza)&(c>=2)&(ul<=.10)&(pr<=.35)&(n>=15)&(asc<=.8)&(d.k<pe)
+    for t in range(max(i0,1),i1):
+        for z in np.flatnonzero(S0[t-1]):
+            v=pe[t-1,z]
+            if lib[z]>=t or not d.h[t,z]>v: continue
+            e=max(d.o[t,z],v); tt=t
+            if e/v>1.05: continue
+            sd=min(max(1-ml[t-1,z]/e,.01),stop)
+            if modo!='livello':
+                tt=t+1 if modo=='dopo' else t+int(rg.integers(30,120))
+                if tt>=i1 or not d.o[tt,z]>0: continue
+                e=d.o[tt,z]
+            S=e*(1-sd); y=(-sd,0,1.) if d.l[tt,z]<=S else portaR(d.o,d.h,d.l,d.k,d.m[50],tt,z,e,S,kR,q,250)
+            if modo!='caso': lib[z]=tt+y[1]
+            X.append((d.g[tt],z,tt,e*d.G[tt,z]/d.k[tt,z],sd,y[0],max(y[1],1),y[2],float(MEZZO(d.med[t-1,z]))))
+    return pd.DataFrame(X,columns='g z t e d lordo h res mezzo'.split())
+def conto(d,x,da,a,rischio=.005,tetto=.10,mp=15,leva=1.5,semi=7,verde=None):
+    """un conto: massimo mp posizioni, scelta a caso tra i segnali dello stesso giorno, guadagno contato all'uscita. Mediana dei semi: anno, calo, operazioni al mese"""
+    import heapq
+    i0,i1=np.searchsorted(d.g,da),np.searchsorted(d.g,a,'right')-1; out=[]
+    if verde is not None: x=x[verde[np.maximum(x.t.to_numpy()-1,0)]]
+    for s in range(semi):
+        w=x.assign(k=np.random.default_rng(s).random(len(x))).sort_values(['t','k']); tt,dd,hh,cc=[w[c].to_numpy() for c in('t','d','h','netto')]; eq=1.; esp=0.; ap=[]; j=0; pr=0; C=np.empty(i1-i0+1)
+        for t in range(i0,i1+1):
+            while ap and ap[0][0]<=t: _,g,q=heapq.heappop(ap); eq+=g; esp-=q
+            while j<len(tt) and tt[j]<=t:
+                q=min(tetto,rischio/dd[j])*eq
+                if tt[j]==t and len(ap)<mp and esp+q<=leva*eq: heapq.heappush(ap,(t+max(int(hh[j]),1),q*cc[j],q)); esp+=q; pr+=1
+                j+=1
+            C[t-i0]=eq
+        out.append(((C[-1]**(252/len(C))-1)*100,(C/np.maximum.accumulate(C)-1).min()*100,pr/len(C)*21))
+    return [round(float(v),1) for v in np.median(out,0)]

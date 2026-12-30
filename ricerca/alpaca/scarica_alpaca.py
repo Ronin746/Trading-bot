@@ -81,9 +81,9 @@ def elenco(C):
         if i // n % 100 == 0: print("sigle", i, "trovate", len(anni), flush=True)
     r = {s: sorted(a) for s, a in anni.items()}; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(r)); (C / "risultati").mkdir(exist_ok=True)
     (C / "risultati/elenco.json").write_text(json.dumps(dict(sigle_provate=len(sig), con_barre=len(r), rifiutate=len(male), non_nell_elenco_di_alpaca=len(set(r) - noti), usciti_di_prova_trovati=sum(s in r for s in MORTI), per_anno={y: sum(y in a for a in anni.values()) for y in range(2016, 2027)}), indent=1)); return r
-def giornaliere(C, quali="aperti"):
+def giornaliere(C, quali="aperti", dal=None):
     sim = elenco(C); print("titoli con barre", len(sim), flush=True); male = []
-    for y in range(int(INIZIO[:4]), int(FINE[:4]) + 1 if quali == "chiusi" else CHIUSI):
+    for y in range(dal or int(INIZIO[:4]), int(FINE[:4]) + 1 if quali == "chiusi" else CHIUSI):
         d = C / ("chiusi" if y >= CHIUSI else "aperti") / "giornaliere"; q_ = [s for s, a in sorted(sim.items()) if y in a or y - 1 in a]
         if len(q_) < 1000 and "ALPACA_SIGLE" not in os.environ: sys.exit(f"solo {len(q_)} titoli nel {y}: elenco sbagliato")
         for i in range(0, len(q_), 1000):

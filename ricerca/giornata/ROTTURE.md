@@ -37,3 +37,15 @@ Prova decisiva, scritta prima: 2016-21 con gli usciti, ingresso al minuto. Passa
 
 ## Scatole dopo il massimo dell'anno
 Cima non toccata per 3 giorni, fondo non toccato per 3 giorni, ordine sopra la cima, stop sotto il fondo della scatola piu' recente. 2004-20: 27.421 operazioni, 0,07 R, t 2,6; lo stesso titolo comprato in un giorno a caso con lo stesso stop rende di piu' (0,17 R). La scatola non aggiunge nulla.
+
+## Le contrazioni fuori dagli USA, dati mai guardati prima
+Stesse regole, 1.200 azioni di Europa, Giappone, Canada, Australia e Hong Kong, 2004-20, titoli ancora in borsa, costi stimati 0,19% per lato in tutto. Sul 10% piu' forte: 1.781 operazioni, 32% vinte, 0,26 R (0,22 e 0,30), t 3,8, a costi doppi 0,19; stesso titolo in giorni a caso 0,14. Europa 0,24 contro 0,06; Canada 0,28 contro 0,06; Australia e Hong Kong 0,55 contro 0,35; Giappone 0,12 contro 0,20, dove non aggiunge.
+
+## Volume d'accumulo (A)
+Giorno in salita col volume sopra il piu' alto dei volumi in calo delle 10 sedute prima; chiude sopra la media a 10 dopo averla toccata o a meno del 2%; sopra 50 e 200; tra il 20% piu' forte. Si compra alla chiusura dello stesso giorno, stop sotto il minimo del giorno e al massimo 7%, uscita alla prima chiusura sotto la 50, o sotto la 10 dopo sette settimane. 2004-20: 17.508 operazioni, 21% vinte, 0,26 R (0,21 e 0,29), t 3,6; stesso titolo in giorni a caso 0,01. Fuori dagli USA positivo in tutte e quattro le regioni (0,21-0,72 contro -0,08-0,23). Punto debole: senza l'1% di operazioni piu' grandi va sotto zero, e i costi doppi ne tolgono meta'.
+
+## Prova con gli usciti su barre di un giorno (scritta prima, `tendenza_usciti.py`)
+2017-21: contrazioni (forza 0,7 e 0,9), accumulo (0,8 e 0,9), rottura larga e stretta, ognuna col confronto a caso, e il conto con al massimo 15 posizioni, rischio 0,5%, con e senza SPY sopra la media a 200. Dopo tante prove, un pezzo va avanti solo se qui e' positivo nelle due meta', sopra il caso e positivo a costi doppi; poi si apre il 2022-26 una volta sola.
+
+## Altre provate e scartate, 2004-20
+Tazza e base piatta con incasso al 20%: 0,30 R ma il caso fa 0,25. Bandiera dopo un raddoppio: 0,02. Scatto del 4%: -0,07. Ripresa delle medie a 10 e 20 il giorno stesso: 0,14, t 2,0. Rottura larga su ETF: 0,14, t 1,6; al ribasso perde.
