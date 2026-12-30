@@ -34,6 +34,7 @@ COSA = {"minimi": ("compra gli indici che chiudono sui minimi del giorno", "osse
         "azioni_notizie": ("rotazione su 15 azioni: le reazioni piu' forti a una notizia negli ultimi tre mesi", "osservato: porta 1 non superata"), "azioni_graduali": ("rotazione su 15 azioni: salite in un anno a piccoli passi", "osservato: porta 1 non superata"),
         "fondi_scelti": ("fondi chiusi non municipali: 15 a sconto comprati, 15 cari venduti, prestito titoli stimato fondo per fondo", "in prova: porte 1 e 2 superate"), "ribilanciamenti4": ("come ribilanciamenti, media di quattro mercati (SPY e EFA contro IEF, LQD, TLT)", "in prova: porta 1 superata"),
         "nucleo2": ("meta' rischio S&P 500, meta' fondi_scelti, ribilanciamenti4 e finemese", "in prova: porte 1 e 2 superate"),
+        "colpi": ("trading: tre tipi di operazione su indici e Treasury, con entrata, stop e uscita decisi prima; 2% di rischio l'una", "in prova: porta 1 superata, porta 2 superata con riserva"),
         "insieme": ("i primi otto messi insieme a parita' di rischio", "osservato")}
 PRIMI = ["minimi", "gap", "pullback", "fondi", "bitcoin", "trend", "put", "volatilita"]
 
@@ -491,6 +492,34 @@ def c_ribil4(st, da):
     q = da.quadro(); W = sum(pesi_ribil(q, *x).reindex(columns=["SPY", "EFA", "IEF", "LQD", "TLT"]).fillna(0) for x in (("SPY", "IEF"), ("SPY", "LQD", .004175, .01738, .006423), ("SPY", "TLT", .005261, .02618, .008807), ("EFA", "IEF", .004813, .02266, .007661))) / 4
     return alla_chiusura("ribilanciamenti4", st, da, W, lambda k: .0002, "pesi azionari dei fondi misti lontani dal 60%, e fine mese")
 def c_finemese(st, da): q = da.quadro(); return alla_chiusura("finemese", st, da, pd.DataFrame({"IEF": [float(1 <= _fine(g) <= 3) for g in q.cal]}, q.cal), lambda k: .0002, "ultimi tre giorni del mese", soglia=.05)
+def libro_colpi(q, dal=None, rischio=.02):
+    """Le operazioni del conto `colpi`, in ordine di entrata. Si entra e si esce alla chiusura (coi micro future, che trattano anche dopo le 16); lo stop si guarda alla chiusura.
+    minimi: SPY o QQQ chiude nel 10% basso della giornata -> compra; esce sopra il massimo del giorno prima; stop 3 escursioni medie; 10 sedute.
+    ribilanciamento: a 4 sedute da fine mese, se nel mese SPY e TLT si sono staccati di oltre il 2%, contro chi ha corso (SPY contro mezzo TLT) fino a fine mese; stop 2,5.
+    fine_mese: compra IEF a 3 sedute da fine mese, esce l'ultimo giorno; stop 2,5."""
+    C, H, L = q.C, q.H, q.L; pv = C.shift(1); esc = (np.fmax(H, pv) - np.fmin(L, pv)).rolling(20, min_periods=15).mean() / C; ibs = (C - L) / (H - L + 1e-12); R = C.pct_change(fill_method=None).fillna(0); cal = q.cal; mese = cal.to_period("M"); da_fine = [_fine(g) for g in cal]; T = len(cal); falso = np.zeros(T, bool)
+    fm = np.array([k == 0 for k in da_fine]); base = pd.DataFrame({k: C[k].where(pd.Series(fm, cal)).ffill().shift(1) for k in ("SPY", "TLT")}); st_ = (C.SPY / base.SPY - C.TLT / base.TLT).to_numpy(); segno = np.where((np.array(da_fine) == 4) & (np.abs(np.nan_to_num(st_)) > .02), -np.sign(np.nan_to_num(st_)), 0)
+    G = [("minimi " + k, {k: 1.0}, (ibs[k] < .1).to_numpy() * 1.0, (C[k] > H[k].shift(1)).to_numpy(), 3.0) for k in ("SPY", "QQQ")] + [("ribilanciamento", {"SPY": 1.0, "TLT": -.5}, segno, fm, 2.5), ("fine_mese", {"IEF": 1.0}, (np.array(da_fine) == 3) * 1.0, fm, 2.5)]; out = []
+    for nome, gambe, ent, usc, stop in G:
+        r = sum(p * R[k] for k, p in gambe.items()).to_numpy(); v = sum(abs(p) * esc[k] for k, p in gambe.items()).to_numpy(); x = None
+        for t in range(1, T):
+            if x is not None:
+                x["cum"] += x["segno"] * r[t]; n = t - x["t0"]; m = "stop" if x["cum"] < -stop * x["v"] else "obiettivo o data raggiunta" if usc[t] else "dopo 10 sedute" if n >= 10 else None
+                if m: x.update(t1=t, uscita=str(cal[t].date()), perche_esce=m); out.append(x); x = None
+            if x is None and ent[t] and np.isfinite(v[t]) and v[t] > 0 and (dal is None or cal[t] > pd.Timestamp(dal)):
+                w = rischio / (stop * v[t]); x = dict(tipo=nome, segno=float(ent[t]), t0=t, t1=T, v=v[t], stop=stop, cum=0.0, entrata=str(cal[t].date()), uscita="", perche_esce="aperta", pesi={k: ent[t] * p * w for k, p in gambe.items()}, rischio=rischio)
+        if x is not None: out.append(x)
+    return sorted(out, key=lambda x: (x["t0"], x["tipo"]))
+def c_colpi(st, da):
+    q = da.quadro(); lib = libro_colpi(q, st["partito_dopo"]); W = pd.DataFrame(0.0, q.cal, ["SPY", "QQQ", "TLT", "IEF"])
+    for x in lib:
+        for k, w in x["pesi"].items(): W.iloc[x["t0"]:x["t1"], W.columns.get_loc(k)] += w                          # dalla chiusura di entrata a quella di uscita esclusa
+    m = alla_chiusura("colpi", st, da, W, lambda k: .0002, "vedi libro.csv", soglia=.08); righe = []
+    for x in lib:
+        costo = .0004 * sum(abs(w) for w in x["pesi"].values()); quota = sum(abs(w) for w in x["pesi"].values()) / sum({"minimi SPY": [1], "minimi QQQ": [1], "ribilanciamento": [1, .5], "fine_mese": [1]}[x["tipo"]]); g = q.cal[x["t0"]]; k0 = next(iter(x["pesi"]))
+        righe.append(dict(entrata=x["entrata"], tipo=x["tipo"], cosa=" ".join(f"{k} {w * 100:+.0f}%" for k, w in x["pesi"].items()), prezzo_entrata=round(float(q.gC.at[g, k0]), 2), stop_pct=round(-x["stop"] * x["v"] * 100, 2), uscita=x["uscita"], perche_esce=x["perche_esce"], risultato_pct_capitale=round((x["cum"] * quota - costo) * 100, 3), R=round((x["cum"] * quota - costo) / x["rischio"], 2)))
+    (REG / "colpi").mkdir(parents=True, exist_ok=True); p = REG / "colpi/libro.csv"; vec = pd.read_csv(p, dtype=str).to_dict("records") if p.exists() else []; chiave = lambda r: (r["entrata"], r["tipo"]); d = {chiave(r): r for r in vec} | {chiave(r): r for r in righe if chiave(r) not in {chiave(z) for z in vec if z["perche_esce"] != "aperta"}}
+    pd.DataFrame([d[k] for k in sorted(d)], columns=["entrata", "tipo", "cosa", "prezzo_entrata", "stop_pct", "uscita", "perche_esce", "risultato_pct_capitale", "R"]).to_csv(p, index=False); return m
 def c_nucleo(st, da, tetto=4.0, storia="storia_nucleo.csv"):
     """Meta' del rischio all'S&P 500 e meta' a fondi_lenti, ribilanciamenti e finemese (pesi inversi alla volatilita' a 120 sedute), rischio totale come l'S&P 500, esposizione lorda dei pezzi al massimo 4 volte. Leva finanziata a tasso + 0,5%."""
     sem = pd.read_csv(CASA / "stato/osservati" / storia, index_col=0, parse_dates=True); tas = da.tasso() / 252; spy = da.spy(); cal = da.quadro().cal; dal = pd.Timestamp(st["partito_dopo"]); nuovi = cal[cal > dal]; V = pd.DataFrame({"spy": spy.reindex(nuovi)}); S = list(sem.columns[1:])
@@ -610,7 +639,7 @@ def c_insieme(st, da):
     st.pop("nuovo", None); return m
 
 
-CONTI = {"minimi": c_minimi, "gap": c_azioni("gap"), "pullback": c_azioni("pullback"), "fondi": c_fondi, "fondi_lenti": c_fondi_lenti, "bitcoin": c_btc, "trend": c_trend, "put": c_put, "volatilita": c_vol, "giornata": c_giornata, "pullback_sera": c_azioni("pullback_sera"), "ribilanciamenti": c_ribil, "finemese": c_finemese, "mezzora": c_mezzora, "nucleo": c_nucleo, "fondi_scelti": c_fondi_scelti, "ribilanciamenti4": c_ribil4, "nucleo2": lambda st, da: c_nucleo(st, da, storia="storia_nucleo2.csv"), "rotazione": c_rotazione, "rotazione_haa": c_haa, "azioni_notizie": c_rot_azioni("azioni_notizie", voto_notizie), "azioni_graduali": c_rot_azioni("azioni_graduali", voto_graduali), "insieme": c_insieme}
+CONTI = {"minimi": c_minimi, "gap": c_azioni("gap"), "pullback": c_azioni("pullback"), "fondi": c_fondi, "fondi_lenti": c_fondi_lenti, "bitcoin": c_btc, "trend": c_trend, "put": c_put, "volatilita": c_vol, "giornata": c_giornata, "pullback_sera": c_azioni("pullback_sera"), "ribilanciamenti": c_ribil, "finemese": c_finemese, "mezzora": c_mezzora, "nucleo": c_nucleo, "fondi_scelti": c_fondi_scelti, "ribilanciamenti4": c_ribil4, "nucleo2": lambda st, da: c_nucleo(st, da, storia="storia_nucleo2.csv"), "rotazione": c_rotazione, "rotazione_haa": c_haa, "azioni_notizie": c_rot_azioni("azioni_notizie", voto_notizie), "azioni_graduali": c_rot_azioni("azioni_graduali", voto_graduali), "colpi": c_colpi, "insieme": c_insieme}
 
 
 def riga_stato(n):

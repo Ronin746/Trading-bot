@@ -34,7 +34,11 @@ Dal 2021 al 2026, periodo mai usato per scegliere le regole, ha reso circa il 7,
 Una modifica entra solo se passa tre porte: meglio sul 2004-2020 con una soglia che sale col numero di prove fatte; conferma dal 2021; 60 sedute vere in un conto a parte. Quasi tutto viene scartato, ed e' voluto.
 
 ## I conti osservati
-Sistemi diversi, 100.000 $ finti l'uno, che il bot non guarda: `python bot/osservati.py --stato` li elenca. Il piu' promettente e' `nucleo2`: meta' del rischio all'S&P 500, meta' a tre flussi con cause diverse (fondi chiusi non municipali a sconto contro cari, ribilanciamenti dei fondi misti, Treasury a fine mese). Sullo storico 2021-26 fa +20,9% l'anno con calo -12,7%, contro +13,6% e -24,5% di SPY, col prestito titoli stimato da commissioni vere; con costi peggiori il vantaggio si riduce (`ricerca/GIRO6.md`). Mancano 60 sedute vere.
+Sistemi diversi, 100.000 $ finti l'uno, che il bot non guarda: `python bot/osservati.py --stato` li elenca.
+
+**Trading: `colpi`.** Tre tipi di operazione, ognuna con entrata, stop e uscita decisi prima e il 2% di rischio: compra SPY e QQQ quando chiudono sui minimi della giornata, va contro chi ha corso prima dei ribilanciamenti di fine mese, compra Treasury negli ultimi giorni del mese. Circa cinque operazioni al mese, tenute in media 3-4 sedute. Sullo storico 2021-26 fa +16,6% l'anno con calo -9,1% (SPY +13,5% e -24,5%), 72% vinte. Il libro delle operazioni e' in `registro/osservati/colpi/libro.csv`, prove e limiti in `ricerca/GIRO7.md`.
+
+**Portafogli, solo per confronto.** Il migliore e' `nucleo2`: meta' del rischio all'S&P 500, meta' a tre flussi con cause diverse (fondi chiusi non municipali a sconto contro cari, ribilanciamenti dei fondi misti, Treasury a fine mese). Sullo storico 2021-26 fa +20,9% l'anno con calo -12,7%, contro +13,6% e -24,5% di SPY, col prestito titoli stimato da commissioni vere; con costi peggiori il vantaggio si riduce (`ricerca/GIRO6.md`). Mancano 60 sedute vere.
 
 ## Limiti
 Yahoo non ha i titoli usciti dal listino, quindi i risultati storici sulle azioni sono gonfiati. Le esecuzioni sono a prezzi pubblicati piu' un costo, non un mercato vero.
