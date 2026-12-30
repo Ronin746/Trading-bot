@@ -57,7 +57,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-        run: python -W ignore ricerca/giornata/basi_lunghe.py "$BARRE"
+        run: python -W ignore ricerca/giornata/basi_lunghe.py "$BARRE" && python -W ignore ricerca/giornata/strette.py "$BARRE"
       - name: Scegli i titoli di ogni giorno
         if: inputs.passo != 'assaggio' && inputs.passo != 'base'
         run: python ricerca/alpaca/scarica_alpaca.py scelte "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
