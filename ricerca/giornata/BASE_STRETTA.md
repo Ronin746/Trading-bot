@@ -9,3 +9,8 @@
 **Varianti:** un terzo a 3 volte e media a 20; ingresso alla prima chiusura sopra il massimo di 5 sedute al posto della svolta. **Senza un anello:** 2 (solo la forza), 3, 4, 5, 6, 8. Nove prove.
 **A caso:** stesso ingresso e stesse uscite su altrettanti titoli a caso, ogni giorno, che passano solo il punto 1.
 Costi per lato 0,05% oltre 200 milioni al giorno, 0,08% sotto. Porta: 200 operazioni, due meta' positive, costi doppi positivi, t delle medie settimanali almeno 3,4, meglio di a caso.
+
+## Risultati 2016-21 (30 dicembre 2026): non passa, ma e' la piu' vicina tra le regole su azioni singole
+Titoli usciti compresi. **Base:** 1.185 operazioni, 29% vinte, 0,11 volte il rischio in media in tutte e due le meta', positiva a costi doppi, t 1,43. **Uscita di un terzo e media a 20:** 0,27 volte il rischio (0,27 e 0,27), +62 punti base a operazione, +48 a costi doppi, t 1,70: ne servono 3,4. Titoli a caso con lo stesso ingresso: 0,02.
+Ogni anello tolto lascia meno guadagno o lo lascia uguale; pesano soprattutto la contrazione (0,11 -> 0,03) e la forza (-> 0,06). Il filtro sul ritardo non serve (0,14 senza). La rottura del massimo di 5 sedute e' peggio della svolta delle medie.
+Il 2022-26 resta chiuso.

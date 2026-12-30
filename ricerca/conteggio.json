@@ -161,6 +161,12 @@
    "giro": 20,
    "varianti": 9,
    "cosa": "ingressi in giornata su tutti i titoli liquidi, 2016-20: nessuna passa. giornata/REGOLE.md"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": 21,
+   "varianti": 18,
+   "cosa": "base stretta con svolta in giornata (9), basi lunghe con volume doppio (6), dieci sedute strette (1), altre 2 figure di swing: nessuna passa. giornata/BASE_STRETTA.md e BASI_LUNGHE.md"
   }
  ]
 }
