@@ -2,6 +2,11 @@ name: Titoli in tendenza, anche usciti dal listino
 # Solo a mano. Le barre restano sul disco temporaneo della macchina; escono solo statistiche. Le chiavi arrivano solo al passo che scarica.
 on:
   workflow_dispatch:
+    inputs:
+      quale:
+        type: choice
+        options: [seconda, prima]
+        default: seconda
 permissions:
   contents: write
 concurrency:
@@ -24,9 +29,10 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           ALPACA_AL_MINUTO: "90"
+          QUALE: ${{ inputs.quale }}
         run: |
-          mkdir -p "$RUNNER_TEMP/barre/risultati"; python -W ignore ricerca/giornata/tendenza_usciti.py "$RUNNER_TEMP/barre"
-          cp "$RUNNER_TEMP/barre/risultati/tendenza_usciti.json" ricerca/alpaca/risultati/
+          mkdir -p "$RUNNER_TEMP/barre/risultati"; python -W ignore ricerca/giornata/tendenza_usciti.py "$RUNNER_TEMP/barre" "$QUALE"
+          cp "$RUNNER_TEMP/barre/risultati/"*.json ricerca/alpaca/risultati/
       - name: Butta le barre
         if: always()
         run: rm -rf "$RUNNER_TEMP/barre"

@@ -63,3 +63,9 @@ Tazza e base piatta con incasso al 20%: 0,30 R ma il caso fa 0,25. Bandiera dopo
 | rottura stretta | 1.226 | 0,01 | 0,2 | | 0,17 |
 
 Gran parte del guadagno visto sul 2004-20 veniva dal guardare solo titoli ancora quotati. Da qui in poi una regola sui titoli forti si giudica soltanto con gli usciti dentro. Le contrazioni battono ancora il caso, ma guadagnano solo nel 2017 e nel 2020.
+
+## Seconda prova con gli usciti (scritta prima, `tendenza_usciti.py` seconda)
+Stesse date e soglie della prima: accumulo con stop di almeno un'escursione media (forza 0,8 e 0,9); perno dopo lo scivolo, ripresa della media a 10 e rottura di una pausa sopra la 20, comprati il giorno stesso, ognuno con uscita sulla 20, sulla 10, dopo un volume triplo e a caso; bandiera dopo un raddoppio. Le versioni principali sono le "base".
+
+## Rientri di pochi giorni su azioni molto liquide, 2004-20 (`rientri.py`)
+500 titoli piu' scambiati, sopra la 200, RSI a 2 giorni sotto 5, comprati in chiusura e venduti sopra la media a 5: 33.200 operazioni, 67% vinte, +27 punti base, 0,03 R, t 2,3. Vendendo SPY contro, il guadagno sparisce: e' il rimbalzo dell'indice, che colpi compra gia' con una sola operazione. Scartati.

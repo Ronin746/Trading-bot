@@ -233,6 +233,12 @@
    "giro": "30",
    "varianti": 18,
    "cosa": "colpi2 con i costi del broker, futures e CFD"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "31",
+   "varianti": 13,
+   "cosa": "rientri di pochi giorni su azioni liquide, anche coperti con l indice, 2004-20"
   }
  ]
 }

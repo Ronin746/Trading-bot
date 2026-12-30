@@ -15,9 +15,23 @@ def tutto(d,no,da,a,meta):
     for f in(.8,.9):
         S,m50=r.accumulo(d,f,no=no)
         for m in('chiusura','dopo','caso'): su(f'accumulo forza {f} {m}',r.prova_accumulo(d,S,m50,da,a,m))
-        for m in('chiusura','dopo','caso'): su(f'accumulo forza {f} stop minimo 1 {m}',r.prova_accumulo(d,S,m50,da,a,m,minimo=1.))
     d.verde=spy>pd.Series(spy).ewm(span=140,min_periods=60).mean().to_numpy(); k=dict(k_stop=2.5,media=50,q=0.,m_da=1,pari=False,salta=9.); S,h,_,base=r.larga(d,top=100,no=no); su('larga',r.giornaliero(d,S,h,da,a,**k)); su('larga giorno dopo',r.giornaliero(d,S,h,da,a,ingresso='dopo',**k)); rg=np.random.default_rng(1); Q=np.zeros_like(S)
     for t in range(len(S)): j=np.flatnonzero(base[t]&~S[t]); Q[t,rg.permutation(j)[:4]]=True
     su('forti a caso',r.giornaliero(d,Q,d.h,da,a,**k)); d.verde=d.verde0; S,l=r.rottura(d); S[:,no]=False; su('stretta',r.giornaliero(d,S,l,da,a)); return R
+def seconda(d,no,da,a,meta):
+    import riprese as rp; R=[]; v2=(lambda x:x>pd.Series(x).rolling(200,min_periods=150).mean().to_numpy())(d.k[:,list(d.s).index('SPY')])
+    def su(nome,x):
+        if len(x)<20: R.append(dict(regola=nome,n=len(x))); return
+        y=r.misura(d,x); q=r.riga(y,nome,mezzo=meta); q['anno']=y.groupby(y.g.str[:4]).R.mean().round(2).to_dict()
+        for n,v in(('conto',None),('conto_spy200',v2)): q[n]=r.conto(d,y,da,a,verde=v)
+        R.append(q); print(json.dumps(q),flush=True)
+    for f in(.8,.9):
+        S,m50=r.accumulo(d,f,no=no)
+        for m in('chiusura','caso'): su(f'accumulo forza {f} stop minimo 1 {m}',r.prova_accumulo(d,S,m50,da,a,m,minimo=1.))
+    pk=rp.riprese(d,no,da,a)
+    for c,n in zip('PXB',('perno dopo lo scivolo','ripresa della 10','rottura di una pausa')):
+        for v,k in((' base',{}),(' uscita sulla 10',dict(veloce=True)),(' con volume triplo',dict(sbuffo=True)),(' a caso',dict(spost=1))): su(n+v,pk(c,**k))
+    ph=rp.aste(d,no,da,a); su('bandiera dopo un raddoppio',ph()); su('bandiera a caso',ph(spost=1)); return R
 if __name__=='__main__':
-    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=tutto(d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/'risultati/tendenza_usciti.json','w'),indent=1)
+    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti'}[quale]
+    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=(tutto if quale=='prima' else seconda)(d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)
