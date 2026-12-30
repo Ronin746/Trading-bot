@@ -28,3 +28,12 @@ Chi ha provato a scrivere questa operazione in regole ferme dichiara che lo stop
 
 Meta' del guadagno viene dall'aver scelto titoli forti che oggi esistono ancora. Percio' conta la prova sul 2016-21 con gli usciti e l'ingresso al minuto: passa solo se resta positiva nelle due meta', con t almeno 3,4 e meglio dei titoli forti a caso. Versione scelta prima di guardare: base, sui primi 100. Le altre combinazioni si contano.
 La versione stretta, 2004-20: 944 operazioni, 45% vinte, 0,10 R, t 1,4; comprata il giorno dopo 0,07 R; titoli forti a caso -0,06 R. Il gap comprato all'apertura senza guardare il volume non rende nulla (12 versioni, t da -0,9 a 1,6).
+
+## Contrazioni via via piu' strette (M)
+Titolo sopra le medie a 50, 150 e 200 in ordine, la 200 in salita, almeno il 30% sopra il minimo e entro il 25% dal massimo dell'anno, tra il 30% piu' forte. Dentro una base di 15-150 sedute, profonda al piu' il 35%, almeno due discese, ognuna al piu' tre quarti della precedente, l'ultima entro il 10%, con il volume di 5 giorni sotto l'80% di quello di 50. Si compra al superamento del massimo dell'ultima contrazione, non oltre il 5%. Stop sotto il minimo dell'ultima contrazione, al massimo 8%. Meta' si vende a 3 volte il rischio e lo stop va a pari; il resto esce alla prima chiusura sotto la media a 50.
+
+2004-20, titoli ancora in borsa, costi del broker compresi: 5.968 operazioni, 31% vinte, 0,20 R (0,24 e 0,18 nelle due meta'), t 4,0; tra il 10% piu' forte 0,29 R (0,26 e 0,31), t 4,0. Le 12 versioni vicine danno da 0,12 a 0,34 R, tutte positive nelle due meta'. Gli stessi titoli comprati da 30 a 120 sedute dopo: 0,06 R. La stessa idea comprata il giorno dopo in chiusura, provata prima, si fermava a t 1,4.
+Prova decisiva, scritta prima: 2016-21 con gli usciti, ingresso al minuto. Passa con le stesse soglie delle altre; versione principale quella descritta qui, seconda quella sul 10% piu' forte.
+
+## Scatole dopo il massimo dell'anno
+Cima non toccata per 3 giorni, fondo non toccato per 3 giorni, ordine sopra la cima, stop sotto il fondo della scatola piu' recente. 2004-20: 27.421 operazioni, 0,07 R, t 2,6; lo stesso titolo comprato in un giorno a caso con lo stesso stop rende di piu' (0,17 R). La scatola non aggiunge nulla.

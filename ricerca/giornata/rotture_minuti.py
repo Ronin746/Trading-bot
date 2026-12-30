@@ -26,6 +26,8 @@ def giorno0(raw,q,b,e,ie,S,lato):
 USC={'m10':(10,4,.5,1),'m20':(20,4,.5,1),'m50':(50,4,.5,1),'m10_terzo':(10,4,1/3,1),'m10_g3':(10,3,.5,1),'m10_g5':(10,5,.5,1),'m10_tutto':(10,4,0.,0),'m20_tutto':(20,4,0.,0),'m10_senzapari':(10,4,.5,0),'g5':(50,5,1.,0)}
 def lancia(d,barre,notizie=None,da='2016-08-01',a='2021-12-31',seme=5,ncaso=6,stampa=print,no=None):
     SW,lw,posto,BW=r.larga(d,top=400,no=no); nf=d.fondo.sum(1)
+    TT,rs,asc,v50=r.tendenza(d,no); CO=r.contrazioni(d.h,d.l,d.k,d.A,150)
+    with np.errstate(all='ignore'): SM=TT&(CO[0]>=2)&(CO[2]<=.12)&(CO[1]<=.4)&(CO[5]>=15)&(d.k<CO[3])
     S,l5=r.rottura(d,q=.95,adr=.03,dv=1e6,mossa=1.2,nmin=5,nmax=62,cresce=False,stringe=False,medie=False); mx=d.b[7]; lead=r.leader(d,.98)&(d.A>=.03)&(d.med>=1e6); liq=(d.A>=.03)&(d.med>=2e6)&(d.G>=1)&(d.eta>=126); lar=r.leader(d,.98); G=r.gap(d,.08,False); P1=r.parabola(d,'grande',.4,2); P2=r.parabola(d,'piccolo',1.,2)
     with np.errstate(all='ignore'): c5=pd.DataFrame(d.h).rolling(5,min_periods=3).max().to_numpy(); mi=pd.DataFrame(d.l).rolling(30,min_periods=15).min().to_numpy(); X30=pd.DataFrame(d.h).rolling(30,min_periods=15).max().to_numpy(); CR=(d.k/c5-1<=-.4)&(X30/mi>=2)&(d.med>=2e6)&(d.G>=1)
     rg=np.random.default_rng(seme); R=[]; i0,i1=np.searchsorted(d.g,da),np.searchsorted(d.g,a,'right'); campi='schema ingresso g z ora e d perc0 h res mezzo'.split(); fz=d.k/d.G; T=len(d.g)
@@ -35,7 +37,9 @@ def lancia(d,barre,notizie=None,da='2016-08-01',a='2021-12-31',seme=5,ncaso=6,st
         jg=np.flatnonzero(G[t]); jp=np.flatnonzero((P1[t-1]|P2[t-1])&np.isfinite(o)); jl=np.flatnonzero(CR[t-1]&np.isfinite(o)); cl=np.flatnonzero(lead[t-1]&~S[t-1]&np.isfinite(o)); cq=np.flatnonzero(liq[t-1]&~lar[t-1]&np.isfinite(o)); cl=rg.permutation(cl)[:ncaso]; cq=rg.permutation(cq)[:ncaso]
         with np.errstate(all='ignore'): jw=np.flatnonzero(SW[t-1]&(h>lw[t-1])&np.isfinite(o))
         wc=np.flatnonzero(BW[t-1]&~SW[t-1]&(posto[t-1]<200)&(h>d.h[t-1])&np.isfinite(o)); wc=rg.permutation(wc)[:8]
-        tut=np.unique(np.concatenate([jb,jg,jp,jl,cl,cq,jw,wc])).astype(int)
+        with np.errstate(all='ignore'): jm=np.flatnonzero(SM[t-1]&(h>CO[3][t-1])&np.isfinite(o))
+        mc=np.flatnonzero(TT[t-1]&~SM[t-1]&(h>d.h[t-1])&np.isfinite(o)); mc=rg.permutation(mc)[:6]
+        tut=np.unique(np.concatenate([jb,jg,jp,jl,cl,cq,jw,wc,jm,mc])).astype(int)
         if not len(tut): continue
         X=barre(g,list(d.s[tut]))
         for a_,z in enumerate(tut):
@@ -79,6 +83,23 @@ def lancia(d,barre,notizie=None,da='2016-08-01',a='2021-12-31',seme=5,ncaso=6,st
                 e2=d.o[t+1,z]
                 if np.isfinite(e2) and e2>0:
                     S3=e2*(1-min(2.5*A,.9)); y=(-min(2.5*A,.9),1) if d.l[t+1,z]<=S3 else r.porta(d.o,d.h,d.l,d.k,d.m[50],t+1,z,e2,S3,1,4,0.,False,1,250,True); w_|=dict(wdopo=y[0],wdopo_h=max(1,y[1]))
+                R.append(w_)
+            for sc,w,v in(('M',jm,CO[3][t-1,z]/f),('MC',mc,d.h[t-1,z]/f)):       # contrazioni via via piu' strette; MC: stesso modello di tendenza, giorni senza segnale
+                if z not in w: continue
+                b=primo(h_>v)
+                if b<0: continue
+                e,ie=dopo(x[0],b)
+                if ie<0 or e/v>1.05: continue
+                lo=(CO[4][t-1,z] if sc=='M' else np.nanmin(d.l[max(0,t-10):t,z]))/f; sm=max(1-lo/e,.01); cv=float(np.sum(v_[:b+1])); vm=v50[t-1,z]*f
+                w_=dict(schema=sc,ing='0',g=g,s=d.s[z],ora=ie,e=round(e,3),d=round(min(sm,.08),5),lato=1,adr=round(A,4),dv=round(float(d.med[t-1,z])/1e6,2),mezzo=mz,verde=bool(d.verde[t-1]),spy=bool(d.spy[t-1]),forza=round(float(rs[t-1,z]),3),asciutto=round(float(asc[t-1,z]),3),passo=round(cv/vm/((b+1)/390),2) if vm>0 else np.nan,volgiorno=round(float(d.V[t,z]/v50[t-1,z]),2),scarto=round((e/max(v,o_[b] if np.isfinite(o_[b]) else v)-1)*1e4,1))
+                if sc=='M': w_|=dict(ncon=int(CO[0][t-1,z]),prima=round(float(CO[1][t-1,z]),4),ultima=round(float(CO[2][t-1,z]),4),base=int(CO[5][t-1,z]))
+                for n_,(cap,mm,kR,qq) in{'b':(.08,50,3.,.5),'intero':(.08,50,99.,0.),'m20':(.08,20,3.,.5),'s5':(.05,50,3.,.5),'min':(9.,50,3.,.5)}.items():
+                    sd=min(sm,cap)
+                    if n_=='min': sd=min(max(1-ll[b]/e,.25*A),.08)       # stop al minimo del giorno
+                    S_=e*(1-sd); u=giorno0(x[0],q,b,e,ie,S_,1); y=(u/e-1,0,1.) if np.isfinite(u) else r.portaR(d.o,d.h,d.l,d.k,d.m[mm],t,z,e*f,S_*f,kR,qq,250); w_|={'v_'+n_:y[0],'v_'+n_+'_h':max(1,y[1]) if not np.isfinite(u) else 0,'v_'+n_+'_res':y[2],'v_'+n_+'_d':round(sd,5)}
+                e2=d.o[t+1,z]
+                if np.isfinite(e2) and e2>0:
+                    sd=min(max(1-lo*f/e2,.01),.08); S3=e2*(1-sd); y=(-sd,1,1.) if d.l[t+1,z]<=S3 else r.portaR(d.o,d.h,d.l,d.k,d.m[50],t+1,z,e2,S3,3.,.5,250); w_|=dict(v_dopo=y[0],v_dopo_h=max(1,y[1]),v_dopo_res=y[2],v_dopo_d=round(sd,5))
                 R.append(w_)
             if z in jb:
                 L5=l5[t-1,z]/f; n=d.b[0][t-1,z]; k0=len(R)

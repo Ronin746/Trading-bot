@@ -61,6 +61,61 @@ def larga(d,top=100,su=.3,vic=1.,vic2=2.,adr=.03,nh=20,per=(21,63,126,252),dv=2e
     h=pd.DataFrame(d.h).rolling(nh,min_periods=int(nh*.75)).max().to_numpy(); t=posto<top
     with np.errstate(all='ignore'): base=t&(d.A>=adr)&(d.med>=dv)&(d.G>=1); s=base&(np.abs(d.k/d.m[10]-1)<=vic*d.A)&(np.abs(d.k/d.m[20]-1)<=vic2*d.A)&(d.m[10]>d.m[20]*.98)&(d.k<h)
     return s,h,posto,base
+@njit(cache=False,error_model='numpy')
+def contrazioni(H,L,K,A,mass):
+    """a fine giorno, dentro la base che parte dal massimo degli ultimi `mass` giorni: numero di contrazioni via via piu' strette, ampiezza della prima e dell'ultima, perno (ultimo massimo), minimo dell'ultima, lunghezza"""
+    T,N=H.shape; o=np.full((6,T,N),np.nan)
+    for j in range(N):
+        for t in range(mass+5,T):
+            if not K[t,j]==K[t,j] or not A[t,j]>0: continue
+            p=-1; m=-1.
+            for i in range(t-mass,t+1):
+                if H[i,j]>m: m=H[i,j]; p=i
+            n=t-p
+            if n<10: continue
+            so=1.5*A[t,j]; su=False; hi=m; lo=L[p+1,j]; prec=9.; c=0; prima=np.nan; ult=np.nan; pern=m; ml=lo; buono=True
+            for i in range(p+1,t+1):          # andirivieni: giu' da hi a lo, poi su
+                h,l=H[i,j],L[i,j]
+                if not h==h: continue
+                if not su:
+                    if l<lo: lo=l
+                    if h>=lo*(1+so):           # finita una discesa
+                        dep=1-lo/hi
+                        if c==0: prima=dep; c=1
+                        elif dep<=.75*prec: c+=1
+                        else: c=1; prima=dep
+                        prec=dep; ult=dep; ml=lo; pern=hi; su=True; hi=h
+                else:
+                    if h>hi: hi=h
+                    if l<=hi*(1-so): su=False; lo=l
+            if not su:                         # discesa in corso: conta come ultima contrazione, perno = suo massimo
+                dep=1-lo/hi
+                if c==0: prima=dep; c=1
+                elif dep<=.75*prec: c+=1
+                else: c=1
+                ult=dep; ml=lo; pern=hi
+            else: pern=hi; ml=lo
+            o[0,t,j]=c; o[1,t,j]=prima; o[2,t,j]=ult; o[3,t,j]=pern; o[4,t,j]=ml; o[5,t,j]=n
+    return o
+@njit(cache=False,error_model='numpy')
+def portaR(O,H,L,K,M,t,z,e,S,kR,q,fine):
+    """vende q a kR volte il rischio e porta lo stop in pari; resto alla prima chiusura sotto la media"""
+    T=len(O); ris=0.; res=1.; ob=e+kR*(e-S); u=e; h=0
+    for h in range(1,fine+1):
+        if t+h>=T: break
+        o,a,l,k=O[t+h,z],H[t+h,z],L[t+h,z],K[t+h,z]
+        if not k==k: continue
+        if o<=S: u=o; break
+        if l<=S: u=S; break
+        if res==1. and a>=ob: p=max(o,ob); ris=q*(p/e-1); res=1-q; S=max(S,e)
+        u=k
+        if k<M[t+h,z]: break
+    return ris+res*(u/e-1),h,res
+def tendenza(d,no=None):
+    """titolo sopra le medie a 50, 150 e 200 in ordine, 200 in salita da un mese, +30% dal minimo e entro il 25% dal massimo dell'anno; forza sul mercato da 0 a 1"""
+    R=lambda X,n,q:getattr(pd.DataFrame(X).rolling(n,min_periods=int(n*.8)),q)().to_numpy(); m50,m150,m200=[R(d.k,n,'mean') for n in(50,150,200)]; f=d.fondo if no is None else d.fondo&~no
+    with np.errstate(all='ignore'):
+        rs=pd.DataFrame(np.where(f&(d.eta>252),2*d.k/sh(d.k,63)+d.k/sh(d.k,126)+d.k/sh(d.k,189)+d.k/sh(d.k,252),np.nan)).rank(axis=1,pct=True).to_numpy(); return f&(d.k>m50)&(m50>m150)&(m150>m200)&(m200>sh(m200,21))&(d.k>=1.3*R(d.l,252,'min'))&(d.k>=.75*R(d.h,252,'max'))&(rs>=.7)&(d.med>=2e6)&(d.G>=5),rs,R(d.V,5,'mean')/R(d.V,50,'mean'),R(d.V,50,'mean')
 def gap(d,g=.10,fermo=True,dv=1e6):
     """decisione all'apertura di t: usa di t solo l'apertura"""
     with np.errstate(all='ignore'):
