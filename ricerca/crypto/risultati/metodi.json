@@ -1,0 +1,1871 @@
+{
+ "fonte": "Binance Vision, CC BY-NC-SA 4.0; solo statistiche",
+ "risultati": [
+  {
+   "regola": "minimi BTC giorno",
+   "n": 57,
+   "mese": 1.1,
+   "vinte": 66.7,
+   "R": 0.023,
+   "R_1": 0.048,
+   "R_2": -0.001,
+   "bp": 146,
+   "lordo_bp": 156,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.017,
+   "senza1pc": 0.007,
+   "somma": 1.3,
+   "dieci": 5.7,
+   "giorni": 4.3,
+   "t": 0.28,
+   "anno": {
+    "2017": {
+     "size": 4.0,
+     "mean": 0.4
+    },
+    "2018": {
+     "size": 13.0,
+     "mean": -0.2
+    },
+    "2019": {
+     "size": 11.0,
+     "mean": 0.21
+    },
+    "2020": {
+     "size": 9.0,
+     "mean": -0.04
+    },
+    "2021": {
+     "size": 20.0,
+     "mean": 0.02
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC giorno a caso",
+   "n": 62,
+   "mese": 1.2,
+   "vinte": 72.6,
+   "R": 0.037,
+   "R_1": 0.016,
+   "R_2": 0.062,
+   "bp": 75,
+   "lordo_bp": 85,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.031,
+   "senza1pc": 0.025,
+   "somma": 2.3,
+   "dieci": 5.0,
+   "giorni": 3.7,
+   "t": 0.71,
+   "anno": {
+    "2017": {
+     "size": 2.0,
+     "mean": 0.27
+    },
+    "2018": {
+     "size": 16.0,
+     "mean": 0.04
+    },
+    "2019": {
+     "size": 15.0,
+     "mean": -0.04
+    },
+    "2020": {
+     "size": 16.0,
+     "mean": 0.17
+    },
+    "2021": {
+     "size": 13.0,
+     "mean": -0.07
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC giorno, limite 30",
+   "n": 57,
+   "mese": 1.1,
+   "vinte": 66.7,
+   "R": 0.029,
+   "R_1": 0.056,
+   "R_2": 0.002,
+   "bp": 154,
+   "lordo_bp": 164,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.023,
+   "senza1pc": 0.013,
+   "somma": 1.6,
+   "dieci": 5.7,
+   "giorni": 4.5,
+   "t": 0.34,
+   "anno": {
+    "2017": {
+     "size": 4.0,
+     "mean": 0.4
+    },
+    "2018": {
+     "size": 13.0,
+     "mean": -0.18
+    },
+    "2019": {
+     "size": 11.0,
+     "mean": 0.21
+    },
+    "2020": {
+     "size": 9.0,
+     "mean": -0.04
+    },
+    "2021": {
+     "size": 20.0,
+     "mean": 0.02
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC giorno, limite 30 a caso",
+   "n": 62,
+   "mese": 1.2,
+   "vinte": 72.6,
+   "R": 0.052,
+   "R_1": 0.036,
+   "R_2": 0.069,
+   "bp": 102,
+   "lordo_bp": 112,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.045,
+   "senza1pc": 0.04,
+   "somma": 3.2,
+   "dieci": 5.0,
+   "giorni": 3.8,
+   "t": 1.03,
+   "anno": {
+    "2017": {
+     "size": 2.0,
+     "mean": 0.27
+    },
+    "2018": {
+     "size": 16.0,
+     "mean": 0.07
+    },
+    "2019": {
+     "size": 15.0,
+     "mean": -0.03
+    },
+    "2020": {
+     "size": 16.0,
+     "mean": 0.17
+    },
+    "2021": {
+     "size": 13.0,
+     "mean": -0.05
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC giorno, prima in salita",
+   "n": 62,
+   "mese": 1.2,
+   "vinte": 62.9,
+   "R": 0.023,
+   "R_1": 0.047,
+   "R_2": 0.003,
+   "bp": 66,
+   "lordo_bp": 76,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.017,
+   "senza1pc": 0.012,
+   "somma": 1.4,
+   "dieci": 3.8,
+   "giorni": 1.7,
+   "t": 0.72,
+   "anno": {
+    "2017": {
+     "size": 4.0,
+     "mean": 0.18
+    },
+    "2018": {
+     "size": 13.0,
+     "mean": -0.07
+    },
+    "2019": {
+     "size": 12.0,
+     "mean": 0.12
+    },
+    "2020": {
+     "size": 9.0,
+     "mean": 0.09
+    },
+    "2021": {
+     "size": 24.0,
+     "mean": -0.03
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC giorno, prima in salita a caso",
+   "n": 64,
+   "mese": 1.3,
+   "vinte": 60.9,
+   "R": -0.023,
+   "R_1": -0.025,
+   "R_2": -0.021,
+   "bp": -34,
+   "lordo_bp": -24,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.03,
+   "senza1pc": -0.036,
+   "somma": -1.5,
+   "dieci": 3.9,
+   "giorni": 1.9,
+   "t": -0.54,
+   "anno": {
+    "2017": {
+     "size": 2.0,
+     "mean": 0.14
+    },
+    "2018": {
+     "size": 16.0,
+     "mean": 0.07
+    },
+    "2019": {
+     "size": 15.0,
+     "mean": -0.15
+    },
+    "2020": {
+     "size": 16.0,
+     "mean": 0.04
+    },
+    "2021": {
+     "size": 15.0,
+     "mean": -0.08
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH giorno",
+   "n": 52,
+   "mese": 1.0,
+   "vinte": 71.2,
+   "R": 0.066,
+   "R_1": 0.048,
+   "R_2": 0.083,
+   "bp": 159,
+   "lordo_bp": 169,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.062,
+   "senza1pc": 0.046,
+   "somma": 3.4,
+   "dieci": 7.4,
+   "giorni": 4.2,
+   "t": 0.85,
+   "anno": {
+    "2017": {
+     "size": 2.0,
+     "mean": 0.65
+    },
+    "2018": {
+     "size": 14.0,
+     "mean": -0.2
+    },
+    "2019": {
+     "size": 9.0,
+     "mean": 0.31
+    },
+    "2020": {
+     "size": 13.0,
+     "mean": 0.18
+    },
+    "2021": {
+     "size": 14.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH giorno a caso",
+   "n": 63,
+   "mese": 1.3,
+   "vinte": 68.3,
+   "R": 0.029,
+   "R_1": -0.03,
+   "R_2": 0.095,
+   "bp": 93,
+   "lordo_bp": 103,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.025,
+   "senza1pc": 0.012,
+   "somma": 1.9,
+   "dieci": 4.9,
+   "giorni": 3.3,
+   "t": 0.53,
+   "anno": {
+    "2017": {
+     "size": 2.0,
+     "mean": 0.36
+    },
+    "2018": {
+     "size": 16.0,
+     "mean": -0.04
+    },
+    "2019": {
+     "size": 15.0,
+     "mean": -0.07
+    },
+    "2020": {
+     "size": 16.0,
+     "mean": 0.17
+    },
+    "2021": {
+     "size": 14.0,
+     "mean": 0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH giorno, limite 30",
+   "n": 52,
+   "mese": 1.0,
+   "vinte": 73.1,
+   "R": 0.072,
+   "R_1": 0.05,
+   "R_2": 0.091,
+   "bp": 185,
+   "lordo_bp": 195,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.067,
+   "senza1pc": 0.051,
+   "somma": 3.7,
+   "dieci": 7.4,
+   "giorni": 4.4,
+   "t": 0.92,
+   "anno": {
+    "2017": {
+     "size": 2.0,
+     "mean": 0.65
+    },
+    "2018": {
+     "size": 14.0,
+     "mean": -0.2
+    },
+    "2019": {
+     "size": 9.0,
+     "mean": 0.31
+    },
+    "2020": {
+     "size": 13.0,
+     "mean": 0.18
+    },
+    "2021": {
+     "size": 14.0,
+     "mean": 0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH giorno, limite 30 a caso",
+   "n": 63,
+   "mese": 1.3,
+   "vinte": 68.3,
+   "R": 0.036,
+   "R_1": -0.033,
+   "R_2": 0.111,
+   "bp": 101,
+   "lordo_bp": 111,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.031,
+   "senza1pc": 0.019,
+   "somma": 2.2,
+   "dieci": 4.9,
+   "giorni": 3.4,
+   "t": 0.65,
+   "anno": {
+    "2017": {
+     "size": 2.0,
+     "mean": 0.36
+    },
+    "2018": {
+     "size": 16.0,
+     "mean": -0.05
+    },
+    "2019": {
+     "size": 15.0,
+     "mean": -0.07
+    },
+    "2020": {
+     "size": 16.0,
+     "mean": 0.17
+    },
+    "2021": {
+     "size": 14.0,
+     "mean": 0.05
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH giorno, prima in salita",
+   "n": 59,
+   "mese": 1.1,
+   "vinte": 72.9,
+   "R": 0.05,
+   "R_1": 0.026,
+   "R_2": 0.072,
+   "bp": 137,
+   "lordo_bp": 147,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.045,
+   "senza1pc": 0.039,
+   "somma": 2.9,
+   "dieci": 4.2,
+   "giorni": 1.6,
+   "t": 1.63,
+   "anno": {
+    "2017": {
+     "size": 2.0,
+     "mean": 0.39
+    },
+    "2018": {
+     "size": 17.0,
+     "mean": -0.04
+    },
+    "2019": {
+     "size": 9.0,
+     "mean": 0.07
+    },
+    "2020": {
+     "size": 13.0,
+     "mean": 0.18
+    },
+    "2021": {
+     "size": 18.0,
+     "mean": -0.0
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH giorno, prima in salita a caso",
+   "n": 64,
+   "mese": 1.3,
+   "vinte": 56.2,
+   "R": -0.011,
+   "R_1": -0.042,
+   "R_2": 0.023,
+   "bp": -3,
+   "lordo_bp": 7,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.016,
+   "senza1pc": -0.028,
+   "somma": -0.7,
+   "dieci": 3.8,
+   "giorni": 1.8,
+   "t": -0.26,
+   "anno": {
+    "2017": {
+     "size": 2.0,
+     "mean": 0.36
+    },
+    "2018": {
+     "size": 16.0,
+     "mean": 0.01
+    },
+    "2019": {
+     "size": 15.0,
+     "mean": -0.15
+    },
+    "2020": {
+     "size": 16.0,
+     "mean": 0.06
+    },
+    "2021": {
+     "size": 15.0,
+     "mean": -0.02
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC 4 ore",
+   "n": 375,
+   "mese": 7.2,
+   "vinte": 66.1,
+   "R": 0.039,
+   "R_1": 0.05,
+   "R_2": 0.03,
+   "bp": 44,
+   "lordo_bp": 54,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.023,
+   "senza1pc": 0.028,
+   "somma": 14.8,
+   "dieci": 11.7,
+   "giorni": 4.6,
+   "t": 1.7,
+   "anno": {
+    "2017": {
+     "size": 31.0,
+     "mean": 0.13
+    },
+    "2018": {
+     "size": 82.0,
+     "mean": -0.02
+    },
+    "2019": {
+     "size": 59.0,
+     "mean": 0.1
+    },
+    "2020": {
+     "size": 80.0,
+     "mean": 0.0
+    },
+    "2021": {
+     "size": 123.0,
+     "mean": 0.05
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC 4 ore a caso",
+   "n": 406,
+   "mese": 7.8,
+   "vinte": 70.0,
+   "R": 0.018,
+   "R_1": 0.003,
+   "R_2": 0.036,
+   "bp": 11,
+   "lordo_bp": 21,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.002,
+   "senza1pc": 0.008,
+   "somma": 7.5,
+   "dieci": 8.3,
+   "giorni": 3.9,
+   "t": 0.6,
+   "anno": {
+    "2017": {
+     "size": 33.0,
+     "mean": 0.03
+    },
+    "2018": {
+     "size": 92.0,
+     "mean": -0.05
+    },
+    "2019": {
+     "size": 89.0,
+     "mean": 0.05
+    },
+    "2020": {
+     "size": 99.0,
+     "mean": 0.05
+    },
+    "2021": {
+     "size": 93.0,
+     "mean": 0.02
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC 4 ore, limite 30",
+   "n": 368,
+   "mese": 7.1,
+   "vinte": 67.7,
+   "R": 0.049,
+   "R_1": 0.062,
+   "R_2": 0.039,
+   "bp": 52,
+   "lordo_bp": 62,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.033,
+   "senza1pc": 0.037,
+   "somma": 18.2,
+   "dieci": 12.7,
+   "giorni": 4.9,
+   "t": 2.06,
+   "anno": {
+    "2017": {
+     "size": 31.0,
+     "mean": 0.15
+    },
+    "2018": {
+     "size": 79.0,
+     "mean": -0.01
+    },
+    "2019": {
+     "size": 58.0,
+     "mean": 0.12
+    },
+    "2020": {
+     "size": 79.0,
+     "mean": 0.01
+    },
+    "2021": {
+     "size": 121.0,
+     "mean": 0.06
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC 4 ore, limite 30 a caso",
+   "n": 406,
+   "mese": 7.8,
+   "vinte": 70.7,
+   "R": 0.022,
+   "R_1": 0.007,
+   "R_2": 0.04,
+   "bp": 13,
+   "lordo_bp": 23,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.006,
+   "senza1pc": 0.012,
+   "somma": 9.1,
+   "dieci": 8.6,
+   "giorni": 4.1,
+   "t": 0.74,
+   "anno": {
+    "2017": {
+     "size": 33.0,
+     "mean": 0.04
+    },
+    "2018": {
+     "size": 92.0,
+     "mean": -0.06
+    },
+    "2019": {
+     "size": 89.0,
+     "mean": 0.06
+    },
+    "2020": {
+     "size": 99.0,
+     "mean": 0.05
+    },
+    "2021": {
+     "size": 93.0,
+     "mean": 0.03
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC 4 ore, prima in salita",
+   "n": 430,
+   "mese": 8.3,
+   "vinte": 69.3,
+   "R": 0.015,
+   "R_1": 0.029,
+   "R_2": 0.003,
+   "bp": 21,
+   "lordo_bp": 31,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.001,
+   "senza1pc": 0.006,
+   "somma": 6.3,
+   "dieci": 7.7,
+   "giorni": 1.7,
+   "t": 0.88,
+   "anno": {
+    "2017": {
+     "size": 37.0,
+     "mean": 0.07
+    },
+    "2018": {
+     "size": 91.0,
+     "mean": 0.01
+    },
+    "2019": {
+     "size": 64.0,
+     "mean": 0.03
+    },
+    "2020": {
+     "size": 92.0,
+     "mean": -0.02
+    },
+    "2021": {
+     "size": 146.0,
+     "mean": 0.02
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC 4 ore, prima in salita a caso",
+   "n": 447,
+   "mese": 8.6,
+   "vinte": 63.8,
+   "R": 0.009,
+   "R_1": -0.005,
+   "R_2": 0.026,
+   "bp": 4,
+   "lordo_bp": 14,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.007,
+   "senza1pc": 0.0,
+   "somma": 4.2,
+   "dieci": 7.9,
+   "giorni": 1.7,
+   "t": 0.6,
+   "anno": {
+    "2017": {
+     "size": 36.0,
+     "mean": 0.05
+    },
+    "2018": {
+     "size": 104.0,
+     "mean": -0.03
+    },
+    "2019": {
+     "size": 99.0,
+     "mean": 0.0
+    },
+    "2020": {
+     "size": 103.0,
+     "mean": 0.06
+    },
+    "2021": {
+     "size": 105.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH 4 ore",
+   "n": 430,
+   "mese": 8.3,
+   "vinte": 66.3,
+   "R": 0.029,
+   "R_1": 0.037,
+   "R_2": 0.02,
+   "bp": 31,
+   "lordo_bp": 41,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.017,
+   "senza1pc": 0.014,
+   "somma": 12.3,
+   "dieci": 13.2,
+   "giorni": 4.5,
+   "t": 1.2,
+   "anno": {
+    "2017": {
+     "size": 47.0,
+     "mean": 0.07
+    },
+    "2018": {
+     "size": 96.0,
+     "mean": 0.01
+    },
+    "2019": {
+     "size": 74.0,
+     "mean": 0.05
+    },
+    "2020": {
+     "size": 97.0,
+     "mean": 0.01
+    },
+    "2021": {
+     "size": 116.0,
+     "mean": 0.03
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH 4 ore a caso",
+   "n": 470,
+   "mese": 9.0,
+   "vinte": 65.3,
+   "R": -0.019,
+   "R_1": -0.035,
+   "R_2": -0.001,
+   "bp": -12,
+   "lordo_bp": -2,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.032,
+   "senza1pc": -0.03,
+   "somma": -9.0,
+   "dieci": 9.5,
+   "giorni": 4.0,
+   "t": -0.89,
+   "anno": {
+    "2017": {
+     "size": 41.0,
+     "mean": 0.15
+    },
+    "2018": {
+     "size": 114.0,
+     "mean": -0.09
+    },
+    "2019": {
+     "size": 104.0,
+     "mean": -0.05
+    },
+    "2020": {
+     "size": 108.0,
+     "mean": 0.01
+    },
+    "2021": {
+     "size": 103.0,
+     "mean": -0.02
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH 4 ore, limite 30",
+   "n": 419,
+   "mese": 8.1,
+   "vinte": 67.3,
+   "R": 0.033,
+   "R_1": 0.039,
+   "R_2": 0.027,
+   "bp": 37,
+   "lordo_bp": 47,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.021,
+   "senza1pc": 0.018,
+   "somma": 13.8,
+   "dieci": 13.2,
+   "giorni": 4.8,
+   "t": 1.37,
+   "anno": {
+    "2017": {
+     "size": 46.0,
+     "mean": 0.07
+    },
+    "2018": {
+     "size": 95.0,
+     "mean": 0.02
+    },
+    "2019": {
+     "size": 71.0,
+     "mean": 0.05
+    },
+    "2020": {
+     "size": 93.0,
+     "mean": 0.01
+    },
+    "2021": {
+     "size": 114.0,
+     "mean": 0.04
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH 4 ore, limite 30 a caso",
+   "n": 463,
+   "mese": 8.9,
+   "vinte": 65.7,
+   "R": -0.015,
+   "R_1": -0.03,
+   "R_2": 0.003,
+   "bp": -8,
+   "lordo_bp": 2,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.028,
+   "senza1pc": -0.026,
+   "somma": -7.1,
+   "dieci": 9.6,
+   "giorni": 4.2,
+   "t": -0.72,
+   "anno": {
+    "2017": {
+     "size": 41.0,
+     "mean": 0.15
+    },
+    "2018": {
+     "size": 114.0,
+     "mean": -0.08
+    },
+    "2019": {
+     "size": 102.0,
+     "mean": -0.04
+    },
+    "2020": {
+     "size": 106.0,
+     "mean": 0.01
+    },
+    "2021": {
+     "size": 100.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH 4 ore, prima in salita",
+   "n": 521,
+   "mese": 10.0,
+   "vinte": 71.8,
+   "R": 0.027,
+   "R_1": 0.027,
+   "R_2": 0.028,
+   "bp": 35,
+   "lordo_bp": 45,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": 0.016,
+   "senza1pc": 0.018,
+   "somma": 14.3,
+   "dieci": 8.6,
+   "giorni": 1.6,
+   "t": 2.0,
+   "anno": {
+    "2017": {
+     "size": 67.0,
+     "mean": 0.05
+    },
+    "2018": {
+     "size": 109.0,
+     "mean": -0.0
+    },
+    "2019": {
+     "size": 85.0,
+     "mean": 0.04
+    },
+    "2020": {
+     "size": 112.0,
+     "mean": 0.01
+    },
+    "2021": {
+     "size": 148.0,
+     "mean": 0.04
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH 4 ore, prima in salita a caso",
+   "n": 532,
+   "mese": 10.2,
+   "vinte": 63.9,
+   "R": -0.008,
+   "R_1": -0.012,
+   "R_2": -0.003,
+   "bp": 1,
+   "lordo_bp": 11,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.02,
+   "senza1pc": -0.017,
+   "somma": -4.0,
+   "dieci": 8.1,
+   "giorni": 1.8,
+   "t": -0.52,
+   "anno": {
+    "2017": {
+     "size": 42.0,
+     "mean": 0.11
+    },
+    "2018": {
+     "size": 130.0,
+     "mean": -0.06
+    },
+    "2019": {
+     "size": 120.0,
+     "mean": 0.0
+    },
+    "2020": {
+     "size": 121.0,
+     "mean": -0.03
+    },
+    "2021": {
+     "size": 119.0,
+     "mean": 0.02
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC ora",
+   "n": 1994,
+   "mese": 38.3,
+   "vinte": 65.7,
+   "R": 0.013,
+   "R_1": 0.002,
+   "R_2": 0.024,
+   "bp": 8,
+   "lordo_bp": 18,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.021,
+   "senza1pc": -0.005,
+   "somma": 25.2,
+   "dieci": 22.7,
+   "giorni": 4.5,
+   "t": 0.98,
+   "anno": {
+    "2017": {
+     "size": 236.0,
+     "mean": 0.08
+    },
+    "2018": {
+     "size": 425.0,
+     "mean": -0.0
+    },
+    "2019": {
+     "size": 402.0,
+     "mean": -0.04
+    },
+    "2020": {
+     "size": 415.0,
+     "mean": 0.07
+    },
+    "2021": {
+     "size": 516.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC ora a caso",
+   "n": 2152,
+   "mese": 41.4,
+   "vinte": 61.8,
+   "R": -0.011,
+   "R_1": -0.007,
+   "R_2": -0.016,
+   "bp": -2,
+   "lordo_bp": 8,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.045,
+   "senza1pc": -0.03,
+   "somma": -23.5,
+   "dieci": 26.0,
+   "giorni": 4.1,
+   "t": -0.88,
+   "anno": {
+    "2017": {
+     "size": 167.0,
+     "mean": 0.06
+    },
+    "2018": {
+     "size": 513.0,
+     "mean": -0.05
+    },
+    "2019": {
+     "size": 494.0,
+     "mean": 0.01
+    },
+    "2020": {
+     "size": 469.0,
+     "mean": -0.02
+    },
+    "2021": {
+     "size": 509.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC ora, limite 30",
+   "n": 1968,
+   "mese": 37.8,
+   "vinte": 66.4,
+   "R": 0.013,
+   "R_1": 0.0,
+   "R_2": 0.028,
+   "bp": 10,
+   "lordo_bp": 20,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.02,
+   "senza1pc": -0.004,
+   "somma": 26.3,
+   "dieci": 22.7,
+   "giorni": 4.7,
+   "t": 1.02,
+   "anno": {
+    "2017": {
+     "size": 235.0,
+     "mean": 0.08
+    },
+    "2018": {
+     "size": 420.0,
+     "mean": -0.0
+    },
+    "2019": {
+     "size": 392.0,
+     "mean": -0.05
+    },
+    "2020": {
+     "size": 412.0,
+     "mean": 0.07
+    },
+    "2021": {
+     "size": 509.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC ora, limite 30 a caso",
+   "n": 2132,
+   "mese": 41.0,
+   "vinte": 62.2,
+   "R": -0.013,
+   "R_1": -0.011,
+   "R_2": -0.015,
+   "bp": -3,
+   "lordo_bp": 7,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.047,
+   "senza1pc": -0.032,
+   "somma": -26.7,
+   "dieci": 26.0,
+   "giorni": 4.3,
+   "t": -0.99,
+   "anno": {
+    "2017": {
+     "size": 166.0,
+     "mean": 0.06
+    },
+    "2018": {
+     "size": 505.0,
+     "mean": -0.05
+    },
+    "2019": {
+     "size": 487.0,
+     "mean": 0.01
+    },
+    "2020": {
+     "size": 469.0,
+     "mean": -0.02
+    },
+    "2021": {
+     "size": 505.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC ora, prima in salita",
+   "n": 2335,
+   "mese": 44.9,
+   "vinte": 61.8,
+   "R": -0.001,
+   "R_1": 0.001,
+   "R_2": -0.003,
+   "bp": 4,
+   "lordo_bp": 14,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.034,
+   "senza1pc": -0.015,
+   "somma": -2.4,
+   "dieci": 19.4,
+   "giorni": 1.7,
+   "t": -0.12,
+   "anno": {
+    "2017": {
+     "size": 285.0,
+     "mean": 0.05
+    },
+    "2018": {
+     "size": 498.0,
+     "mean": 0.01
+    },
+    "2019": {
+     "size": 455.0,
+     "mean": -0.04
+    },
+    "2020": {
+     "size": 475.0,
+     "mean": 0.03
+    },
+    "2021": {
+     "size": 622.0,
+     "mean": -0.03
+    }
+   }
+  },
+  {
+   "regola": "minimi BTC ora, prima in salita a caso",
+   "n": 2439,
+   "mese": 46.9,
+   "vinte": 52.6,
+   "R": -0.029,
+   "R_1": -0.028,
+   "R_2": -0.029,
+   "bp": -7,
+   "lordo_bp": 3,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.063,
+   "senza1pc": -0.04,
+   "somma": -69.6,
+   "dieci": 15.8,
+   "giorni": 1.9,
+   "t": -3.2,
+   "anno": {
+    "2017": {
+     "size": 178.0,
+     "mean": 0.05
+    },
+    "2018": {
+     "size": 586.0,
+     "mean": -0.05
+    },
+    "2019": {
+     "size": 568.0,
+     "mean": -0.02
+    },
+    "2020": {
+     "size": 533.0,
+     "mean": -0.04
+    },
+    "2021": {
+     "size": 574.0,
+     "mean": -0.02
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH ora",
+   "n": 2222,
+   "mese": 42.7,
+   "vinte": 64.4,
+   "R": 0.01,
+   "R_1": -0.006,
+   "R_2": 0.028,
+   "bp": 7,
+   "lordo_bp": 17,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.015,
+   "senza1pc": -0.008,
+   "somma": 21.7,
+   "dieci": 22.7,
+   "giorni": 4.5,
+   "t": 0.98,
+   "anno": {
+    "2017": {
+     "size": 251.0,
+     "mean": 0.05
+    },
+    "2018": {
+     "size": 459.0,
+     "mean": -0.02
+    },
+    "2019": {
+     "size": 476.0,
+     "mean": -0.02
+    },
+    "2020": {
+     "size": 491.0,
+     "mean": 0.06
+    },
+    "2021": {
+     "size": 545.0,
+     "mean": 0.0
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH ora a caso",
+   "n": 2445,
+   "mese": 47.0,
+   "vinte": 63.1,
+   "R": -0.013,
+   "R_1": -0.02,
+   "R_2": -0.004,
+   "bp": -4,
+   "lordo_bp": 6,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.038,
+   "senza1pc": -0.027,
+   "somma": -30.5,
+   "dieci": 17.7,
+   "giorni": 4.0,
+   "t": -1.12,
+   "anno": {
+    "2017": {
+     "size": 182.0,
+     "mean": 0.01
+    },
+    "2018": {
+     "size": 569.0,
+     "mean": -0.05
+    },
+    "2019": {
+     "size": 552.0,
+     "mean": 0.0
+    },
+    "2020": {
+     "size": 543.0,
+     "mean": 0.0
+    },
+    "2021": {
+     "size": 599.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH ora, limite 30",
+   "n": 2177,
+   "mese": 41.9,
+   "vinte": 65.0,
+   "R": 0.01,
+   "R_1": -0.009,
+   "R_2": 0.03,
+   "bp": 7,
+   "lordo_bp": 17,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.015,
+   "senza1pc": -0.009,
+   "somma": 20.9,
+   "dieci": 23.6,
+   "giorni": 4.7,
+   "t": 0.89,
+   "anno": {
+    "2017": {
+     "size": 235.0,
+     "mean": 0.03
+    },
+    "2018": {
+     "size": 454.0,
+     "mean": -0.01
+    },
+    "2019": {
+     "size": 466.0,
+     "mean": -0.03
+    },
+    "2020": {
+     "size": 484.0,
+     "mean": 0.06
+    },
+    "2021": {
+     "size": 538.0,
+     "mean": 0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH ora, limite 30 a caso",
+   "n": 2416,
+   "mese": 46.5,
+   "vinte": 63.5,
+   "R": -0.011,
+   "R_1": -0.019,
+   "R_2": -0.003,
+   "bp": -4,
+   "lordo_bp": 6,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.037,
+   "senza1pc": -0.027,
+   "somma": -27.6,
+   "dieci": 19.4,
+   "giorni": 4.2,
+   "t": -1.02,
+   "anno": {
+    "2017": {
+     "size": 178.0,
+     "mean": 0.0
+    },
+    "2018": {
+     "size": 561.0,
+     "mean": -0.05
+    },
+    "2019": {
+     "size": 546.0,
+     "mean": 0.0
+    },
+    "2020": {
+     "size": 539.0,
+     "mean": 0.0
+    },
+    "2021": {
+     "size": 592.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH ora, prima in salita",
+   "n": 2649,
+   "mese": 50.9,
+   "vinte": 63.1,
+   "R": 0.003,
+   "R_1": 0.004,
+   "R_2": 0.001,
+   "bp": 4,
+   "lordo_bp": 14,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.022,
+   "senza1pc": -0.009,
+   "somma": 7.2,
+   "dieci": 17.0,
+   "giorni": 1.7,
+   "t": 0.51,
+   "anno": {
+    "2017": {
+     "size": 355.0,
+     "mean": 0.02
+    },
+    "2018": {
+     "size": 543.0,
+     "mean": 0.01
+    },
+    "2019": {
+     "size": 548.0,
+     "mean": -0.01
+    },
+    "2020": {
+     "size": 569.0,
+     "mean": 0.01
+    },
+    "2021": {
+     "size": 634.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "minimi ETH ora, prima in salita a caso",
+   "n": 2797,
+   "mese": 53.8,
+   "vinte": 55.8,
+   "R": -0.02,
+   "R_1": -0.022,
+   "R_2": -0.018,
+   "bp": -7,
+   "lordo_bp": 3,
+   "comm_bp": 10.0,
+   "sciv_bp": 0.0,
+   "doppi": -0.046,
+   "senza1pc": -0.031,
+   "somma": -56.6,
+   "dieci": 14.3,
+   "giorni": 1.9,
+   "t": -2.78,
+   "anno": {
+    "2017": {
+     "size": 208.0,
+     "mean": -0.01
+    },
+    "2018": {
+     "size": 657.0,
+     "mean": -0.04
+    },
+    "2019": {
+     "size": 641.0,
+     "mean": -0.01
+    },
+    "2020": {
+     "size": 618.0,
+     "mean": -0.03
+    },
+    "2021": {
+     "size": 673.0,
+     "mean": -0.01
+    }
+   }
+  },
+  {
+   "regola": "C crypto oggi",
+   "n": 1
+  },
+  {
+   "regola": "C crypto niente prima",
+   "n": 1
+  },
+  {
+   "regola": "C crypto media 20",
+   "n": 1
+  },
+  {
+   "regola": "C crypto al massimo 20",
+   "n": 1
+  },
+  {
+   "regola": "C crypto scia 3",
+   "n": 1
+  },
+  {
+   "regola": "C crypto a caso 1",
+   "n": 1
+  },
+  {
+   "regola": "C crypto a caso 2",
+   "n": 1
+  },
+  {
+   "regola": "P crypto oggi",
+   "n": 276,
+   "mese": 5.8,
+   "vinte": 35.5,
+   "R": 1.1,
+   "R_1": 1.114,
+   "R_2": 1.098,
+   "bp": 1244,
+   "lordo_bp": 1278,
+   "comm_bp": 34.1,
+   "sciv_bp": 0.0,
+   "doppi": 1.072,
+   "senza1pc": 0.637,
+   "somma": 303.5,
+   "dieci": 286.7,
+   "giorni": 20.6,
+   "t": 2.12,
+   "anno": {
+    "2018": {
+     "size": 6.0,
+     "mean": -0.56
+    },
+    "2019": {
+     "size": 21.0,
+     "mean": 1.59
+    },
+    "2020": {
+     "size": 84.0,
+     "mean": 2.3
+    },
+    "2021": {
+     "size": 165.0,
+     "mean": 0.49
+    }
+   }
+  },
+  {
+   "regola": "P crypto niente prima",
+   "n": 273,
+   "mese": 5.7,
+   "vinte": 28.2,
+   "R": 1.492,
+   "R_1": 1.657,
+   "R_2": 1.476,
+   "bp": 1575,
+   "lordo_bp": 1609,
+   "comm_bp": 34.2,
+   "sciv_bp": 0.0,
+   "doppi": 1.465,
+   "senza1pc": 0.804,
+   "somma": 407.4,
+   "dieci": 413.2,
+   "giorni": 21.2,
+   "t": 1.98,
+   "anno": {
+    "2018": {
+     "size": 6.0,
+     "mean": -0.66
+    },
+    "2019": {
+     "size": 19.0,
+     "mean": 2.39
+    },
+    "2020": {
+     "size": 84.0,
+     "mean": 3.37
+    },
+    "2021": {
+     "size": 164.0,
+     "mean": 0.5
+    }
+   }
+  },
+  {
+   "regola": "P crypto media 20",
+   "n": 437,
+   "mese": 9.1,
+   "vinte": 37.1,
+   "R": 0.348,
+   "R_1": 0.53,
+   "R_2": 0.319,
+   "bp": 433,
+   "lordo_bp": 465,
+   "comm_bp": 32.4,
+   "sciv_bp": 0.0,
+   "doppi": 0.321,
+   "senza1pc": 0.244,
+   "somma": 152.2,
+   "dieci": 94.7,
+   "giorni": 8.6,
+   "t": 2.24,
+   "anno": {
+    "2018": {
+     "size": 10.0,
+     "mean": -0.16
+    },
+    "2019": {
+     "size": 51.0,
+     "mean": 0.67
+    },
+    "2020": {
+     "size": 134.0,
+     "mean": 0.49
+    },
+    "2021": {
+     "size": 242.0,
+     "mean": 0.22
+    }
+   }
+  },
+  {
+   "regola": "P crypto al massimo 20",
+   "n": 357,
+   "mese": 7.4,
+   "vinte": 35.9,
+   "R": 0.42,
+   "R_1": 0.697,
+   "R_2": 0.383,
+   "bp": 566,
+   "lordo_bp": 598,
+   "comm_bp": 32.6,
+   "sciv_bp": 0.0,
+   "doppi": 0.394,
+   "senza1pc": 0.327,
+   "somma": 150.1,
+   "dieci": 93.8,
+   "giorni": 10.6,
+   "t": 2.48,
+   "anno": {
+    "2018": {
+     "size": 7.0,
+     "mean": -0.49
+    },
+    "2019": {
+     "size": 36.0,
+     "mean": 0.93
+    },
+    "2020": {
+     "size": 105.0,
+     "mean": 0.55
+    },
+    "2021": {
+     "size": 209.0,
+     "mean": 0.3
+    }
+   }
+  },
+  {
+   "regola": "P crypto scia 3",
+   "n": 286,
+   "mese": 6.0,
+   "vinte": 35.3,
+   "R": 0.829,
+   "R_1": 0.749,
+   "R_2": 0.839,
+   "bp": 1175,
+   "lordo_bp": 1207,
+   "comm_bp": 32.9,
+   "sciv_bp": 0.0,
+   "doppi": 0.803,
+   "senza1pc": 0.57,
+   "somma": 237.0,
+   "dieci": 163.4,
+   "giorni": 19.9,
+   "t": 2.29,
+   "anno": {
+    "2018": {
+     "size": 5.0,
+     "mean": -0.62
+    },
+    "2019": {
+     "size": 27.0,
+     "mean": 1.0
+    },
+    "2020": {
+     "size": 88.0,
+     "mean": 1.43
+    },
+    "2021": {
+     "size": 166.0,
+     "mean": 0.52
+    }
+   }
+  },
+  {
+   "regola": "P crypto a caso 1",
+   "n": 588,
+   "mese": 13.1,
+   "vinte": 40.5,
+   "R": 0.842,
+   "R_1": 0.06,
+   "R_2": 1.032,
+   "bp": 697,
+   "lordo_bp": 731,
+   "comm_bp": 33.3,
+   "sciv_bp": 0.0,
+   "doppi": 0.813,
+   "senza1pc": 0.129,
+   "somma": 494.9,
+   "dieci": 499.0,
+   "giorni": 7.5,
+   "t": 1.42,
+   "anno": {
+    "2018": {
+     "size": 21.0,
+     "mean": -0.02
+    },
+    "2019": {
+     "size": 94.0,
+     "mean": 0.08
+    },
+    "2020": {
+     "size": 137.0,
+     "mean": 2.84
+    },
+    "2021": {
+     "size": 336.0,
+     "mean": 0.29
+    }
+   }
+  },
+  {
+   "regola": "P crypto a caso 2",
+   "n": 601,
+   "mese": 13.7,
+   "vinte": 38.9,
+   "R": 0.409,
+   "R_1": -0.109,
+   "R_2": 0.545,
+   "bp": 478,
+   "lordo_bp": 512,
+   "comm_bp": 33.3,
+   "sciv_bp": 0.0,
+   "doppi": 0.379,
+   "senza1pc": -0.014,
+   "somma": 245.7,
+   "dieci": 293.8,
+   "giorni": 7.2,
+   "t": 1.2,
+   "anno": {
+    "2018": {
+     "size": 20.0,
+     "mean": -0.15
+    },
+    "2019": {
+     "size": 105.0,
+     "mean": -0.1
+    },
+    "2020": {
+     "size": 148.0,
+     "mean": 1.47
+    },
+    "2021": {
+     "size": 328.0,
+     "mean": 0.13
+    }
+   }
+  },
+  {
+   "regola": "S crypto oggi",
+   "n": 219,
+   "mese": 6.4,
+   "vinte": 32.9,
+   "R": 1.429,
+   "R_1": 1.38,
+   "R_2": 1.435,
+   "bp": 856,
+   "lordo_bp": 890,
+   "comm_bp": 34.0,
+   "sciv_bp": 0.0,
+   "doppi": 1.355,
+   "senza1pc": 1.063,
+   "somma": 312.9,
+   "dieci": 253.7,
+   "giorni": 5.6,
+   "t": 2.28,
+   "anno": {
+    "2019": {
+     "size": 23.0,
+     "mean": 1.38
+    },
+    "2020": {
+     "size": 52.0,
+     "mean": 2.3
+    },
+    "2021": {
+     "size": 144.0,
+     "mean": 1.12
+    }
+   }
+  },
+  {
+   "regola": "S crypto niente prima, media 50, 60 giorni",
+   "n": 202,
+   "mese": 5.9,
+   "vinte": 15.8,
+   "R": 3.274,
+   "R_1": 0.827,
+   "R_2": 3.528,
+   "bp": 1701,
+   "lordo_bp": 1736,
+   "comm_bp": 34.2,
+   "sciv_bp": 0.0,
+   "doppi": 3.2,
+   "senza1pc": 1.486,
+   "somma": 661.3,
+   "dieci": 723.2,
+   "giorni": 10.3,
+   "t": 1.54,
+   "anno": {
+    "2019": {
+     "size": 19.0,
+     "mean": 0.83
+    },
+    "2020": {
+     "size": 47.0,
+     "mean": 9.13
+    },
+    "2021": {
+     "size": 136.0,
+     "mean": 1.59
+    }
+   }
+  },
+  {
+   "regola": "S crypto a caso ",
+   "n": 302,
+   "mese": 6.3,
+   "vinte": 35.8,
+   "R": 1.474,
+   "R_1": 1.314,
+   "R_2": 1.5,
+   "bp": 676,
+   "lordo_bp": 712,
+   "comm_bp": 35.1,
+   "sciv_bp": 0.0,
+   "doppi": 1.388,
+   "senza1pc": 1.048,
+   "somma": 445.2,
+   "dieci": 293.4,
+   "giorni": 5.2,
+   "t": 1.97,
+   "anno": {
+    "2018": {
+     "size": 1.0,
+     "mean": 7.08
+    },
+    "2019": {
+     "size": 41.0,
+     "mean": 1.17
+    },
+    "2020": {
+     "size": 71.0,
+     "mean": 2.55
+    },
+    "2021": {
+     "size": 189.0,
+     "mean": 1.11
+    }
+   }
+  }
+ ]
+}
