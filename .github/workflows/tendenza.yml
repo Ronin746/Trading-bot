@@ -5,7 +5,7 @@ on:
     inputs:
       quale:
         type: choice
-        options: [nona, ottava, settima, sesta, quinta, quarta, terza, seconda, prima]
+        options: [decima, nona, ottava, settima, sesta, quinta, quarta, terza, seconda, prima]
         default: settima
 permissions:
   contents: write

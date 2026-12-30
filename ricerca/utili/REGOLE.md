@@ -52,3 +52,12 @@ Righe: D1 5, D2 5, D3 3, D4 3, D5 3, D6 1, piu' gli ingressi a caso.
 Una cosa alla volta su G1 e G2: ingresso 9:45, 10:00, 10:30; salto oltre 2 escursioni; senza stop; uscita alle 12; tenuta fino alla chiusura del giorno dopo e di 5 giorni dopo; solo oltre 50 milioni al giorno.
 **Costi:** mezzo differenziale d'ingresso prima delle 10 misurato: 9,5 punti base oltre 100 milioni al giorno, 16 da 20 a 100, 26 sotto; in uscita 4, 9, 13. Prestito trascurabile in giornata, 5% l'anno se si tiene. Porta uguale alle altre.
 Righe: 4 basi per 2 (con copertura), 9 cambi per 2, 2 a caso.
+
+# Societa' in via di acquisto (scritto prima dei numeri, 31 dicembre 2026)
+**Idea, fonte di guadagno diversa:** quando una societa' accetta di farsi comprare, il titolo salta vicino al prezzo offerto e poi sta quasi fermo. La piccola distanza che resta paga chi si prende il rischio che l'affare salti. Dipende poco dal mercato. Si vede bene solo coi titoli usciti dal listino, perche' finiscono quasi tutti cosi'.
+**F1, dai soli prezzi:** salto oltre il 10% in una seduta (chiusura su chiusura) con volume oltre 5 volte il solito, escursione prima del salto oltre 1,5%; nelle 5 sedute dopo, media di (massimo-minimo)/chiusura non oltre 1,2% e chiusura mai lontana piu' del 3% da quella del salto. Prezzo oltre 5 $, scambi oltre 5 milioni al giorno. Compra alla chiusura della quinta seduta.
+**Uscita:** ultimo prezzo quando il titolo lascia il listino, o 60 sedute. **Stop:** se chiude oltre il 5% sotto l'ingresso, fuori all'apertura dopo (quella vera, anche molto piu' in basso). Rischio per operazione = 5%.
+Una cosa alla volta: attesa 3 e 10 sedute; escursione dopo il salto non oltre 0,8%; salto oltre 20%; tenuta 120 sedute; stop 10%; coperto con SPY; solo oltre 20 milioni al giorno.
+**F2, dai documenti:** nella prima seduta dopo il deposito DEFM14A o SC TO-T della societa' stessa, se c'e' stato un salto oltre il 10% nelle 120 sedute prima e l'escursione media delle ultime 5 non supera l'1,2%.
+**A caso:** stesse sedute, titoli con la stessa escursione bassa e nessun salto. **Conto:** fino a 15 posizioni uguali, costi compresi, e lo stesso meno il rendimento dei Treasury brevi.
+Righe: 10 piu' 1 a caso piu' 1 conto. Porta uguale alle altre.
