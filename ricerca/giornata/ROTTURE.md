@@ -108,3 +108,6 @@ Tre idee, regole fissate prima, scelte solo qui sul 2017-21 con gli usciti. 1) B
 | bandiera dopo un raddoppio | 985 | 26% | -0,15 | -0,33 | -0,11 | -2,3 | 0,09 |
 
 La migliore, il perno dopo un volume triplo, e' stata riletta sugli anni prima coi soli superstiti, che semmai abbelliscono: 0,06 R nel 2004-10 e -0,22 R (t -3,5) da meta' 2010 al 2016. Guadagna solo nel 2017 e nel 2020, e nel 2017-20 le 10 operazioni migliori fanno 180 R su 198. Scartata senza aprire il 2022-26.
+
+## Quarta prova con gli usciti: la bandiera al minuto (scritta prima, `bandiera_minuti.py`, quale=quinta)
+La bandiera dopo +90% in 40 sedute non si puo' giudicare con barre di un giorno: con uno stop del 5% il minimo del giorno d'ingresso conta anche se viene prima dell'acquisto, e su prezzi inventati perde 0,28 R per questo solo motivo. Qui si compra al primo minuto che supera la cima, non oltre il 2%, e lo stop si segue dal minuto dopo. Vicini: dopo 5 minuti, stop 8%, uscita sulla 10, un terzo a 2 volte il rischio, asta 70%. Caso: stesso titolo in un altro giorno alle 10. Su prezzi inventati, 960 operazioni: +0,08 R, t 0,7, quindi non guarda avanti.
