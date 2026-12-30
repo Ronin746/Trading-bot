@@ -1,0 +1,16 @@
+{
+ "capitale": 100000.0,
+ "massimo": 100000.0,
+ "ultima": "2026-12-29",
+ "partito_dopo": "2026-12-29",
+ "valori": {},
+ "base": {},
+ "attesa": {
+  "SHY": 1.0
+ },
+ "posizioni": {},
+ "ordini": [],
+ "perche": {
+  "SHY": "tra i 4 piu' forti a fine mese, o difesa se TIP scende"
+ }
+}

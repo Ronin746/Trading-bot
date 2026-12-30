@@ -1,0 +1,26 @@
+{
+ "capitale": 100000.0,
+ "massimo": 100000.0,
+ "ultima": "2026-12-29",
+ "partito_dopo": "2026-12-29",
+ "valori": {},
+ "base": {},
+ "attesa": {
+  "VNQ": 0.15,
+  "XLF": 0.15,
+  "XLE": 0.15,
+  "XLV": 0.2,
+  "XLP": 0.2,
+  "XLU": 0.1
+ },
+ "posizioni": {},
+ "ordini": [],
+ "perche": {
+  "VNQ": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200",
+  "XLF": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200",
+  "XLE": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200",
+  "XLV": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200",
+  "XLP": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200",
+  "XLU": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200"
+ }
+}
