@@ -1,0 +1,32 @@
+{
+ "2016": {
+  "scelte": 3231,
+  "senza_minuti": 0,
+  "meno_di_200": 16
+ },
+ "2017": {
+  "scelte": 4264,
+  "senza_minuti": 0,
+  "meno_di_200": 31
+ },
+ "2018": {
+  "scelte": 4391,
+  "senza_minuti": 0,
+  "meno_di_200": 52
+ },
+ "2019": {
+  "scelte": 4377,
+  "senza_minuti": 1,
+  "meno_di_200": 51
+ },
+ "2020": {
+  "scelte": 4504,
+  "senza_minuti": 0,
+  "meno_di_200": 53
+ },
+ "2021": {
+  "scelte": 4481,
+  "senza_minuti": 3,
+  "meno_di_200": 67
+ }
+}
