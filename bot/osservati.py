@@ -36,6 +36,7 @@ COSA = {"minimi": ("compra gli indici che chiudono sui minimi del giorno", "osse
         "nucleo2": ("meta' rischio S&P 500, meta' fondi_scelti, ribilanciamenti4 e finemese", "in prova: porte 1 e 2 superate"),
         "colpi": ("trading: tre tipi di operazione su indici e Treasury, con entrata, stop e uscita decisi prima; 2% di rischio l'una", "in prova: porta 1 superata, porta 2 superata con riserva"),
         "colpi2": ("trading: i colpi su indici e Treasury (1,4% di rischio) piu' sei fondi chiusi comprati e sei venduti uno per uno (8,5% l'uno, stop -15%)", "in prova: porte 1 e 2 superate"),
+        "stretta": ("trading: azioni forti in pausa stretta vicino ai massimi, comprate alla svolta in giornata; stop al minimo del giorno, 0,75% di rischio l'una (gira a parte, bot/stretta.py)", "osservato: porta 1 non superata"),
         "insieme": ("i primi otto messi insieme a parita' di rischio", "osservato")}
 PRIMI = ["minimi", "gap", "pullback", "fondi", "bitcoin", "trend", "put", "volatilita"]
 
@@ -705,12 +706,12 @@ def _riga(n):
 
 def main():
     solo = sys.argv[sys.argv.index("--solo") + 1].split(",") if "--solo" in sys.argv else list(CONTI)
-    if "--stato" in sys.argv: print("\n".join(riga_stato(n) for n in CONTI)); return 0
+    if "--stato" in sys.argv: print("\n".join(riga_stato(n) for n in [*CONTI, "stretta"])); return 0
     STATO.mkdir(parents=True, exist_ok=True); lk = open(STATO / ".lock", "w")
     try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: print("Conti osservati: un altro giro e' in corso."); return 0
     fine = K.ultima_chiusa(); da = Dati_(fine); rotti = 0
-    for n in solo:
+    for n in [n for n in solo if n in CONTI]:
         a = time.time()
         try:
             st = leggi(STATO / f"{n}.json")
@@ -722,7 +723,7 @@ def main():
         except Exception as e:
             rotti += 1; print(f"conto osservato {n}: ERRORE {type(e).__name__}: {e}"); (STATO / f"errore_{n}.txt").write_text(f"{adesso()}\n{traceback.format_exc()}")
         if "--tempi" in sys.argv: print(n, round(time.time() - a, 1), "s")
-    print("Conti osservati (soldi finti, fuori dal bot):"); print("\n".join("- " + riga_stato(n) for n in CONTI))
+    print("Conti osservati (soldi finti, fuori dal bot):"); print("\n".join("- " + riga_stato(n) for n in [*CONTI, "stretta"]))
     if rotti: print(f"NOVITA': {rotti} conti osservati fermi per errore; il bot non c'entra. Dettagli in stato/osservati/errore_*.txt")
     return 0
 
