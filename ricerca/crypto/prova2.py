@@ -15,6 +15,7 @@ def misura(n,k,costo=1.,taglio='2020-01-01'):
         if s<0: c[int(t1)//24]+=.0001*(t1-t0)/8*costo*min(.0075/max(g/R if R else .1,.005),.15)
     f=pd.Series(c,d.index).reindex(r.index); s=(regolata(E)/d.pct_change().reindex(r.index).replace(0,np.nan)).ffill().fillna(1); r=r-f*s.clip(0,1.5); b=pd.Series(np.asarray(p.F)[23::24,p.btc],d.index).pct_change().reindex(r.index).fillna(0); w=(1+r).cumprod(); o=dict(regola=n,n=len(ops),vinti=round(100*float((ops[:,4]>0).mean()),1),R=round(float(ops[:,5].mean()),3),senza_migliori_10=round(float(np.sort(ops[:,5])[:-10].mean()),3),anno=round(100*(float(w.iloc[-1])**(365/len(r))-1),1),calo=round(100*float((w/w.cummax()-1).min()),1),sharpe=round(float(r.mean()/r.std()*365**.5),2),per_anno={int(y):round(100*float((1+z).prod()-1),1) for y,z in r.groupby(r.index.year)})
     o['serie']={str(a)[:10]:round(float(x),5) for a,x in r.items()} if n=='base' and costo==1 else None
+    if not all(len(q) and q.std()>0 for q in(b[b.index<taglio],b[b.index>=taglio])): raise SystemExit(f'confronto con Bitcoin impossibile: giorni {len(b)}, dal {b.index[0]:%Y-%m-%d}, prima {int((b[b.index<taglio]!=0).sum())}, dopo {int((b[b.index>=taglio]!=0).sum())}, operazioni {len(ops)}')
     for z,m in(('t',r.index>'2000'),('t_1',r.index<taglio),('t_2',r.index>=taglio)): x=r[m]; o[z]=round(float(p.tnw(x.to_numpy(),np.column_stack([np.ones(len(x)),b[m]]))[1]),2); o['anno'+z[1:]]=round(100*(float((1+x).prod())**(365/len(x))-1),1)
     return o
 if __name__=='__main__':

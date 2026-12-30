@@ -3,3 +3,4 @@
 **E' la diciannovesima apertura di anni tenuti da parte.** Conta una prova sola, la base. Solo lunghi e solo corti si guardano per capire, non per scegliere.
 **Porta:** t dell'extra su Bitcoin almeno 2,56; guadagno positivo a costi doppi; positivo nelle due meta' (fino a giugno 2024, e dopo).
 Se non passa, la regola si scarta e questi anni restano visti.
+Il primo lancio si e' fermato per un errore di calcolo prima di stampare qualsiasi risultato (30 dicembre, 16:59 UTC): regola e porta restano quelle.
