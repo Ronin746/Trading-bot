@@ -120,3 +120,14 @@ Una cosa alla volta: solo simili che quel giorno si sono mossi meno di 0,25 escu
 - **In via di acquisto, coi documenti:** 135 operazioni, 66% vinte, +48 punti base netti in 41 sedute, t 1,6; titoli calmi a caso +133. Accordo depositato e contanti: 60 operazioni, zero.
 - **Spin-off:** S1 20 operazioni, +5,6% netto contro SPY in 60 sedute, 60% vinte, t 0,8; comprate alla quinta o alla decima seduta +9,9% e +8,0%, t 1,8 e 1,6. A caso +0,3%. Pochissimi casi e quasi tutti nel 2016-18: indizio, non prova.
 Nessuna apertura del 2022-26.
+
+# Altri fatti depositati (scritto prima dei numeri, 31 dicembre 2026)
+**Idea:** gli utili li guardano tutti; altri depositi 8-K meno letti possono essere capiti piu' lentamente. Tutte coperte con SPY, stop 3 escursioni, prima chiusura dopo il deposito, prezzo oltre 5 $, scambi oltre 5 milioni. Corti con prestito al 10% l'anno.
+- **K1** azioni vendute a privati (voce 3.02) senza risultati lo stesso giorno: corto, 20 e 5 sedute.
+- **K2** cambio del revisore (4.01): corto, 20 e 60.
+- **K3** ristrutturazione (2.05) e **K6** uscita di dirigenti (5.02), senza risultati lo stesso giorno: si segue la reazione se supera 2 escursioni, 20 sedute, su e giu' separati.
+- **K4** svalutazione (2.06): corto, 20. **K5** avviso di uscita dal listino (3.01): corto, 20.
+- **K7** fine del silenzio degli analisti, 25 giorni di calendario dopo la quotazione: compra 5 sedute prima, vende 2 dopo; seconda versione da 10 prima. Solo collocamenti (S-1, F-1 o 424B4 nei 400 giorni prima).
+- **K8** raggruppamento di azioni (due o piu' in una): corto dal giorno dopo, 20 e 60 sedute.
+- **K9** comunicato (7.01 o 8.01) senza risultati, reazione oltre 3 escursioni con volume triplo: si segue, 20 e 60, su e giu'.
+**A caso:** stesse sedute per ogni famiglia. Righe: 19. Porta uguale alle altre.
