@@ -176,3 +176,19 @@ Presi uno alla volta gli indizi valgono poco. Gli studi (Azevedo, Hoegner, Velik
 Si dice anche la correlazione fra previsione e risultato fuori campione. Righe: 8. Porta uguale alle altre.
 
 **Prima lettura di Q, M, I, C e G sui titoli ancora quotati (31 dicembre 2026).** Niente passa. M (forza a un mese tra i piu' girati) vale come a caso anche dal 2010: chiusa. Q: la sorpresa sui bilanci, una volta passata la reazione, non dice piu' niente (t fra -2,0 e 0,5). I: chi ricompra +0,10/0,12R sul 2010-20, t 1,1-1,2; chi emette, corto, zero prima del 2016. C: il premio per l'annuncio c'e' (+34 punti base lordi contro +5) ma i costi lo portano a t 1,7 nella versione migliore, comprando in asta. G: il modello non prevede niente fuori campione (correlazione -0,02). Restano da vedere coi titoli usciti dal listino, soprattutto le vendite allo scoperto, che qui sono svantaggiate.
+
+# V. Prezzo contro bilancio, ogni mese (scritto prima dei numeri, 31 dicembre 2026)
+Il bot non ha mai guardato quanto costa una societa' rispetto a quello che possiede e incassa. Gli studi (Novy-Marx 2013; Asness, Frazzini, Pedersen 2019; Fama, French 2015) trovano che le societa' a buon prezzo, redditizie e che non crescono a forza di emettere azioni rendono di piu'; dopo la pubblicazione meno. Dati: tabelle SEC; patrimonio netto trimestrale usato dopo 75 giorni, conti annuali (margine lordo, cassa dalla gestione, attivo) dopo 120.
+**Indizi in posto (0-1) tra i titoli del mese** (oltre 5 $, 10 milioni al giorno, valore oltre 300 milioni): patrimonio su valore di borsa; cassa dalla gestione su valore di borsa; margine lordo su attivo; crescita dell'attivo (al contrario); azioni emesse in un anno (al contrario). Chi non ha almeno 3 dei 5 resta fuori; la media dei presenti e' il voto. Forza = rendimento da 252 a 21 sedute prima.
+**A fine mese, comprati o venduti all'apertura dopo, 21 sedute, stop 3 escursioni, coperti con SPY, prestito 5%:** **V1** i 10 voti piu' alti; **V2** i 10 piu' bassi, corti; **V3** media di voto e forza, i 10 piu' alti; **V4** i 10 piu' bassi, corti; **V5** solo i due indizi di prezzo; **V6** solo i tre di qualita'; **V7** V3 con 20 titoli; **V8** V3 per 60 sedute; **V9** V3 sotto 2 miliardi. A caso: stesse sedute. Righe: 10.
+Prima sul 2011-20 coi titoli ancora quotati; coi titoli usciti dal listino solo se una riga ha t almeno 2 e meta' positive.
+**Esito di V (31 dicembre 2026), 2011-20 coi titoli ancora quotati.** Niente: il voto da solo vale zero (t 0,1), insieme alla forza perde (t -3,1), corto perde. L'unica riga sopra il caso e' V9, sotto i 2 miliardi, +0,05R e t 1,0. Non si passa ai titoli usciti dal listino.
+
+**Esito di F (31 dicembre 2026), 2016-21 coi titoli usciti dal listino.** Quasi nessun deposito a mercato aperto muove il prezzo nei cinque minuti dopo: 72 operazioni in sei anni. A favore -0,28R (t -1,1), contro -0,32R; con reazione doppia +0,21R ma su 41 casi e solo nella seconda meta'. La notizia e' gia' uscita prima del modulo. Scartata.
+
+**Esito finale di Q, M, I, C e G (31 dicembre 2026), 2016-21 coi titoli usciti dal listino.** Niente passa e niente si avvicina: la riga migliore ha t 1,4.
+- **Q:** sorpresa alta comprata -0,06R (a caso -0,14R), sorpresa bassa venduta +0,04R (t 0,5): dopo la reazione il bilancio non dice piu' abbastanza.
+- **M:** come a caso. **I:** chi ricompra +0,04R, chi emette +0,08R corto, t sotto 0,8.
+- **C:** il premio per l'annuncio visto sui titoli di oggi (+34 punti base lordi) coi titoli usciti dal listino scende a +6: era quasi tutto selezione. Chi pubblica in ritardo, venduto: -0,02R, peggio di titoli a caso negli stessi giorni.
+- **G:** il modello non prevede niente fuori campione (correlazione -0,03 su 23.819 eventi).
+**Lezione:** la famiglia "azioni attorno agli utili" si puo' considerare chiusa con dati di prezzo, date e bilanci. Per riaprirla servirebbero le stime degli analisti, che sono a pagamento.
