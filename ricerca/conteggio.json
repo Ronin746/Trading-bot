@@ -335,6 +335,18 @@
    "giro": "47",
    "varianti": 75,
    "cosa": "rotazione, rimbalzo con VIX alto, minimi delle azioni grandi e uscite di contrazioni e ritracciamenti, coi titoli usciti dal listino, 2016-21"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "48",
+   "varianti": 26,
+   "cosa": "aperture lontane dalla chiusura, in giornata, 2016-21"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "49",
+   "varianti": 11,
+   "cosa": "societa in via di acquisto dai soli prezzi, 2016-21"
   }
  ]
 }

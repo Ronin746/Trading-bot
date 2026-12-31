@@ -86,13 +86,13 @@ def settima(d,no,da,a,meta,parti=('rotazione','rimbalzo','minimi','uscite')):
         y=r.misura(d,x); q=r.riga(y,nome,mezzo=meta); q['anno']=y.groupby(y.g.str[:4]).R.mean().round(2).to_dict()
         for n,v in(('conto',None),('conto_spy200',v2)): q[n]=r.conto(d,y,da,a,verde=v)
         R.append(q); print(json.dumps(q),flush=True)
-    sys.path.insert(0,'ricerca/utili'); import utili as ut, depositi as dp, rotazione_usciti as ru, minimi, rimbalzo, uscite, libro as lb; J=ut.carica_date(); E=ut.abbina(d,J)
-    for n,f in {'utili':lambda:ut.prove(d,E,no),'depositi':lambda:dp.prove(d,E,J,no),'rotazione':lambda:ru.prove(d,no),'rimbalzo':lambda:rimbalzo.prove(d,no,rimbalzo.paura(d.g),'2016-04-01',a),'minimi':lambda:minimi.azioni(d,no,da,a,meta,su),'uscite':lambda:uscite.tutto(d,no,su,lb.giorno,da,a,'CP')}.items():
+    sys.path.insert(0,'ricerca/utili'); import utili as ut, depositi as dp, fusioni as fu, rotazione_usciti as ru, minimi, rimbalzo, uscite, libro as lb; J=ut.carica_date(); E=ut.abbina(d,J)
+    for n,f in {'utili':lambda:ut.prove(d,E,no),'depositi':lambda:dp.prove(d,E,J,no),'fusioni':lambda:fu.prove(d,no,dp.buoni(d,J,E)),'rotazione':lambda:ru.prove(d,no),'rimbalzo':lambda:rimbalzo.prove(d,no,rimbalzo.paura(d.g),'2016-04-01',a),'minimi':lambda:minimi.azioni(d,no,da,a,meta,su),'uscite':lambda:uscite.tutto(d,no,su,lb.giorno,da,a,'CP')}.items():
         if n not in parti: continue
         try: R+=f() or []
         except Exception as e: print(n,'fermo:',type(e).__name__,e,flush=True); R.append(dict(regola=n+' FERMO',errore=type(e).__name__))
     return R
-def nona(d,no,da,a,meta): return settima(d,no,da,a,meta,('utili','depositi'))
+def nona(d,no,da,a,meta): return settima(d,no,da,a,meta,('utili','depositi','fusioni'))
 def decima(d,no,da,a,meta):
     """societa' in via di acquisto"""
     sys.path.insert(0,'ricerca/utili'); import utili as ut, depositi as dp, fusioni as fu; J=ut.carica_date(); return fu.prove(d,no,dp.buoni(d,J,ut.abbina(d,J)))
