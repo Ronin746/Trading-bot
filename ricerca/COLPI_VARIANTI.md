@@ -138,3 +138,22 @@ La parte sui fondi perde circa il 40% del guadagno nel 2021-26 (da +8,0% a +4,8%
 
 ### Esito: ultima mezz'ora contro la giornata (2016-21, anni mai guardati)
 **Smentita.** Perde in tutti e sei gli anni: -2,5 punti base a operazione su SPY, QQQ e IWM (1.507 sedute, t -3,0), -0,5 prima dei costi. Entrare alle 14:30, 15:00 o 15:45, solo dopo giornate oltre 0,5% o 1%, uscire all'apertura o alle 10 del giorno dopo: sempre negativo; chiudere la sera dopo +1,7 (t 0,6). Nove altri ETF e le dieci azioni piu' scambiate: tutti negativi. Andare a favore della giornata: +0,5 (t 0,6), niente. Il guadagno visto sul 2024-26 non si ripete: il conto `mezzora` resta acceso solo per completezza.
+
+# Seguire il trend, stringere lo stop, rischiare lo 0,2-0,5% (31 dicembre 2026)
+Un primo giro rapido (41 righe) e' stato guardato prima di scrivere queste regole: le soglie provate sotto sono le stesse per tutti e si sceglie solo sul 2004-20. Minimi di SPY e QQQ: filtro di trend (nessuno, media a 200, media a 50), stop da 0,5 a 3 escursioni come ordine in giornata (salti all'apertura contati, 2 punti base in piu'), uscita al segnale con stop fermo o che sale, solo stop che sale (60 sedute), meta' al segnale e meta' allo stop che sale. 60 versioni, piu' 10 sulle operazioni di fine mese, piu' 6 controlli sullo stop in chiusura. Costi: 1 punto base per lato e 0,2% l'anno (future), oppure tasso piu' 2,5% (CFD).
+
+Conto intero, 2% di rischio per operazione, interessi sulla cassa compresi:
+| | 2004-20 | Sharpe | 2021-26 | Sharpe |
+|---|---|---|---|---|
+| `colpi` di oggi, stop in giornata | +15,2%, calo 14,7% | 1,39 | +16,7%, calo 9,1% | 1,31 |
+| solo filtro di trend a 200 | +11,8%, 14,7% | 1,26 | +15,6%, 6,6% | 1,38 |
+| solo stop a 1 escursione | +23,7%, 27,0% | 1,08 | +27,1%, 21,3% | 1,11 |
+| trend, stop 1 che sale, nessuna vendita al segnale | +23,7%, 27,5% | 1,11 | +37,4%, 17,9% | 1,39 |
+| trend, meta' al segnale, stop 2 che sale | +17,5%, 12,3% | 1,49 | +15,3%, 10,0% | 1,07 |
+| lo stesso con stop 3 | +13,4%, 10,0% | 1,49 | +15,0%, 8,1% | 1,36 |
+
+**Trend:** da solo toglie operazioni buone: i minimi sotto la media a 200 rendono di piu' (55 punti base contro 17 nel 2004-12). Sulle operazioni di fine mese peggiora (Sharpe da 1,18 a 0,74).
+**Stop stretto:** a 1 escursione vince il 58% invece del 74% e lo Sharpe scende in tutti e due i periodi, con ogni filtro. Il calo sembra uguale solo se si rischia meno.
+**Rischio piu' piccolo:** guadagno e calo scendono insieme (0,5%: +4,7% e calo 3,7% nel 2004-20, di cui 1,2 punti sono interessi). Sotto un certo conto la commissione minima mangia tutto: con 10.000 $ e lo 0,2% la posizione e' di circa 700 $ e sopra la cassa non resta niente.
+**Lasciar correre** e' il pezzo che funziona: contro ingressi a caso negli stessi giorni di trend con la stessa uscita, 79 punti base contro 32 nel 2004-20 e 66 contro 22 nel 2021-26 (meglio del 99-100% dei casi). Non e' solo il mercato che sale.
+**Scelta sul 2004-20:** trend a 200, meta' al segnale, meta' a uno stop a 2 escursioni che sale. Differenza da `colpi` non provata (t 0,5; nel 2021-26 -0,8). Conto finto `tendenza_colpi`, 0,5% di rischio; `colpi` resta com'e'. Controllo: bot e ricerca danno le stesse 413 operazioni.

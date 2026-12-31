@@ -42,6 +42,8 @@ Sistemi diversi, 100.000 $ finti l'uno, che il bot non guarda: `python bot/osser
 
 **Accanto: `colpi3`.** Come `colpi2`, ma sugli indici vende solo meta' al segnale e lascia correre il resto finche' sta sopra la media a 10 sedute. In passato poco meglio, differenza non provata: gira per confronto (`ricerca/COLPI_VARIANTI.md`).
 
+**Accanto: `tendenza_colpi`.** Come `colpi`, ma sugli indici compra solo sopra la media a 200, vende meta' al segnale e lascia l'altra a uno stop che sale; 0,5% di rischio per operazione. Sul 2004-20 un po' meglio, sul 2021-26 un po' peggio: gira per confronto.
+
 **In osservazione: `stretta`.** Azioni forti che si fermano in una pausa stretta vicino ai massimi, comprate quando ripartono in giornata, stop al minimo del giorno, un terzo venduto a tre volte il rischio, il resto sotto la media a 20. Sul 2016-21 coi titoli usciti dal listino guadagna in tutte e due le meta', ma non abbastanza da escludere la fortuna (`ricerca/giornata/BASE_STRETTA.md`): il conto serve a vederlo su sedute nuove.
 
 **Portafogli, solo per confronto.** Il migliore e' `nucleo2`: meta' del rischio all'S&P 500, meta' a tre flussi con cause diverse (fondi chiusi non municipali a sconto contro cari, ribilanciamenti dei fondi misti, Treasury a fine mese). Sullo storico 2021-26 fa +20,9% l'anno con calo -12,7%, contro +13,6% e -24,5% di SPY, col prestito titoli stimato da commissioni vere; con costi peggiori il vantaggio si riduce (`ricerca/GIRO6.md`). Mancano 60 sedute vere.

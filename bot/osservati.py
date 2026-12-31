@@ -38,6 +38,7 @@ COSA = {"minimi": ("compra gli indici che chiudono sui minimi del giorno", "osse
         "colpi2": ("trading: i colpi su indici e Treasury (1,4% di rischio) piu' sei fondi chiusi comprati e sei venduti uno per uno (8,5% l'uno, stop -15%)", "in prova: porte 1 e 2 superate"),
         "colpi3": ("come colpi2, ma sugli indici vende solo meta' al segnale e lascia correre il resto finche' sta sopra la media a 10 sedute", "in confronto con colpi2: in passato poco meglio, differenza non provata"),
         "paura": ("trading: compra S&P 500 e Nasdaq quando il VIX chiude sopra 30 e l'indice scende da 3 sedute; meta' esce dopo 5 sedute, meta' dopo 20, stop 3 escursioni", "osservato: regge dal 1990, ma pochi episodi (circa uno l'anno)"),
+        "tendenza_colpi": ("trading: come colpi, ma sugli indici compra solo sopra la media a 200, vende meta' al segnale e lascia l'altra a uno stop a 2 escursioni che sale coi prezzi; 0,5% di rischio l'una", "in confronto con colpi: sul 2004-20 un po' meglio, sul 2021-26 un po' peggio, differenza non provata"),
         "stretta": ("trading: azioni forti in pausa stretta vicino ai massimi, comprate alla svolta in giornata; stop al minimo del giorno, 0,75% di rischio l'una (gira a parte, bot/stretta.py)", "osservato: porta 1 non superata"),
         "insieme": ("i primi otto messi insieme a parita' di rischio", "osservato")}
 PRIMI = ["minimi", "gap", "pullback", "fondi", "bitcoin", "trend", "put", "volatilita"]
@@ -70,7 +71,7 @@ class Pesi:
             if not (np.isfinite(a) and np.isfinite(b) and b > 0): return 1.0
             return float(a / b) if .45 < a / b < 1.9 else 1.0
         cassa = E0 - sum(v.values()); costo = 0.0; corti = sum(-x for x in v.values() if x < 0); lordo = sum(abs(x) for x in v.values())
-        inter = max(cassa, 0) * tasso - max(-cassa, 0) * (tasso + s.fin_leva / s.anno) - sum(-x * (s.presto(k) if callable(s.presto) else s.presto) for k, x in v.items() if x < 0) / s.anno - lordo * s.fin_tutto / s.anno
+        inter = max(cassa, 0) * tasso - max(-cassa, 0) * (tasso + s.fin_leva / s.anno) - sum(-x * (s.presto(k) if callable(s.presto) else s.presto) for k, x in v.items() if x < 0) / s.anno - lordo * s.fin_tutto / s.anno + getattr(s, "extra", 0.0) * E0
         cp = {k: q.C[k].loc[:ieri].dropna().iloc[-1] if q.C[k].loc[:ieri].notna().any() else np.nan for k in set(v) | set(tgt or {}) if k in q.C}
         fp = {k: (F.at[g, k] if k in F and np.isfinite(F.at[g, k]) else np.nan) for k in cp}; ch = {k: q.C.at[g, k] for k in cp}
         def muovi(k, x):
@@ -474,12 +475,13 @@ def _fine(g):
     d = g.date() + timedelta(1); n = 0
     while d.month == g.month: n += K.seduta(d); d += timedelta(1)
     return n
-def alla_chiusura(nome, st, da, pesi, costo, perche, soglia=.02):
-    """Decide alla chiusura e compra alla stessa chiusura: vale per i future, che trattano anche dopo le 16. pesi: tabella data x titolo."""
+def alla_chiusura(nome, st, da, pesi, costo, perche, soglia=.02, scarto=None):
+    """Decide alla chiusura e compra alla stessa chiusura: vale per i future, che trattano anche dopo le 16. pesi: tabella data x titolo. scarto: per data, quanto vale sul capitale essere usciti a uno stop in giornata invece che alla chiusura."""
     q = da.quadro(); m = Pesi(nome, st, costo, presto=0., fin_leva=0.); tas, spy = da.tasso(), da.spy(); prova = st.pop("nuovo", None)
     for g in sedute(st["ultima"], da.fine):
         if g not in q.cal or q.C.loc[g, list(pesi)].isna().any(): raise NonPronti(f"{g.date()}: mancano prezzi")
         w = {k: float(x) for k, x in pesi.loc[g].items() if abs(x) > 1e-4}; ora = {k: v / st["capitale"] for k, v in st["valori"].items()}; uguale = set(w) == set(ora) and all(abs(w[k] - ora[k]) < soglia for k in w); st["perche"] = {k: perche for k in set(w) | set(ora)}
+        m.extra = (scarto or {}).get(str(g.date()), 0.0)
         m.seduta(q, g, float(tas.at[g]) / 252, spy=float(spy.at[g]), tgt=None if uguale else w, F=q.C)
         if not uguale:
             for k in sorted(set(w) | set(ora)): m.dec.append(dict(id=f"{g.date()}|{k}", decisa_dopo=f"{g.date()} chiusura", scritta_utc=adesso(), simbolo=k, ordine=f"porta a {w.get(k, 0) * 100:+.1f}% del capitale", livello="chiusura", stop="", perche=perche))
@@ -558,6 +560,30 @@ def libro_paura(q, dal=None, rischio=.02):
     return sorted(out, key=lambda x: (x["t0"], x["tipo"]))
 def c_paura(st, da):
     q = da.quadro(); lib = libro_paura(q, st["partito_dopo"]); m = alla_chiusura("paura", st, da, pesi_colpi(q, lib), lambda k: .0002, "vedi libro.csv", soglia=.05); scrivi_libro("paura", righe_colpi(q, lib)); return m
+def libro_tendenza(q, dal=None, rischio=.005, stop=2.0, media=200, mx=60):
+    """Minimi di SPY e QQQ solo sopra la media a 200, meta' venduta sopra il massimo del giorno prima e meta' lasciata correre. Lo stop e' un ordine in giornata: parte a 2 escursioni dall'ingresso e sale con la chiusura migliore; se il mercato apre sotto, si esce all'apertura.
+    Ribilanciamento e fine mese come in `colpi`. Torna le operazioni e, per data, lo scarto tra il prezzo dello stop e la chiusura, in quota di capitale."""
+    O, C, H, L = q.O, q.C, q.H, q.L; pv = C.shift(1); esc = (np.fmax(H, pv) - np.fmin(L, pv)).rolling(20, min_periods=15).mean() / C; cal = q.cal; T = len(cal); out = [x for x in libro_colpi(q, dal, rischio) if not x["tipo"].startswith("minimi")]; scarto = {}
+    for k in ("SPY", "QQQ"):
+        o, h, l, c, v = (z[k].to_numpy() for z in (O, H, L, C, esc)); ent = ((C[k] - L[k]) / (H[k] - L[k] + 1e-12) < .1).to_numpy() & (C[k] > C[k].rolling(media).mean()).to_numpy(); due = None
+        for t in range(1, T):
+            if due:
+                a, b = due; vive = [x for x in due if x["t1"] == T]; r = c[t] / c[t - 1] - 1; m = None
+                if l[t] <= b["liv"]:
+                    f = min(o[t], b["liv"]) * .9998; m = "stop"; scarto[str(cal[t].date())] = scarto.get(str(cal[t].date()), 0.0) + sum(x["pesi"][k] for x in vive) * (f - c[t]) / c[t - 1]; r = f / c[t - 1] - 1
+                for x in vive: x["cum"] += r
+                if not m:
+                    b["liv"] = max(b["liv"], c[t] * (1 - stop * b["v"])); m = f"dopo {mx} sedute" if t - b["t0"] >= mx else None
+                    if not m and a["t1"] == T and c[t] > h[t - 1]: a.update(t1=t, uscita=str(cal[t].date()), perche_esce="obiettivo raggiunto, meta'")
+                if m:
+                    for x in due:
+                        if x["t1"] == T: x.update(t1=t, uscita=str(cal[t].date()), perche_esce=m)
+                    due = None
+            if due is None and ent[t] and np.isfinite(v[t]) and v[t] > 0 and (dal is None or cal[t] > pd.Timestamp(dal)):
+                w = rischio / (stop * v[t]) / 2; due = [dict(tipo="minimi " + k + z, segno=1.0, t0=t, t1=T, v=v[t], stop=stop, liv=c[t] * (1 - stop * v[t]), cum=0.0, entrata=str(cal[t].date()), uscita="", perche_esce="aperta", pesi={k: w}, rischio=rischio / 2) for z in ("", ", resto")]; out += due
+    return sorted(out, key=lambda x: (x["t0"], x["tipo"])), scarto
+def c_tendenza(st, da):
+    q = da.quadro(); lib, scarto = libro_tendenza(q, st["partito_dopo"]); m = alla_chiusura("tendenza_colpi", st, da, pesi_colpi(q, lib), lambda k: .0002, "vedi libro.csv", scarto=scarto); scrivi_libro("tendenza_colpi", righe_colpi(q, lib)); return m
 def pesi_colpi(q, lib):
     W = pd.DataFrame(0.0, q.cal, ["SPY", "QQQ", "TLT", "IEF"])
     for x in lib:
@@ -722,7 +748,7 @@ def c_insieme(st, da):
     st.pop("nuovo", None); return m
 
 
-CONTI = {"minimi": c_minimi, "gap": c_azioni("gap"), "pullback": c_azioni("pullback"), "fondi": c_fondi, "fondi_lenti": c_fondi_lenti, "bitcoin": c_btc, "trend": c_trend, "put": c_put, "volatilita": c_vol, "giornata": c_giornata, "pullback_sera": c_azioni("pullback_sera"), "ribilanciamenti": c_ribil, "finemese": c_finemese, "mezzora": c_mezzora, "nucleo": c_nucleo, "fondi_scelti": c_fondi_scelti, "ribilanciamenti4": c_ribil4, "nucleo2": lambda st, da: c_nucleo(st, da, storia="storia_nucleo2.csv"), "colpi3": lambda st, da: c_colpi2(st, da, nome="colpi3", resto=True), "paura": c_paura, "rotazione": c_rotazione, "rotazione_haa": c_haa, "azioni_notizie": c_rot_azioni("azioni_notizie", voto_notizie), "azioni_graduali": c_rot_azioni("azioni_graduali", voto_graduali), "colpi": c_colpi, "colpi2": c_colpi2, "insieme": c_insieme}
+CONTI = {"minimi": c_minimi, "gap": c_azioni("gap"), "pullback": c_azioni("pullback"), "fondi": c_fondi, "fondi_lenti": c_fondi_lenti, "bitcoin": c_btc, "trend": c_trend, "put": c_put, "volatilita": c_vol, "giornata": c_giornata, "pullback_sera": c_azioni("pullback_sera"), "ribilanciamenti": c_ribil, "finemese": c_finemese, "mezzora": c_mezzora, "nucleo": c_nucleo, "fondi_scelti": c_fondi_scelti, "ribilanciamenti4": c_ribil4, "nucleo2": lambda st, da: c_nucleo(st, da, storia="storia_nucleo2.csv"), "colpi3": lambda st, da: c_colpi2(st, da, nome="colpi3", resto=True), "paura": c_paura, "tendenza_colpi": c_tendenza, "rotazione": c_rotazione, "rotazione_haa": c_haa, "azioni_notizie": c_rot_azioni("azioni_notizie", voto_notizie), "azioni_graduali": c_rot_azioni("azioni_graduali", voto_graduali), "colpi": c_colpi, "colpi2": c_colpi2, "insieme": c_insieme}
 
 
 def riga_stato(n):
