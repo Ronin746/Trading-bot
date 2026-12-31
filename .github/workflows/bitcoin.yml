@@ -3,8 +3,7 @@ name: Bitcoin nel fine settimana
 # Domenica e lunedi' la borsa e' ferma: si aggiorna solo il conto Bitcoin.
 on:
   schedule:
-    - cron: "23 5 * * 0,1"
-    - cron: "23 9 * * 0,1"
+    - cron: "23 5,7,9,11 * * 0,1"
   workflow_dispatch:
 
 permissions:

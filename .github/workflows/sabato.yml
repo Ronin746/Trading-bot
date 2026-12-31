@@ -3,8 +3,7 @@ name: Miglioramento del sabato
 # Prima il giro del giorno, se manca; poi il ciclo che prova le idee in ricerca/idee.json. Il primo sabato del mese rinnova l'elenco dei titoli.
 on:
   schedule:
-    - cron: "37 12 * * 6"
-    - cron: "37 15 * * 6"
+    - cron: "37 12-17 * * 6"
   workflow_dispatch:
 
 permissions:

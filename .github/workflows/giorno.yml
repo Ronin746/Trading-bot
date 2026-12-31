@@ -4,10 +4,7 @@ name: Giro del giorno
 # se Yahoo non era pronto (uscita 2) o un conto era rimasto indietro si recupera.
 on:
   schedule:
-    - cron: "23 5 * * 2-6"
-    - cron: "23 7 * * 2-6"
-    - cron: "23 9 * * 2-6"
-    - cron: "23 11 * * 2-6"
+    - cron: "23 5-12 * * 2-6"   # ogni ora: GitHub salta o ritarda di ore molti degli orari
     - cron: "47 12 * * 2-6"   # il patrimonio dei fondi chiusi arriva la mattina, prima dell'apertura
   workflow_dispatch:
     inputs:

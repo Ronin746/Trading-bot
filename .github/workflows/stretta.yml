@@ -3,8 +3,7 @@ name: Conto finto base stretta
 # Ogni mattina dopo il giro del giorno. Le barre di Alpaca restano nella memoria della macchina; nel repo vanno solo le operazioni simulate e il capitale del conto.
 on:
   schedule:
-    - cron: "41 6 * * 2-6"
-    - cron: "41 8 * * 2-6"
+    - cron: "41 6,8,10,12 * * 2-6"
   workflow_dispatch:
 
 permissions:
