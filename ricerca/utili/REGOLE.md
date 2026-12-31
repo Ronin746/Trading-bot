@@ -93,3 +93,13 @@ Una cosa alla volta: compra alla quinta, decima e quarantesima seduta; tiene 20,
 **S2:** allo scoperto dalla prima chiusura alla decima seduta (prestito 10% l'anno).
 **A caso:** stesse sedute, altri titoli dell'universo. Gli spin-off sono una ventina l'anno: le 200 operazioni non ci sono, si guarda e si scrive quante sono.
 Righe: S1 2, 9 cambi, S2, a caso.
+
+# Movimenti senza notizie (scritto prima dei numeri, 31 dicembre 2026)
+**Idea, fonte di guadagno diversa:** un titolo che si muove molto per una notizia va avanti nella stessa direzione; se si muove molto senza notizie, spesso e' qualcuno che doveva vendere o comprare in fretta, e torna indietro. (Chan 2003; Da, Liu, Schaumburg 2014.) Le notizie sono i depositi alla SEC: ogni 8-K, piu' aumenti di capitale, soci attivi, bilanci in ritardo, fusioni.
+**N1:** ritorno di 5 sedute meno quello di SPY sotto -2,5 escursioni medie; nessun deposito dalla seduta prima delle 5 fino alla chiusura del segnale; solo societa' di cui si hanno le date. Compra all'apertura dopo, tiene 5 sedute, stop 3 escursioni, coperta con SPY e senza. Prezzo oltre 5 $, scambi oltre 5 milioni al giorno.
+**N2:** il contrario, sopra +2,5 escursioni, allo scoperto (prestito 5% l'anno).
+**N3, continuazione:** gli stessi movimenti con almeno un deposito, nella direzione del movimento, 20 sedute.
+Una cosa alla volta su N1 e N2, coperte: soglia 2 e 3,5; tenuta 3, 10, 20; solo oltre 50 milioni al giorno; movimento misurato contro la mediana dei 20 titoli che si muovono piu' simile nelle 126 sedute prima; senza stop.
+**Confronti, non sceglibili:** gli stessi movimenti con un deposito, stessa direzione di N1 e N2; a caso.
+Righe: N1 e N2 2 ciascuna, N3 2, otto cambi per due. In tutto 22. Porta uguale alle altre.
+**Risultato 2016-21, titoli di oggi, 11.128 e 11.629 operazioni:** non regge. Chi e' sceso senza depositi non rimbalza (+2 punti base lordi in 5 sedute, a caso -2). Chi e' salito senza depositi scende di 34 lordi, contro 23 con un deposito e -1 a caso: l'effetto dello studio c'e', ma i costi e il prestito ne lasciano 6 (t -0,7). Meglio solo oltre 3,5 escursioni, +48 netti, t 0,55. Nessuna continuazione con le notizie. **Scartata**, non si ripete coi titoli usciti dal listino.
