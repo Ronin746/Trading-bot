@@ -1,0 +1,963 @@
+{
+ "fonte": "Alpaca; solo statistiche",
+ "titoli": 8762,
+ "risultati": [
+  {
+   "regola": "ROT primi 4",
+   "n": 1506,
+   "stop_pct": 1.5,
+   "primo_giorno": 27.7,
+   "entro": {
+    "1": 52.5,
+    "2": 60.3,
+    "5": 72.6,
+    "10": 79.1
+   },
+   "vivi20": 16.1,
+   "strada_media": 2.33,
+   "strada_mediana": 0.62,
+   "strada_chi_passa": [
+    3.22,
+    1.7
+   ],
+   "arrivano": {
+    "1": 44.6,
+    "2": 33.6,
+    "3": 24.3,
+    "5": 15.4,
+    "10": 5.2
+   },
+   "lordo_R": 0.025,
+   "netto_R": -0.083,
+   "t": -0.72
+  },
+  {
+   "regola": "ROT forti fuori",
+   "n": 3930,
+   "stop_pct": 1.46,
+   "primo_giorno": 26.2,
+   "entro": {
+    "1": 47.7,
+    "2": 56.9,
+    "5": 69.5,
+    "10": 77.3
+   },
+   "vivi20": 16.8,
+   "strada_media": 2.4,
+   "strada_mediana": 0.77,
+   "strada_chi_passa": [
+    3.25,
+    1.73
+   ],
+   "arrivano": {
+    "1": 46.4,
+    "2": 34.2,
+    "3": 26.5,
+    "5": 16.6,
+    "10": 6.0
+   },
+   "lordo_R": 0.105,
+   "netto_R": 0.002,
+   "t": 0.03
+  },
+  {
+   "regola": "RET primi 4",
+   "n": 788,
+   "stop_pct": 1.6,
+   "primo_giorno": 27.9,
+   "entro": {
+    "1": 48.4,
+    "2": 56.0,
+    "5": 68.1,
+    "10": 75.8
+   },
+   "vivi20": 17.5,
+   "strada_media": 2.34,
+   "strada_mediana": 0.77,
+   "strada_chi_passa": [
+    3.25,
+    1.92
+   ],
+   "arrivano": {
+    "1": 46.1,
+    "2": 35.2,
+    "3": 26.8,
+    "5": 16.6,
+    "10": 4.6
+   },
+   "lordo_R": 0.075,
+   "netto_R": -0.018,
+   "t": -0.15
+  },
+  {
+   "regola": "RET forti fuori",
+   "n": 2571,
+   "stop_pct": 1.56,
+   "primo_giorno": 27.5,
+   "entro": {
+    "1": 46.0,
+    "2": 54.3,
+    "5": 67.3,
+    "10": 75.4
+   },
+   "vivi20": 18.3,
+   "strada_media": 2.47,
+   "strada_mediana": 0.86,
+   "strada_chi_passa": [
+    3.41,
+    1.86
+   ],
+   "arrivano": {
+    "1": 47.8,
+    "2": 34.7,
+    "3": 26.8,
+    "5": 17.5,
+    "10": 5.2
+   },
+   "lordo_R": 0.243,
+   "netto_R": 0.149,
+   "t": 1.47
+  },
+  {
+   "regola": "RET tutti",
+   "n": 9976,
+   "stop_pct": 1.28,
+   "primo_giorno": 27.3,
+   "entro": {
+    "1": 46.4,
+    "2": 55.6,
+    "5": 68.4,
+    "10": 76.1
+   },
+   "vivi20": 17.4,
+   "strada_media": 2.48,
+   "strada_mediana": 0.87,
+   "strada_chi_passa": [
+    3.41,
+    1.9
+   ],
+   "arrivano": {
+    "1": 47.9,
+    "2": 35.3,
+    "3": 27.4,
+    "5": 17.5,
+    "10": 5.4
+   },
+   "lordo_R": 0.165,
+   "netto_R": 0.049,
+   "t": 0.64
+  },
+  {
+   "regola": "SUP primi 4",
+   "n": 222,
+   "stop_pct": 1.6,
+   "primo_giorno": 31.1,
+   "entro": {
+    "1": 54.1,
+    "2": 60.8,
+    "5": 71.2,
+    "10": 78.8
+   },
+   "vivi20": 12.2,
+   "strada_media": 2.06,
+   "strada_mediana": 0.49,
+   "strada_chi_passa": [
+    2.99,
+    1.61
+   ],
+   "arrivano": {
+    "1": 40.5,
+    "2": 32.0,
+    "3": 22.1,
+    "5": 14.4,
+    "10": 3.6
+   },
+   "lordo_R": -0.196,
+   "netto_R": -0.313,
+   "t": -1.37
+  },
+  {
+   "regola": "SUP forti fuori",
+   "n": 413,
+   "stop_pct": 1.56,
+   "primo_giorno": 31.0,
+   "entro": {
+    "1": 53.5,
+    "2": 62.5,
+    "5": 71.7,
+    "10": 76.3
+   },
+   "vivi20": 18.6,
+   "strada_media": 2.52,
+   "strada_mediana": 0.57,
+   "strada_chi_passa": [
+    3.65,
+    1.91
+   ],
+   "arrivano": {
+    "1": 45.0,
+    "2": 33.2,
+    "3": 28.1,
+    "5": 18.2,
+    "10": 6.3
+   },
+   "lordo_R": 0.32,
+   "netto_R": 0.209,
+   "t": 0.85
+  },
+  {
+   "regola": "SUP tutti",
+   "n": 4077,
+   "stop_pct": 1.2,
+   "primo_giorno": 31.3,
+   "entro": {
+    "1": 52.4,
+    "2": 61.1,
+    "5": 70.9,
+    "10": 77.1
+   },
+   "vivi20": 16.8,
+   "strada_media": 2.48,
+   "strada_mediana": 0.66,
+   "strada_chi_passa": [
+    3.61,
+    1.91
+   ],
+   "arrivano": {
+    "1": 44.8,
+    "2": 33.4,
+    "3": 27.0,
+    "5": 18.2,
+    "10": 6.0
+   },
+   "lordo_R": 0.203,
+   "netto_R": 0.071,
+   "t": 0.56
+  },
+  {
+   "regola": "REC primi 4",
+   "n": 276,
+   "stop_pct": 1.86,
+   "primo_giorno": 21.0,
+   "entro": {
+    "1": 39.1,
+    "2": 48.6,
+    "5": 60.5,
+    "10": 71.0
+   },
+   "vivi20": 21.4,
+   "strada_media": 2.22,
+   "strada_mediana": 1.11,
+   "strada_chi_passa": [
+    2.81,
+    1.67
+   ],
+   "arrivano": {
+    "1": 51.8,
+    "2": 33.3,
+    "3": 21.0,
+    "5": 13.8,
+    "10": 2.9
+   },
+   "lordo_R": -0.028,
+   "netto_R": -0.121,
+   "t": -0.7
+  },
+  {
+   "regola": "REC forti fuori",
+   "n": 771,
+   "stop_pct": 1.89,
+   "primo_giorno": 20.9,
+   "entro": {
+    "1": 38.4,
+    "2": 47.7,
+    "5": 60.6,
+    "10": 69.4
+   },
+   "vivi20": 24.0,
+   "strada_media": 2.42,
+   "strada_mediana": 0.91,
+   "strada_chi_passa": [
+    3.06,
+    1.45
+   ],
+   "arrivano": {
+    "1": 47.6,
+    "2": 33.1,
+    "3": 25.2,
+    "5": 15.4,
+    "10": 4.8
+   },
+   "lordo_R": 0.433,
+   "netto_R": 0.351,
+   "t": 2.18
+  },
+  {
+   "regola": "REC tutti",
+   "n": 3075,
+   "stop_pct": 1.53,
+   "primo_giorno": 22.7,
+   "entro": {
+    "1": 38.5,
+    "2": 47.4,
+    "5": 60.2,
+    "10": 69.9
+   },
+   "vivi20": 22.0,
+   "strada_media": 2.44,
+   "strada_mediana": 1.02,
+   "strada_chi_passa": [
+    3.16,
+    1.75
+   ],
+   "arrivano": {
+    "1": 50.5,
+    "2": 34.8,
+    "3": 25.6,
+    "5": 15.3,
+    "10": 4.3
+   },
+   "lordo_R": 0.227,
+   "netto_R": 0.124,
+   "t": 1.31
+  },
+  {
+   "regola": "SUC primi 4",
+   "n": 38,
+   "stop_pct": 2.45,
+   "primo_giorno": 34.2,
+   "entro": {
+    "1": 50.0,
+    "2": 57.9,
+    "5": 73.7,
+    "10": 81.6
+   },
+   "vivi20": 18.4,
+   "strada_media": 1.48,
+   "strada_mediana": 0.47,
+   "strada_chi_passa": [
+    2.26,
+    0.95
+   ],
+   "arrivano": {
+    "1": 28.9,
+    "2": 21.1,
+    "3": 13.2,
+    "5": 7.9,
+    "10": 2.6
+   },
+   "lordo_R": -0.506,
+   "netto_R": -0.601,
+   "t": -2.7
+  },
+  {
+   "regola": "SUC forti fuori",
+   "n": 58,
+   "stop_pct": 2.23,
+   "primo_giorno": 19.0,
+   "entro": {
+    "1": 29.3,
+    "2": 36.2,
+    "5": 37.9,
+    "10": 46.6
+   },
+   "vivi20": 39.7,
+   "strada_media": 3.37,
+   "strada_mediana": 1.88,
+   "strada_chi_passa": [
+    4.15,
+    2.9
+   ],
+   "arrivano": {
+    "1": 58.6,
+    "2": 48.3,
+    "3": 39.7,
+    "5": 19.0,
+    "10": 8.6
+   },
+   "lordo_R": 1.292,
+   "netto_R": 1.206,
+   "t": 1.39
+  },
+  {
+   "regola": "SUC tutti",
+   "n": 883,
+   "stop_pct": 1.64,
+   "primo_giorno": 25.7,
+   "entro": {
+    "1": 40.2,
+    "2": 47.8,
+    "5": 57.9,
+    "10": 66.7
+   },
+   "vivi20": 27.7,
+   "strada_media": 2.58,
+   "strada_mediana": 0.96,
+   "strada_chi_passa": [
+    3.47,
+    1.98
+   ],
+   "arrivano": {
+    "1": 49.4,
+    "2": 36.4,
+    "3": 26.6,
+    "5": 16.1,
+    "10": 5.1
+   },
+   "lordo_R": 0.579,
+   "netto_R": 0.469,
+   "t": 2.53
+  },
+  {
+   "regola": "RET+SUP primi 4",
+   "n": 1010,
+   "stop_pct": 1.6,
+   "primo_giorno": 28.6,
+   "entro": {
+    "1": 49.6,
+    "2": 57.0,
+    "5": 68.8,
+    "10": 76.4
+   },
+   "vivi20": 16.3,
+   "strada_media": 2.28,
+   "strada_mediana": 0.72,
+   "strada_chi_passa": [
+    3.2,
+    1.86
+   ],
+   "arrivano": {
+    "1": 44.9,
+    "2": 34.5,
+    "3": 25.7,
+    "5": 16.1,
+    "10": 4.4
+   },
+   "lordo_R": 0.015,
+   "netto_R": -0.083,
+   "t": -0.78
+  },
+  {
+   "regola": "RET+SUP primi 4, stop 0.3 escursioni",
+   "n": 1010,
+   "stop_pct": 0.85,
+   "primo_giorno": 52.9,
+   "entro": {
+    "1": 70.1,
+    "2": 76.1,
+    "5": 84.0,
+    "10": 87.3
+   },
+   "vivi20": 8.4,
+   "strada_media": 2.62,
+   "strada_mediana": 0.0,
+   "strada_chi_passa": [
+    5.55,
+    3.02
+   ],
+   "arrivano": {
+    "1": 35.5,
+    "2": 28.7,
+    "3": 23.9,
+    "5": 16.8,
+    "10": 8.8
+   },
+   "lordo_R": -0.057,
+   "netto_R": -0.24,
+   "t": -1.48
+  },
+  {
+   "regola": "RET+SUP primi 4, stop 0.5 escursioni",
+   "n": 1010,
+   "stop_pct": 1.42,
+   "primo_giorno": 31.9,
+   "entro": {
+    "1": 53.5,
+    "2": 61.6,
+    "5": 73.8,
+    "10": 79.3
+   },
+   "vivi20": 14.8,
+   "strada_media": 2.38,
+   "strada_mediana": 0.61,
+   "strada_chi_passa": [
+    3.49,
+    1.9
+   ],
+   "arrivano": {
+    "1": 44.5,
+    "2": 32.9,
+    "3": 25.7,
+    "5": 16.8,
+    "10": 6.3
+   },
+   "lordo_R": 0.03,
+   "netto_R": -0.079,
+   "t": -0.67
+  },
+  {
+   "regola": "RET+SUP primi 4, stop 1.0 escursioni",
+   "n": 1010,
+   "stop_pct": 2.85,
+   "primo_giorno": 10.0,
+   "entro": {
+    "1": 25.4,
+    "2": 34.4,
+    "5": 48.2,
+    "10": 60.7
+   },
+   "vivi20": 28.4,
+   "strada_media": 1.82,
+   "strada_mediana": 1.15,
+   "strada_chi_passa": [
+    2.02,
+    1.31
+   ],
+   "arrivano": {
+    "1": 53.2,
+    "2": 34.4,
+    "3": 22.7,
+    "5": 8.6,
+    "10": 0.6
+   },
+   "lordo_R": -0.002,
+   "netto_R": -0.057,
+   "t": -0.62
+  },
+  {
+   "regola": "RET+SUP primi 4, stop 1.5 escursioni",
+   "n": 1010,
+   "stop_pct": 4.27,
+   "primo_giorno": 4.2,
+   "entro": {
+    "1": 13.4,
+    "2": 20.0,
+    "5": 31.9,
+    "10": 46.0
+   },
+   "vivi20": 41.0,
+   "strada_media": 1.45,
+   "strada_mediana": 1.01,
+   "strada_chi_passa": [
+    1.51,
+    1.09
+   ],
+   "arrivano": {
+    "1": 50.8,
+    "2": 28.2,
+    "3": 15.0,
+    "5": 2.6,
+    "10": 0.1
+   },
+   "lordo_R": 0.036,
+   "netto_R": -0.001,
+   "t": -0.01
+  },
+  {
+   "regola": "RET+SUP primi 4, stop 2.0 escursioni",
+   "n": 1010,
+   "stop_pct": 5.69,
+   "primo_giorno": 2.0,
+   "entro": {
+    "1": 6.7,
+    "2": 12.6,
+    "5": 22.8,
+    "10": 35.7
+   },
+   "vivi20": 51.7,
+   "strada_media": 1.2,
+   "strada_mediana": 0.9,
+   "strada_chi_passa": [
+    1.22,
+    0.92
+   ],
+   "arrivano": {
+    "1": 46.5,
+    "2": 20.5,
+    "3": 6.4,
+    "5": 1.0,
+    "10": 0.1
+   },
+   "lordo_R": 0.03,
+   "netto_R": 0.003,
+   "t": 0.04
+  },
+  {
+   "regola": "RET+SUP forti fuori",
+   "n": 2984,
+   "stop_pct": 1.56,
+   "primo_giorno": 27.9,
+   "entro": {
+    "1": 47.0,
+    "2": 55.4,
+    "5": 67.9,
+    "10": 75.5
+   },
+   "vivi20": 18.3,
+   "strada_media": 2.48,
+   "strada_mediana": 0.83,
+   "strada_chi_passa": [
+    3.44,
+    1.86
+   ],
+   "arrivano": {
+    "1": 47.5,
+    "2": 34.5,
+    "3": 27.0,
+    "5": 17.6,
+    "10": 5.4
+   },
+   "lordo_R": 0.254,
+   "netto_R": 0.158,
+   "t": 1.49
+  },
+  {
+   "regola": "RET+SUP forti fuori, stop 0.3 escursioni",
+   "n": 2984,
+   "stop_pct": 0.82,
+   "primo_giorno": 53.2,
+   "entro": {
+    "1": 69.5,
+    "2": 75.6,
+    "5": 82.8,
+    "10": 86.9
+   },
+   "vivi20": 9.6,
+   "strada_media": 2.87,
+   "strada_mediana": 0.0,
+   "strada_chi_passa": [
+    6.14,
+    3.3
+   ],
+   "arrivano": {
+    "1": 36.1,
+    "2": 29.7,
+    "3": 24.5,
+    "5": 17.7,
+    "10": 9.8
+   },
+   "lordo_R": 0.215,
+   "netto_R": 0.033,
+   "t": 0.27
+  },
+  {
+   "regola": "RET+SUP forti fuori, stop 0.5 escursioni",
+   "n": 2984,
+   "stop_pct": 1.36,
+   "primo_giorno": 32.8,
+   "entro": {
+    "1": 51.8,
+    "2": 60.2,
+    "5": 71.4,
+    "10": 78.6
+   },
+   "vivi20": 15.9,
+   "strada_media": 2.56,
+   "strada_mediana": 0.71,
+   "strada_chi_passa": [
+    3.81,
+    2.07
+   ],
+   "arrivano": {
+    "1": 46.1,
+    "2": 34.5,
+    "3": 26.8,
+    "5": 18.0,
+    "10": 6.1
+   },
+   "lordo_R": 0.229,
+   "netto_R": 0.12,
+   "t": 1.14
+  },
+  {
+   "regola": "RET+SUP forti fuori, stop 1.0 escursioni",
+   "n": 2984,
+   "stop_pct": 2.72,
+   "primo_giorno": 10.1,
+   "entro": {
+    "1": 25.1,
+    "2": 34.4,
+    "5": 49.9,
+    "10": 61.5
+   },
+   "vivi20": 29.8,
+   "strada_media": 1.92,
+   "strada_mediana": 1.05,
+   "strada_chi_passa": [
+    2.14,
+    1.29
+   ],
+   "arrivano": {
+    "1": 51.4,
+    "2": 34.3,
+    "3": 23.8,
+    "5": 9.7,
+    "10": 1.5
+   },
+   "lordo_R": 0.184,
+   "netto_R": 0.13,
+   "t": 1.5
+  },
+  {
+   "regola": "RET+SUP forti fuori, stop 1.5 escursioni",
+   "n": 2984,
+   "stop_pct": 4.08,
+   "primo_giorno": 3.4,
+   "entro": {
+    "1": 11.5,
+    "2": 18.5,
+    "5": 33.3,
+    "10": 45.9
+   },
+   "vivi20": 41.9,
+   "strada_media": 1.53,
+   "strada_mediana": 1.04,
+   "strada_chi_passa": [
+    1.58,
+    1.1
+   ],
+   "arrivano": {
+    "1": 51.1,
+    "2": 29.0,
+    "3": 15.2,
+    "5": 3.8,
+    "10": 0.4
+   },
+   "lordo_R": 0.158,
+   "netto_R": 0.122,
+   "t": 1.72
+  },
+  {
+   "regola": "RET+SUP forti fuori, stop 2.0 escursioni",
+   "n": 2984,
+   "stop_pct": 5.44,
+   "primo_giorno": 1.3,
+   "entro": {
+    "1": 5.7,
+    "2": 10.1,
+    "5": 22.0,
+    "10": 34.5
+   },
+   "vivi20": 51.8,
+   "strada_media": 1.25,
+   "strada_mediana": 0.93,
+   "strada_chi_passa": [
+    1.27,
+    0.95
+   ],
+   "arrivano": {
+    "1": 47.2,
+    "2": 20.5,
+    "3": 8.4,
+    "5": 1.8,
+    "10": 0.0
+   },
+   "lordo_R": 0.128,
+   "netto_R": 0.101,
+   "t": 1.66
+  },
+  {
+   "regola": "RET+SUP tutti",
+   "n": 14053,
+   "stop_pct": 1.26,
+   "primo_giorno": 28.5,
+   "entro": {
+    "1": 48.1,
+    "2": 57.2,
+    "5": 69.1,
+    "10": 76.4
+   },
+   "vivi20": 17.2,
+   "strada_media": 2.48,
+   "strada_mediana": 0.82,
+   "strada_chi_passa": [
+    3.46,
+    1.9
+   ],
+   "arrivano": {
+    "1": 47.0,
+    "2": 34.7,
+    "3": 27.3,
+    "5": 17.7,
+    "10": 5.6
+   },
+   "lordo_R": 0.176,
+   "netto_R": 0.056,
+   "t": 0.71
+  },
+  {
+   "regola": "RET+SUP tutti, stop 0.3 escursioni",
+   "n": 14053,
+   "stop_pct": 0.66,
+   "primo_giorno": 52.9,
+   "entro": {
+    "1": 69.5,
+    "2": 75.6,
+    "5": 82.8,
+    "10": 87.0
+   },
+   "vivi20": 9.4,
+   "strada_media": 2.94,
+   "strada_mediana": 0.0,
+   "strada_chi_passa": [
+    6.25,
+    3.37
+   ],
+   "arrivano": {
+    "1": 36.4,
+    "2": 30.2,
+    "3": 25.1,
+    "5": 18.4,
+    "10": 10.1
+   },
+   "lordo_R": 0.196,
+   "netto_R": -0.031,
+   "t": -0.34
+  },
+  {
+   "regola": "RET+SUP tutti, stop 0.5 escursioni",
+   "n": 14053,
+   "stop_pct": 1.1,
+   "primo_giorno": 33.2,
+   "entro": {
+    "1": 53.2,
+    "2": 61.7,
+    "5": 72.6,
+    "10": 79.2
+   },
+   "vivi20": 15.1,
+   "strada_media": 2.58,
+   "strada_mediana": 0.68,
+   "strada_chi_passa": [
+    3.87,
+    2.1
+   ],
+   "arrivano": {
+    "1": 45.6,
+    "2": 34.3,
+    "3": 27.0,
+    "5": 18.2,
+    "10": 7.0
+   },
+   "lordo_R": 0.177,
+   "netto_R": 0.041,
+   "t": 0.5
+  },
+  {
+   "regola": "RET+SUP tutti, stop 1.0 escursioni",
+   "n": 14053,
+   "stop_pct": 2.19,
+   "primo_giorno": 10.2,
+   "entro": {
+    "1": 25.6,
+    "2": 35.6,
+    "5": 50.9,
+    "10": 61.9
+   },
+   "vivi20": 28.6,
+   "strada_media": 1.96,
+   "strada_mediana": 1.08,
+   "strada_chi_passa": [
+    2.19,
+    1.35
+   ],
+   "arrivano": {
+    "1": 51.7,
+    "2": 35.6,
+    "3": 24.8,
+    "5": 10.9,
+    "10": 1.1
+   },
+   "lordo_R": 0.148,
+   "netto_R": 0.08,
+   "t": 1.17
+  },
+  {
+   "regola": "RET+SUP tutti, stop 1.5 escursioni",
+   "n": 14053,
+   "stop_pct": 3.29,
+   "primo_giorno": 3.8,
+   "entro": {
+    "1": 12.6,
+    "2": 19.8,
+    "5": 34.5,
+    "10": 47.1
+   },
+   "vivi20": 40.8,
+   "strada_media": 1.57,
+   "strada_mediana": 1.09,
+   "strada_chi_passa": [
+    1.63,
+    1.16
+   ],
+   "arrivano": {
+    "1": 52.2,
+    "2": 30.7,
+    "3": 16.5,
+    "5": 3.9,
+    "10": 0.3
+   },
+   "lordo_R": 0.136,
+   "netto_R": 0.091,
+   "t": 1.46
+  },
+  {
+   "regola": "RET+SUP tutti, stop 2.0 escursioni",
+   "n": 14053,
+   "stop_pct": 4.38,
+   "primo_giorno": 1.6,
+   "entro": {
+    "1": 6.4,
+    "2": 11.5,
+    "5": 23.3,
+    "10": 35.9
+   },
+   "vivi20": 50.8,
+   "strada_media": 1.28,
+   "strada_mediana": 0.97,
+   "strada_chi_passa": [
+    1.3,
+    0.99
+   ],
+   "arrivano": {
+    "1": 49.1,
+    "2": 22.7,
+    "3": 9.0,
+    "5": 1.4,
+    "10": 0.1
+   },
+   "lordo_R": 0.115,
+   "netto_R": 0.081,
+   "t": 1.5
+  },
+  {
+   "regola": "a caso nei primi 4, apertura, stesso stop",
+   "n": 3030,
+   "stop_pct": 1.65,
+   "primo_giorno": 37.9,
+   "entro": {
+    "1": 53.3,
+    "2": 61.4,
+    "5": 72.6,
+    "10": 79.4
+   },
+   "vivi20": 14.3,
+   "strada_media": 2.2,
+   "strada_mediana": 0.72,
+   "strada_chi_passa": [
+    3.53,
+    2.0
+   ],
+   "arrivano": {
+    "1": 44.3,
+    "2": 31.1,
+    "3": 23.3,
+    "5": 13.9,
+    "10": 4.5
+   },
+   "lordo_R": -0.041,
+   "netto_R": -0.133,
+   "t": -1.34
+  }
+ ]
+}
