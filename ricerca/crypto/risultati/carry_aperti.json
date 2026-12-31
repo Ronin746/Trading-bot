@@ -30,81 +30,321 @@
    }
   },
   {
-   "regola": "K1b perpetuo in moneta",
+   "regola": "K1b perpetuo in moneta (finanziamento in archivio solo da luglio 2022)",
    "n": 0
   },
   {
-   "regola": "K1b soglie 10/0",
-   "n": 0
-  },
-  {
-   "regola": "K1b soglie 20/10",
-   "n": 0
-  },
-  {
-   "regola": "K1b soglie 30/10",
-   "n": 0
-  },
-  {
-   "regola": "K1b media 1 giorno",
-   "n": 0
-  },
-  {
-   "regola": "K1b media 3 giorni",
-   "n": 0
-  },
-  {
-   "regola": "K1b media 30 giorni",
-   "n": 0
-  },
-  {
-   "regola": "K1b solo Bitcoin",
-   "n": 0
-  },
-  {
-   "regola": "K1b solo Ether",
-   "n": 0
-  },
-  {
-   "regola": "K1b senza stop",
-   "n": 0
-  },
-  {
-   "regola": "K1b costi doppi",
-   "n": 0
-  },
-  {
-   "regola": "K1b sempre dentro",
-   "n": 1,
-   "vinte": 0,
-   "bp": -243,
-   "peggiore_op_bp": -243,
-   "giorni": 858.0,
-   "dentro": 100,
-   "extra_anno": -1.17,
-   "calo": -3.08,
-   "sharpe": -1.0,
-   "t": -1.53,
-   "t_nw": -2.14,
-   "t_mesi": -2.02,
+   "regola": "K1 soglie 10/0",
+   "n": 12,
+   "vinte": 67,
+   "bp": 895,
+   "peggiore_op_bp": -19,
+   "giorni": 115.6,
+   "dentro": 63,
+   "extra_anno": 12.67,
+   "calo": -1.1,
+   "sharpe": 8.8,
+   "t": 15.16,
+   "t_nw": 7.19,
+   "t_mesi": 4.31,
    "meta": [
-    0.05,
-    -1.89
+    21.01,
+    3.14
    ],
-   "peggior_giorno_bp": -39,
+   "peggior_giorno_bp": -99,
    "stop": 0,
-   "somma": -243,
-   "dieci": -243,
+   "somma": 10736,
+   "dieci": 10771,
    "anni": {
-    "2020": -0.06,
-    "2021": 0.1,
-    "2022": -2.82
+    "2020": 13.3,
+    "2021": 22.14,
+    "2022": -0.04
    }
   },
   {
-   "regola": "K1b giorni a caso, media di 20",
-   "extra_anno": NaN,
-   "sharpe": NaN
+   "regola": "K1 soglie 20/10",
+   "n": 12,
+   "vinte": 92,
+   "bp": 764,
+   "peggiore_op_bp": -4,
+   "giorni": 66.7,
+   "dentro": 37,
+   "extra_anno": 10.76,
+   "calo": -1.13,
+   "sharpe": 7.5,
+   "t": 12.92,
+   "t_nw": 6.06,
+   "t_mesi": 3.61,
+   "meta": [
+    18.68,
+    2.02
+   ],
+   "peggior_giorno_bp": -106,
+   "stop": 0,
+   "somma": 9169,
+   "dieci": 9144,
+   "anni": {
+    "2020": 10.28,
+    "2021": 20.04,
+    "2022": 0.0
+   }
+  },
+  {
+   "regola": "K1 soglie 30/10",
+   "n": 10,
+   "vinte": 100,
+   "bp": 863,
+   "peggiore_op_bp": 38,
+   "giorni": 72.3,
+   "dentro": 33,
+   "extra_anno": 10.11,
+   "calo": -1.12,
+   "sharpe": 7.17,
+   "t": 12.35,
+   "t_nw": 5.76,
+   "t_mesi": 3.37,
+   "meta": [
+    17.97,
+    1.56
+   ],
+   "peggior_giorno_bp": -106,
+   "stop": 0,
+   "somma": 8633,
+   "dieci": 8633,
+   "anni": {
+    "2020": 9.25,
+    "2021": 19.34,
+    "2022": 0.0
+   }
+  },
+  {
+   "regola": "K1 media 1 giorno",
+   "n": 13,
+   "vinte": 92,
+   "bp": 777,
+   "peggiore_op_bp": -8,
+   "giorni": 76.4,
+   "dentro": 45,
+   "extra_anno": 11.92,
+   "calo": -0.74,
+   "sharpe": 8.92,
+   "t": 15.35,
+   "t_nw": 6.79,
+   "t_mesi": 4.05,
+   "meta": [
+    20.07,
+    2.72
+   ],
+   "peggior_giorno_bp": -62,
+   "stop": 0,
+   "somma": 10106,
+   "dieci": 9934,
+   "anni": {
+    "2020": 12.35,
+    "2021": 21.01,
+    "2022": 0.05
+   }
+  },
+  {
+   "regola": "K1 media 3 giorni",
+   "n": 12,
+   "vinte": 92,
+   "bp": 838,
+   "peggiore_op_bp": -8,
+   "giorni": 85.8,
+   "dentro": 47,
+   "extra_anno": 11.86,
+   "calo": -1.16,
+   "sharpe": 8.22,
+   "t": 14.16,
+   "t_nw": 6.68,
+   "t_mesi": 4.01,
+   "meta": [
+    19.89,
+    2.79
+   ],
+   "peggior_giorno_bp": -106,
+   "stop": 0,
+   "somma": 10059,
+   "dieci": 10011,
+   "anni": {
+    "2020": 12.05,
+    "2021": 21.15,
+    "2022": 0.05
+   }
+  },
+  {
+   "regola": "K1 media 30 giorni",
+   "n": 7,
+   "vinte": 100,
+   "bp": 1405,
+   "peggiore_op_bp": 372,
+   "giorni": 163.4,
+   "dentro": 52,
+   "extra_anno": 11.6,
+   "calo": -1.13,
+   "sharpe": 8.35,
+   "t": 14.37,
+   "t_nw": 6.66,
+   "t_mesi": 3.9,
+   "meta": [
+    19.43,
+    2.77
+   ],
+   "peggior_giorno_bp": -93,
+   "stop": 0,
+   "somma": 9833,
+   "dieci": 9833,
+   "anni": {
+    "2020": 10.8,
+    "2021": 21.61,
+    "2022": 0.14
+   }
+  },
+  {
+   "regola": "K1 solo Bitcoin",
+   "n": 5,
+   "vinte": 100,
+   "bp": 856,
+   "peggiore_op_bp": 59,
+   "giorni": 94.4,
+   "dentro": 43,
+   "extra_anno": 10.0,
+   "calo": -1.01,
+   "sharpe": 7.78,
+   "t": 13.4,
+   "t_nw": 6.34,
+   "t_mesi": 3.85,
+   "meta": [
+    16.36,
+    2.92
+   ],
+   "peggior_giorno_bp": -88,
+   "stop": 0,
+   "somma": 4282,
+   "dieci": 4282,
+   "anni": {
+    "2020": 8.61,
+    "2021": 19.6,
+    "2022": 0.08
+   }
+  },
+  {
+   "regola": "K1 solo Ether",
+   "n": 5,
+   "vinte": 100,
+   "bp": 1156,
+   "peggiore_op_bp": 240,
+   "giorni": 113.6,
+   "dentro": 52,
+   "extra_anno": 13.76,
+   "calo": -1.31,
+   "sharpe": 8.03,
+   "t": 13.83,
+   "t_nw": 6.83,
+   "t_mesi": 4.09,
+   "meta": [
+    23.28,
+    2.83
+   ],
+   "peggior_giorno_bp": -111,
+   "stop": 0,
+   "somma": 5782,
+   "dieci": 5782,
+   "anni": {
+    "2020": 15.1,
+    "2021": 23.11,
+    "2022": 0.05
+   }
+  },
+  {
+   "regola": "K1 senza stop",
+   "n": 10,
+   "vinte": 100,
+   "bp": 1006,
+   "peggiore_op_bp": 59,
+   "giorni": 104.0,
+   "dentro": 47,
+   "extra_anno": 11.87,
+   "calo": -1.13,
+   "sharpe": 8.34,
+   "t": 14.36,
+   "t_nw": 6.71,
+   "t_mesi": 4.01,
+   "meta": [
+    19.82,
+    2.88
+   ],
+   "peggior_giorno_bp": -99,
+   "stop": 0,
+   "somma": 10064,
+   "dieci": 10064,
+   "anni": {
+    "2020": 11.86,
+    "2021": 21.35,
+    "2022": 0.06
+   }
+  },
+  {
+   "regola": "K1 costi doppi",
+   "n": 10,
+   "vinte": 100,
+   "bp": 968,
+   "peggiore_op_bp": 21,
+   "giorni": 104.0,
+   "dentro": 47,
+   "extra_anno": 11.39,
+   "calo": -1.38,
+   "sharpe": 7.72,
+   "t": 13.29,
+   "t_nw": 6.35,
+   "t_mesi": 3.83,
+   "meta": [
+    19.21,
+    2.62
+   ],
+   "peggior_giorno_bp": -106,
+   "stop": 0,
+   "somma": 9684,
+   "dieci": 9684,
+   "anni": {
+    "2020": 11.1,
+    "2021": 20.97,
+    "2022": -0.06
+   }
+  },
+  {
+   "regola": "K1 sempre dentro",
+   "n": 2,
+   "vinte": 100,
+   "bp": 5730,
+   "peggiore_op_bp": 5082,
+   "giorni": 1088.0,
+   "dentro": 99,
+   "extra_anno": 12.85,
+   "calo": -1.56,
+   "sharpe": 8.89,
+   "t": 15.31,
+   "t_nw": 7.23,
+   "t_mesi": 4.31,
+   "meta": [
+    21.43,
+    3.03
+   ],
+   "peggior_giorno_bp": -93,
+   "stop": 0,
+   "somma": 11460,
+   "dieci": 11460,
+   "anni": {
+    "2020": 13.71,
+    "2021": 22.68,
+    "2022": -0.51
+   }
+  },
+  {
+   "regola": "K1 giorni a caso, media di 20",
+   "extra_anno": 5.11,
+   "sharpe": 5.06
   },
   {
    "regola": "BTC: rischi",
