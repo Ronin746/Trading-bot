@@ -383,6 +383,24 @@
    "giro": "36",
    "varianti": 24,
    "cosa": "base stretta con altre uscite e svolte, bandiera al minuto, coi titoli usciti dal listino, 2016-21"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "52",
+   "varianti": 84,
+   "cosa": "supporti e resistenze sui titoli dei primi 1-4 gruppi: 7 entrate x 4 x 3 uscite"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "53",
+   "varianti": 78,
+   "cosa": "utili, depositi e acquisizioni coi titoli usciti dal listino, meta delle societa"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "54",
+   "varianti": 4,
+   "cosa": "corto dopo un aumento di capitale"
   }
  ]
 }

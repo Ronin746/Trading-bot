@@ -26,6 +26,11 @@ def prove(d,E0,J,no,da='2016-04-01',a='2021-12-31',meta='2019-01'):
     J=buoni(d,J,E0); print('societa con simbolo',len(J)); A=eventi(d,J,'aumento'); P=eventi(d,J,'attivo'); L=eventi(d,J,'ritardo'); F=eventi(d,J,'rifare'); print('aumenti',int((A&U).sum()),'soci attivi',int((P&U).sum()),'ritardi',int((L&U).sum()),'da rifare',int((F&U).sum()))
     c=lambda n,S,**k: su(n+', coperto',m.lancia(S,coperto=True,**{a_:b_ for a_,b_ in k.items() if a_!='pres'}),k.get('pres',0.))
     D=A&U&(m.rit<=-.05)&(m.vol>=3); due('D1 aumento, giu 5%, 10 sedute',D,tiene=10); c('D1 5 sedute',D,tiene=5); c('D1 20 sedute',D,tiene=20); c('D1 giu 10%',D&(m.rit<=-.1),tiene=10); c('D1 oltre 20 milioni',D&(dv>=2e7),tiene=10); c('D1 a caso',m.caso(D,1),tiene=10)
+    import os; vis=set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'gia_viste.json')))); An=eventi(d,[c_ for c_ in J if c_['cik'] not in vis],'aumento')
+    for w_,X in(('societa nuove',An),('tutte',A)):
+        for q_,C in(('giu 5%, volume 3',(m.rit<=-.05)&(m.vol>=3)),('giu 3%',m.rit<=-.03)):
+            for h in(10,20): c(f'D7 corto dopo aumento, {w_}, {q_}, {h} sedute',X&U&C,lato=-1,tiene=h,pres=.10)
+    c('D7 a caso, corto',m.caso(A&U&(m.rit<=-.03),7),lato=-1,tiene=20,pres=.10)
     D=P&U; due('D2 socio attivo, 20 sedute',D,tiene=20); c('D2 5 sedute',D,tiene=5); c('D2 10 sedute',D,tiene=10); c('D2 60 sedute',D,tiene=60); c('D2 sale oltre 1 escursione',D&(m.ecc>=1),tiene=20); c('D2 a caso',m.caso(D,2),tiene=20)
     D=(L|F)&U; k=dict(lato=-1,tiene=20,pres=.05); c('D3 ritardo o da rifare, corto',D,**k); c('D3 solo da rifare, corto',F&U,**k); c('D3 scende oltre 1 escursione, corto',D&(m.ecc<=-1),**k); c('D3 a caso, corto',m.caso(D,3),**k)
     # D4: prima barra dopo gennaio 2016; il blocco finisce dopo 180 giorni di calendario

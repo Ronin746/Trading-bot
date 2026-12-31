@@ -43,7 +43,12 @@ Titoli quotati da meno di un anno (prima barra dopo gennaio 2016, prezzo e scamb
 Divisione in piu' azioni (almeno 1,5 a 1): il giorno e' noto da prima. Compra 10 sedute prima, vende la seduta prima. Varianti: 5 prima; compra il giorno stesso e tiene 10.
 ## D6. Vendite fiscali di fine anno
 Tra i titoli del 20% andato peggio da gennaio a meta' dicembre (almeno -30%): compra 6 sedute prima della fine dell'anno, tiene 15 sedute, stop 3 escursioni. Sei fine anno appena: si guarda, non puo' passare.
-Righe: D1 5, D2 5, D3 3, D4 3, D5 3, D6 1, piu' gli ingressi a caso.
+## D7. Corto dopo un aumento di capitale (scritta il 31/12/2026 dopo il primo giro)
+Il primo giro, su 2.726 societa', ha detto il contrario di D1: chi compra dopo il calo perde il 2,1% in 10 sedute e il 4,0% in 20 contro SPY (104 operazioni, t -3,6). La regola rovesciata nasce da quei numeri, quindi li' non vale come prova. Le societa' non ancora lette (quelle fuori da `gia_viste.json`) non hanno pesato: si giudica **solo su quelle**.
+Prima apertura dopo un deposito di aumento con la reazione gia' vista: calo da 5% in su con volume triplo (oppure calo da 3% senza condizione sul volume). Vendita allo scoperto coperta con SPY, stop come D3, 10 o 20 sedute, prestito dei titoli al 10% l'anno.
+Passa se sulle societa' nuove t e' da 2 in su, le due meta' sono positive e il guadagno resta a costi doppi; poi vale la soglia di sempre su tutte insieme.
+
+Righe: D1 5, D2 5, D3 3, D4 3, D5 3, D6 1, D7 4, piu' gli ingressi a caso.
 
 # Aperture lontane dalla chiusura, in giornata (scritto prima dei numeri, 31 dicembre 2026)
 **Idea:** un'apertura molto sotto o molto sopra senza una notizia e' spesso solo fretta di chi deve vendere o comprare, e rientra; con una notizia (gli utili) invece prosegue. Il vecchio conto `giornata` usava il prezzo di apertura, che sui titoli piccoli non si prende: qui si entra con barre vere da 5 minuti, titoli usciti dal listino compresi, 2016-21.
