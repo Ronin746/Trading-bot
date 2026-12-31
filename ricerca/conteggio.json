@@ -365,6 +365,12 @@
    "giro": "52",
    "varianti": 28,
    "cosa": "differenza di tassi tra valute, due stime dei tassi, 2004-20"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "51b",
+   "varianti": 18,
+   "cosa": "moneta contro future venduto, 2023-26, ventesima apertura"
   }
  ]
 }
