@@ -1,0 +1,4 @@
+id,entrata,ora,simbolo,prezzo_entrata,stop_pct,quota_pct,uscita,prezzo_uscita,venduto_un_terzo,perche_esce,sedute,R,risultato_pct_capitale
+2026-12-30|LIFE,2026-12-30,10:20,LIFE,46.87,-1.78,15.0,2026-12-30,46.0369,0,stop in giornata,0,-1.089,-0.29
+2026-12-30|ZETA,2026-12-30,10:25,ZETA,37.45,-1.59,15.0,2026-12-30,36.8544,0,stop in giornata,0,-1.1,-0.262
+2026-12-30|XMTR,2026-12-30,12:20,XMTR,117.95,-1.59,15.0,2026-12-30,116.0768,0,stop in giornata,0,-1.1,-0.262
