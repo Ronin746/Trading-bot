@@ -1,8 +1,8 @@
 {
- "sigle_provate": 489812,
- "con_barre": 21980,
+ "sigle_provate": 489779,
+ "con_barre": 21979,
  "rifiutate": 32,
- "non_nell_elenco_di_alpaca": 6276,
+ "non_nell_elenco_di_alpaca": 6287,
  "usciti_di_prova_trovati": 14,
  "per_anno": {
   "2016": 8429,
@@ -15,6 +15,6 @@
   "2023": 11350,
   "2024": 11614,
   "2025": 12834,
-  "2026": 14380
+  "2026": 14379
  }
 }
