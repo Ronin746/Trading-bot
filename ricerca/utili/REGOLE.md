@@ -131,3 +131,4 @@ Nessuna apertura del 2022-26.
 - **K8** raggruppamento di azioni (due o piu' in una): corto dal giorno dopo, 20 e 60 sedute.
 - **K9** comunicato (7.01 o 8.01) senza risultati, reazione oltre 3 escursioni con volume triplo: si segue, 20 e 60, su e giu'.
 **A caso:** stesse sedute per ogni famiglia. Righe: 19. Porta uguale alle altre.
+**Primi numeri di K8 sui titoli di oggi (31/12, prima di vedere quelli coi titoli usciti):** 20 sedute, 2004-15: 26 operazioni, 65% vinte, +7,4% netto contro SPY, t 2,1, a caso -2,2%; 2016-21: 21, 67%, +7,5%, t 1,5. Qui mancano i titoli poi usciti dal listino, che per chi vende allo scoperto sono di solito i migliori. **Versione base fissata adesso: 20 sedute.** Una cosa alla volta, scritta prima: 10 e 40 sedute; vende all'apertura del giorno dopo; almeno cinque in una; solo oltre 10 milioni al giorno; prestito al 50% e al 100% l'anno; senza stop; prezzo dopo il raggruppamento oltre 10 $; non coperta. Righe in piu': 10.

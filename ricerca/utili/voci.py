@@ -36,6 +36,12 @@ def prove(d,E0,J,no,da='2016-04-01',a='2021-12-31',meta='2019-01'):
     f=d.k/d.G; S=np.zeros((T,N),bool)
     with np.errstate(all='ignore'): h=f[1:]/f[:-1]; S[1:]=(h<=.55)&(h>.002)&np.isfinite(h)
     S=S&(r.sh(d.eta)>=60)&~no&np.isfinite(d.k)&(d.G>=5)&(r.sh(d.med)>=2e6); su('K8 raggruppamento, corto 20',S,-1); su('K8 corto 60',S,-1,60); su('K8 a caso, corto',m.caso(S,28),-1)
+    def k8(n,S,pres=.10,cop=True,**k):
+        x=m.lancia(S,lato=-1,coperto=cop,**{'tiene':20,**k})
+        if len(x)<15: R.append(dict(regola=n,n=len(x))); return
+        y=r.misura(d,x,prestito=pres); w=r.riga(y,n,mezzo=meta); w['anno']={q_:[len(v),round(v.R.mean(),2)] for q_,v in y.groupby(y.g.str[:4])}; w['mediana_bp']=round(float(y.netto.median()*1e4)); w['peggiori']=[round(float(v)*100,1) for v in y.netto.nsmallest(5)]; R.append(w); print(json.dumps(w),flush=True)
+    h5=np.zeros((T,N),bool); h5[1:]=np.nan_to_num(h,nan=9)<=.22
+    k8('K8 base',S); k8('K8 10 sedute',S,tiene=10); k8('K8 40 sedute',S,tiene=40); k8('K8 apertura dopo',S,dopo=True); k8('K8 cinque in una',S&h5); k8('K8 oltre 10 milioni',S&(m.dv>=1e7)); k8('K8 prestito 50',S,.5); k8('K8 prestito 100',S,1.); k8('K8 senza stop',S,senza=True); k8('K8 oltre 10 dollari',S&(d.G>=10)); k8('K8 non coperta',S,cop=False); [k8(f'K8 a caso {i}',m.caso(S,40+i)) for i in range(3)]
     S=(ev('7.01')|ev('8.01'))&U&~ut&(vol>=3)
     for h in(20,60): su(f'K9 comunicato, sale, compra {h}',S&(ecc>=3),1,h); su(f'K9 comunicato, scende, corto {h}',S&(ecc<=-3),-1,h)
     su('K9 a caso, compra',m.caso(S&(ecc>=3),29)); su('K9 a caso, corto',m.caso(S&(ecc<=-3),30),-1); return R
