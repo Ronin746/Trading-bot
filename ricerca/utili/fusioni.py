@@ -38,12 +38,17 @@ def prove(d,no,J=None,da='2016-04-01',a='2021-12-31',meta='2019-01'):
     def su(n,S,**k):
         S=S&~no[None,:]; x=esegui(m,S,**k)
         if len(x)<20: R.append(dict(regola=n,n=len(x))); print(n,len(x),flush=True); return
-        y=r.misura(d,x); y['fine']=x.fine.to_numpy() if len(y)==len(x) else -1; q=r.riga(y,n,mezzo=meta); q.update(anno={k_:[len(v),round(v.netto.mean()*1e4)] for k_,v in y.groupby(y.g.str[:4])},usciti=round(100*(y.fine==1).mean()),saltati=round(100*(y.fine==2).mean()),perdita_saltati=round(1e4*y.netto[y.fine==2].mean()) if (y.fine==2).any() else 0,conto=conto(m,y)); R.append(q); print(json.dumps(q),flush=True)
+        y=r.misura(d,x); y['fine']=x.fine.to_numpy() if len(y)==len(x) else -1; q=r.riga(y,n,mezzo=meta); q.update(anno={k_:[len(v),round(v.netto.mean()*1e4)] for k_,v in y.groupby(y.g.str[:4])},usciti=round(100*(y.fine==1).mean()),saltati=round(100*(y.fine==2).mean()),perdita_saltati=round(1e4*y.netto[y.fine==2].mean()) if (y.fine==2).any() else 0,peggiore=round(1e4*y.netto.min()),guadagno_usciti=round(1e4*y.netto[y.fine==1].mean()) if (y.fine==1).any() else 0,conto=conto(m,y),serie=u.serie(m,y,tetto=1/15) if n[:2] in('F1','F4') and ('base' in n or 'contanti' in n) else None); R.append(q); print(json.dumps({k:v for k,v in q.items() if k!='serie'}),flush=True)
     S=candidati(m); su('F1 base',S); su('F1 attesa 3',candidati(m,attesa=3)); su('F1 attesa 10',candidati(m,attesa=10)); su('F1 fermo 0,8%',candidati(m,fermo=.008)); su('F1 salto 20%',candidati(m,salto=.2)); su('F1 120 sedute',S,tiene=120); su('F1 stop 10%',S,stop=.10); su('F1 coperto',S,coperto=True); su('F1 oltre 20 milioni',S&(d.med>=2e7))
     if J is not None:
         import depositi as dp; D=dp.eventi(d,J,'fusione'); j=pd.DataFrame(((m.rit>=.10)&(m.vol>=5)).astype(float)).rolling(120,min_periods=1).max().to_numpy()>0
         with np.errstate(all='ignore'): w=pd.DataFrame((d.h-d.l)/d.k).rolling(5,min_periods=5).mean().to_numpy()
         su('F2 documenti',D&j&(w<=.012)&(w>0)&(d.G>=5)&(d.med>=5e6))
+    if J is not None and any('accordo' in c for c in J):
+        X={k:dp.eventi(d,J,k) for k in('accordo','fusione','scambio')}
+        rec=lambda E,n:pd.DataFrame(E.astype(float)).rolling(n,min_periods=1).max().to_numpy()>0      # depositato nelle ultime n sedute; un deposito a mercato chiuso vale dalla seduta dopo
+        doc=rec(X['accordo']|X['fusione'],7); az=rec(X['scambio'],7); F3=S&doc; F6=candidati(m,fermo=9.)&doc&~az
+        su('F3 accordo depositato',F3); su('F4 in contanti',F3&~az); su('F5 in azioni, coperto',F3&az,coperto=True); su('F6 in contanti, senza filtro',F6); su('F7 in contanti, stop 10%',F3&~az,stop=.10); su('F8 in contanti, 120 sedute',F3&~az,tiene=120); su('F9 in contanti, oltre 20 milioni',F3&~az&(d.med>=2e7))
     g=np.random.default_rng(0); C=np.zeros_like(S)
     with np.errstate(all='ignore'): w=pd.DataFrame((d.h-d.l)/d.k).rolling(5,min_periods=5).mean().to_numpy(); j=pd.DataFrame((np.abs(m.rit)>=.10).astype(float)).rolling(60,min_periods=1).max().to_numpy()>0; V=m.U&(w<=.012)&~j
     for t in range(m.i0,m.i1):

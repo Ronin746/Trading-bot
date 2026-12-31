@@ -61,3 +61,18 @@ Una cosa alla volta: attesa 3 e 10 sedute; escursione dopo il salto non oltre 0,
 **F2, dai documenti:** nella prima seduta dopo il deposito DEFM14A o SC TO-T della societa' stessa, se c'e' stato un salto oltre il 10% nelle 120 sedute prima e l'escursione media delle ultime 5 non supera l'1,2%.
 **A caso:** stesse sedute, titoli con la stessa escursione bassa e nessun salto. **Conto:** fino a 15 posizioni uguali, costi compresi, e lo stesso meno il rendimento dei Treasury brevi.
 Righe: 10 piu' 1 a caso piu' 1 conto. Porta uguale alle altre.
+
+# Corsa al dividendo (scritto prima dei numeri, 31 dicembre 2026)
+**Idea, fonte di guadagno diversa:** chi vuole incassare il dividendo compra nei giorni prima dello stacco e vende dopo: spinta sui prezzi a data nota, che non dipende dalle notizie. (Studi su Stati Uniti, dal 1927.)
+**Data dello stacco:** prevista dal calendario della societa' stessa: stacchi trimestrali regolari (4 o 5 nelle ultime 270 sedute), previsto = stesso stacco di un anno prima piu' 252 sedute. Si compra solo guardando la previsione; l'uscita usa lo stacco vero, che la societa' annuncia settimane prima.
+**V1:** compra in chiusura 10 sedute prima dello stacco previsto, vende alla chiusura prima dello stacco vero (il dividendo non si prende, niente ritenuta); se lo stacco non arriva entro 5 sedute dalla previsione, esce li'. **V2:** allo scoperto dalla chiusura del giorno dello stacco, 10 sedute (prestito 0,5% l'anno). **V3:** le due insieme, una dopo l'altra. Dividendo trimestrale almeno 0,5% del prezzo, scambi oltre 20 milioni al giorno, prezzo oltre 5 $. Sempre coperte con SPY e contate anche senza.
+Una cosa alla volta: 5 e 20 sedute; dividendo oltre 1%; solo oltre 100 milioni al giorno.
+**A caso:** stessi titoli, date spostate di 30 sedute. Rischio per operazione = 3 escursioni, stop li'. Costo in chiusura.
+Prima sui titoli di oggi 2004-20, dove il confronto con le date a caso toglie quasi tutta la distorsione; poi coi titoli usciti dal listino.
+Righe: V1 e V2 con e senza copertura (4), quattro cambi per due (8), a caso 2.
+**Risultato 2004-20, titoli di oggi, 16.073 operazioni:** la spinta c'e' ma e' minuscola. Prima dello stacco +8 punti base lordi coperti con SPY contro -13 a date a caso; costano circa 15, resta -7 (t dei mesi -0,6). Dividendo oltre 1%: +10 netti, t 1,1. Dopo lo stacco non scende niente. **Scartata**, non si ripete coi titoli usciti dal listino.
+
+## Aggiunta alle societa' in via di acquisto, coi documenti (scritta prima dei numeri, 31 dicembre 2026)
+Il prezzo offerto sta nei documenti, che non si possono leggere: restano tipo di modulo e ora di deposito. **Contanti o azioni** si puo' dire senza guardare avanti in due modi: (a) chi si fa pagare in azioni deposita il modulo 425 subito dopo l'annuncio, chi e' pagato in contanti quasi mai; (b) un titolo comprato in contanti smette di muoversi, uno pagato in azioni si muove col compratore. (a) e' un fatto noto all'ingresso, (b) e' il filtro dell'escursione di F1.
+**F3:** F1 con in piu' un 8-K voce 1.01 (accordo firmato) o uno dei moduli DEFM14A, PREM14A, DEFM14C, PREM14C, SC TO-T, SC 14D9 depositato tra la seduta prima del salto e l'ingresso. **F4:** F3 senza nessun 425 depositato fino all'ingresso (contanti). **F5:** F3 con un 425 (azioni): qui servirebbe vendere il compratore, che dai dati non si sa chi e'; si conta coperto con SPY. **F6:** F4 senza il filtro dell'escursione, per vedere quanto conta. **F7:** F4 con stop 10%. **F8:** F4 tenuta 120 sedute. **F9:** F4 oltre 20 milioni al giorno.
+Gli affari saltati restano dentro: quota, perdita media e la peggiore vanno scritte. Per ogni riga anche i giorni tenuti e il guadagno di quelli finiti bene. Righe: 7.

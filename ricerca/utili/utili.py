@@ -65,11 +65,20 @@ class M:
             n=int(S[t].sum())
             if n: w=np.flatnonzero(s.U[t]&~s.E[t]); C[t,g.permutation(w)[:n]]=True
         return C
+def serie(m,y,lato=1,coperto=False,rischio=.005,tetto=.10,mp=15):
+    """rendimento giornaliero di un conto con posizioni a pari rischio, segnato ai prezzi di chiusura; il netto vero dell'operazione torna nell'ultimo giorno"""
+    d=m.d; T=len(d.g); P=np.zeros(T); n=np.zeros(T,int); esp=np.zeros(T)
+    for q in y.sort_values('t',kind='stable').itertuples():
+        a,b=int(q.t),int(min(q.t+q.h,T-1)); w=min(tetto,rischio/q.d)
+        if b<=a or n[a+1:b+1].max()>=mp or esp[a+1:b+1].max()+w>1.5: continue
+        n[a+1:b+1]+=1; esp[a+1:b+1]+=w; k=pd.Series(d.k[a:b+1,int(q.z)]).ffill().to_numpy(); v=lato*(k/k[0]-1)-(lato*(m.ks[a:b+1]/m.ks[a]-1) if coperto else 0); x=np.diff(v); x[-1]+=q.netto-v[-1]; P[a+1:b+1]+=w*x
+    x=P[m.i0:m.i1]; E=np.cumprod(1+x); rs=np.diff(m.ks)[m.i0-1:m.i1-1]/m.ks[m.i0-1:m.i1-1]
+    return dict(anno=round(100*(E[-1]**(252/len(x))-1),2),calo=round(100*(E/np.maximum.accumulate(E)-1).min(),2),sharpe=round(float(x.mean()/x.std()*252**.5),2) if x.std()>0 else 0,posti=round(float(n[m.i0:m.i1].mean()),1),beta=round(float(np.cov(x,rs)[0,1]/rs.var()),3),da=str(d.g[m.i0]),punti=[round(float(v)*1e4,1) for v in x])
 def prove(d,E,no,da='2016-04-01',a='2021-12-31',meta='2019-01'):
     m=M(d,E,no,da,a); R=[]
     def su(n,x,pres=0.):
         if len(x)<20: R.append(dict(regola=n,n=len(x))); return
-        y=r.misura(d,x,prestito=pres); q=r.riga(y,n,mezzo=meta); q['anno']={k:[len(v),round(v.R.mean(),2)] for k,v in y.groupby(y.g.str[:4])}; q['sedute']=int(y.g.nunique()); R.append(q); print(json.dumps(q),flush=True)
+        y=r.misura(d,x,prestito=pres); q=r.riga(y,n,mezzo=meta); q['anno']={k:[len(v),round(v.R.mean(),2)] for k,v in y.groupby(y.g.str[:4])}; q['sedute']=int(y.g.nunique()); R.append(q if (q.get('t') or 0)<2.5 else {**q,'serie':serie(m,y,int(x.lato.iloc[0]) if 'lato' in x else 1,'copert' in n or 'D' in n[:1])}); print(json.dumps(q),flush=True)
     U,ecc,vol,pos,dv=m.U,m.ecc,m.vol,m.pos,m.dv; print('eventi nell universo',int((E&U)[m.i0:m.i1].sum()),flush=True)
     b=lambda x=1.5,v=2.,p=.5: E&U&(ecc>=x)&(vol>=v)&(pos>=p); giu=lambda t,z:d.l[t,z]; S=b(); k=dict(stopf=giu)
     su('U1 base',m.lancia(S,**k))

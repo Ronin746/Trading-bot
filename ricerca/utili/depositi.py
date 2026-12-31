@@ -21,7 +21,7 @@ def prove(d,E0,J,no,da='2016-04-01',a='2021-12-31',meta='2019-01'):
     m=u.M(d,E0,no,da,a); R=[]; U=m.U; T,N=d.k.shape; dv=m.dv
     def su(n,x,pres=0.):
         if len(x)<20: R.append(dict(regola=n,n=len(x))); print(n,len(x),flush=True); return
-        y=r.misura(d,x,prestito=pres); q=r.riga(y,n,mezzo=meta); q['anno']={k:[len(v),round(v.R.mean(),2)] for k,v in y.groupby(y.g.str[:4])}; q['sedute']=int(y.g.nunique()); R.append(q); print(json.dumps(q),flush=True)
+        y=r.misura(d,x,prestito=pres); q=r.riga(y,n,mezzo=meta); q['anno']={k:[len(v),round(v.R.mean(),2)] for k,v in y.groupby(y.g.str[:4])}; q['sedute']=int(y.g.nunique()); R.append(q if (q.get('t') or 0)<2.5 else {**q,'serie':u.serie(m,y,int(x.lato.iloc[0]) if 'lato' in x else 1,'copert' in n or 'D' in n[:1])}); print(json.dumps(q),flush=True)
     def due(n,S,**k): p=k.pop('pres',0.); su(n+', coperto',m.lancia(S,coperto=True,**k),p); su(n,m.lancia(S,**k),p) if k.pop('solo',True) else None
     J=buoni(d,J,E0); print('societa con simbolo',len(J)); A=eventi(d,J,'aumento'); P=eventi(d,J,'attivo'); L=eventi(d,J,'ritardo'); F=eventi(d,J,'rifare'); print('aumenti',int((A&U).sum()),'soci attivi',int((P&U).sum()),'ritardi',int((L&U).sum()),'da rifare',int((F&U).sum()))
     c=lambda n,S,**k: su(n+', coperto',m.lancia(S,coperto=True,**{a_:b_ for a_,b_ in k.items() if a_!='pres'}),k.get('pres',0.))
