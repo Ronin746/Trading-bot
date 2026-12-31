@@ -5,7 +5,7 @@ on:
     inputs:
       quale:
         type: choice
-        options: [dodicesima, undicesima, decima, nona, ottava, settima, sesta, quinta, quarta, terza, seconda, prima]
+        options: [tredicesima, dodicesima, undicesima, decima, nona, ottava, settima, sesta, quinta, quarta, terza, seconda, prima]
         default: settima
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-          ALPACA_AL_MINUTO: ${{ (inputs.quale == 'sesta' || inputs.quale == 'undicesima') && '110' || '70' }}
+          ALPACA_AL_MINUTO: ${{ (inputs.quale == 'sesta' || inputs.quale == 'undicesima' || inputs.quale == 'tredicesima') && '110' || '70' }}
           QUALE: ${{ inputs.quale }}
         run: |
           mkdir -p "$RUNNER_TEMP/barre/risultati"; python -W ignore ricerca/giornata/tendenza_usciti.py "$RUNNER_TEMP/barre" "$QUALE"
