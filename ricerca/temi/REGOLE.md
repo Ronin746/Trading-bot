@@ -32,3 +32,6 @@ Scritte il 31/12/2026 prima di vedere i numeri. Dati 2016-21 coi titoli usciti d
 - In giornata, barre da 5 minuti: peggio, tra -0,14 e -0,47 coi primi 3-4 gruppi: gli stop stretti pagano troppi costi.
 Limite: i gruppi vengono da come si muovono i prezzi, non da una classificazione fatta a mano, che per quegli anni non esiste.
 Nessuna apertura del 2022-26.
+
+## Dove finisce chi entra (descrittivo, 31/12/2026)
+`strada.py`, 2017-21 coi titoli usciti, primi 4 gruppi, stop scritto nelle regole, 20 sedute senza obiettivo. Ritorni e supporti (1.010): 29% fuori il primo giorno, 16% vivi dopo 20 sedute, strada media 2,3 volte il rischio e mediana 0,7; arrivano a 1, 2, 3, 5 volte 45, 35, 26, 16 su cento: le frequenze del caso. Rotture al minuto (1.506): 28% il primo giorno. Netto -0,08 in tutti e due.
