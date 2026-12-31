@@ -7,7 +7,7 @@ on:
       passo:
         description: "aperti: agosto 2017 - dicembre 2021. chiusi: fino a oggi, solo dopo che una regola e' passata"
         type: choice
-        options: [aperti, chiusi, insiemi, giro2, giro3, metodi]
+        options: [aperti, chiusi, insiemi, giro2, giro3, metodi, carry, carry_chiusi]
         default: aperti
 
 permissions:
@@ -36,6 +36,7 @@ jobs:
       - run: |
           echo "BARRE=$RUNNER_TEMP/barre" >> "$GITHUB_ENV"; mkdir -p "$RUNNER_TEMP/barre/risultati"
       - name: Scarica
+        if: ${{ !startsWith(inputs.passo, 'carry') }}
         run: python ricerca/crypto/scarica_crypto.py "$BARRE" "$([ "$PASSO" = chiusi ] && echo chiusi || echo aperti)"
       - name: Serie per gli insiemi
         if: inputs.passo == 'insiemi'
@@ -46,6 +47,9 @@ jobs:
       - name: Metodi degli indici e delle azioni
         if: inputs.passo == 'metodi'
         run: python -W ignore ricerca/crypto/prova3.py "$BARRE"
+      - name: Moneta contro future
+        if: startsWith(inputs.passo, 'carry')
+        run: python -W ignore ricerca/crypto/carry.py "$BARRE" "$([ "$PASSO" = carry_chiusi ] && echo chiusi || echo aperti)"
       - name: Prova le regole
         if: inputs.passo == 'aperti'
         run: python -W ignore ricerca/crypto/prova_crypto.py "$BARRE" "$PASSO"
