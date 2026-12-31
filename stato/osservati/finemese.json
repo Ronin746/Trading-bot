@@ -1,11 +1,18 @@
 {
- "capitale": 100000.0,
+ "capitale": 99997.1592651163,
  "massimo": 100000.0,
- "ultima": "2026-12-29",
+ "ultima": "2026-12-30",
  "partito_dopo": "2026-12-29",
- "valori": {},
- "base": {},
+ "valori": {
+  "IEF": 100017.16269765582
+ },
+ "base": {
+  "IEF": 1.0
+ },
  "attesa": null,
  "posizioni": {},
- "ordini": []
+ "ordini": [],
+ "perche": {
+  "IEF": "ultimi tre giorni del mese"
+ }
 }

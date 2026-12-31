@@ -1,2 +1,4 @@
-Conto simulato del bot, chiusura del 2026-12-29: 100,000 $ (+0.00%), SPY +0.00%, dal massimo 0.0%, cassa 100%, configurazione 1.
-- ordini simulati per la prossima apertura: porta a 12500 $ SPY (regime), porta a 12500 $ QQQ (regime), porta a 2213 $ SPY (trend), porta a 3122 $ VNQ (trend), porta a 4253 $ UUP (trend)
+Conto simulato del bot, chiusura del 2026-12-30: 99,706 $ (-0.29%), SPY -0.90%, dal massimo -0.3%, cassa 66%, configurazione 1.
+- regime: SPY -1.0%, QQQ -1.0%
+- trend: UUP +0.0%, VNQ -1.4%, SPY -1.0%
+- ordini simulati per la prossima apertura: porta a 9971 $ SPY (regime), porta a 9971 $ QQQ (regime)

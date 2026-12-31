@@ -1,16 +1,16 @@
 {
- "capitale": 100000.0,
+ "capitale": 99392.99592227387,
  "massimo": 100000.0,
- "ultima": "2026-12-29",
+ "ultima": "2026-12-30",
  "partito_dopo": "2026-12-29",
- "valori": {},
- "base": {},
- "attesa": {
-  "VIXY": -0.3
+ "valori": {
+  "VIXY": -30599.31043586939
  },
+ "base": {
+  "VIXY": 1.01980198899692
+ },
+ "attesa": null,
  "posizioni": {},
  "ordini": [],
- "perche": {
-  "VIXY": "VIX sotto il 90% di quello a 3 mesi"
- }
+ "perche": {}
 }

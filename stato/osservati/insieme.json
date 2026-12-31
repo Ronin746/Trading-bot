@@ -1,7 +1,7 @@
 {
- "capitale": 100000.0,
+ "capitale": 99715.74655581704,
  "massimo": 100000.0,
- "ultima": "2026-12-29",
+ "ultima": "2026-12-30",
  "partito_dopo": "2026-12-29",
  "valori": {},
  "base": {},
@@ -11,8 +11,8 @@
  "quote": {
   "minimi": 0.128,
   "gap": 0.076,
-  "pullback": 0.086,
-  "fondi": 0.211,
+  "pullback": 0.087,
+  "fondi": 0.21,
   "bitcoin": 0.101,
   "trend": 0.101,
   "put": 0.189,

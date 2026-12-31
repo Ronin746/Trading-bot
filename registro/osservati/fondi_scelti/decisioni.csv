@@ -29,3 +29,7 @@ id,decisa_dopo,scritta_utc,simbolo,ordine,livello,stop,perche
 2026-12-29|RNP,2026-12-29,2026-12-30 13:21,RNP,porta a +6.7% del capitale,,,tra i 15 piu' a sconto rispetto al solito
 2026-12-29|RVT,2026-12-29,2026-12-30 13:21,RVT,porta a -6.7% del capitale,,,"tra i 15 piu' cari rispetto al solito, prestito stimato 1.2%"
 2026-12-29|THQ,2026-12-29,2026-12-30 13:21,THQ,porta a -6.7% del capitale,,,"tra i 15 piu' cari rispetto al solito, prestito stimato 2.4%"
+2026-12-30|GDV|esce,2026-12-30,2026-12-31 06:54,GDV,chiude,,,la regola dice di uscire
+2026-12-30|PDT|esce,2026-12-30,2026-12-31 06:54,PDT,chiude,,,la regola dice di uscire
+2026-12-30|CCD,2026-12-30,2026-12-31 06:54,CCD,porta a +6.7% del capitale,,,tra i 15 piu' a sconto rispetto al solito
+2026-12-30|UTF,2026-12-30,2026-12-31 06:54,UTF,porta a -6.7% del capitale,,,"tra i 15 piu' cari rispetto al solito, prestito stimato 1.0%"

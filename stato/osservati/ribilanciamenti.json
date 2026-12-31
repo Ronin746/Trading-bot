@@ -1,11 +1,21 @@
 {
- "capitale": 100000.0,
+ "capitale": 99997.23442894733,
  "massimo": 100000.0,
- "ultima": "2026-12-29",
+ "ultima": "2026-12-30",
  "partito_dopo": "2026-12-29",
- "valori": {},
- "base": {},
+ "valori": {
+  "IEF": 49820.67177123762,
+  "SPY": -49820.67177123762
+ },
+ "base": {
+  "IEF": 1.0,
+  "SPY": 1.0
+ },
  "attesa": null,
  "posizioni": {},
- "ordini": []
+ "ordini": [],
+ "perche": {
+  "SPY": "peso azionario di un 60/40 lontano dal 60%, e fine mese",
+  "IEF": "peso azionario di un 60/40 lontano dal 60%, e fine mese"
+ }
 }

@@ -1,60 +1,107 @@
 {
- "capitale": 100000.0,
- "cassa": 100000.0,
- "posizioni": {},
+ "capitale": 99731.73038761105,
+ "cassa": 21494.139389352138,
+ "posizioni": {
+  "regime|SPY": {
+   "parte": "regime",
+   "simbolo": "SPY",
+   "q": 16.974009790721567,
+   "pm": 736.6409089050293,
+   "data": "2026-12-30",
+   "sedute": 1,
+   "ultimo": 729.6099853515625,
+   "max": 736.4199829101562,
+   "stop": 0.0,
+   "esci": null,
+   "senza": 0
+  },
+  "regime|QQQ": {
+   "parte": "regime",
+   "simbolo": "QQQ",
+   "q": 18.481009048655768,
+   "pm": 676.5729061157226,
+   "data": "2026-12-30",
+   "sedute": 1,
+   "ultimo": 669.6300048828125,
+   "max": 676.3699951171875,
+   "stop": 0.0,
+   "esci": null,
+   "senza": 0
+  },
+  "trend|SPY": {
+   "parte": "trend",
+   "simbolo": "SPY",
+   "q": 3.004802499564916,
+   "pm": 736.6409089050293,
+   "data": "2026-12-30",
+   "sedute": 1,
+   "ultimo": 729.6099853515625,
+   "max": 736.4199829101562,
+   "stop": 0.0,
+   "esci": null,
+   "senza": 0
+  },
+  "trend|VNQ": {
+   "parte": "trend",
+   "simbolo": "VNQ",
+   "q": 32.0449708100586,
+   "pm": 97.46923444213867,
+   "data": "2026-12-30",
+   "sedute": 1,
+   "ultimo": 96.0999984741211,
+   "max": 97.44000244140625,
+   "stop": 0.0,
+   "esci": null,
+   "senza": 0
+  },
+  "trend|UUP": {
+   "parte": "trend",
+   "simbolo": "UUP",
+   "q": 142.0511894206158,
+   "pm": 29.948982534217834,
+   "data": "2026-12-30",
+   "sedute": 1,
+   "ultimo": 29.959999084472656,
+   "max": 29.959999084472656,
+   "stop": 0.0,
+   "esci": null,
+   "senza": 0
+  },
+  "cassa|IEF": {
+   "parte": "cassa",
+   "simbolo": "IEF",
+   "q": 485.42120919985126,
+   "pm": 90.487137084198,
+   "data": "2026-12-30",
+   "sedute": 1,
+   "ultimo": 90.54000091552734,
+   "max": 90.54000091552734,
+   "stop": 0.0,
+   "esci": null,
+   "senza": 0
+  }
+ },
  "ordini": [
   {
    "parte": "regime",
    "simbolo": "SPY",
    "tipo": "porta",
-   "motivo": "regime: investito 62%",
-   "decisa": "2026-12-29",
-   "usd": 12500.0
+   "motivo": "regime: investito 50%",
+   "decisa": "2026-12-30",
+   "usd": 9973.173038761106
   },
   {
    "parte": "regime",
    "simbolo": "QQQ",
    "tipo": "porta",
-   "motivo": "regime: investito 62%",
-   "decisa": "2026-12-29",
-   "usd": 12500.0
-  },
-  {
-   "parte": "trend",
-   "simbolo": "SPY",
-   "tipo": "porta",
-   "motivo": "trend: sopra le medie, peso inverso alla volatilita'",
-   "decisa": "2026-12-29",
-   "usd": 2212.79660537799
-  },
-  {
-   "parte": "trend",
-   "simbolo": "VNQ",
-   "tipo": "porta",
-   "motivo": "trend: sopra le medie, peso inverso alla volatilita'",
-   "decisa": "2026-12-29",
-   "usd": 3122.4620339669023
-  },
-  {
-   "parte": "trend",
-   "simbolo": "UUP",
-   "tipo": "porta",
-   "motivo": "trend: sopra le medie, peso inverso alla volatilita'",
-   "decisa": "2026-12-29",
-   "usd": 4253.012687116757
-  },
-  {
-   "parte": "cassa",
-   "simbolo": "IEF",
-   "tipo": "porta",
-   "motivo": "cassa ferma in Treasury, curva in salita",
-   "decisa": "2026-12-29",
-   "usd": 43911.20213980215
+   "motivo": "regime: investito 50%",
+   "decisa": "2026-12-30",
+   "usd": 9973.173038761106
   }
  ],
- "ultima": "2026-12-29",
+ "ultima": "2026-12-30",
  "capitale_iniziale": 100000.0,
- "spy": 100000.0,
+ "spy": 99095.4359130462,
  "massimo": 100000.0,
  "versione": "osservata_261229_2209",
  "avviato": true

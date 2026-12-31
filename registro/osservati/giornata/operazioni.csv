@@ -1,1 +1,5 @@
 id,seduta,simbolo,azione,prezzo,usd,costo,motivo,risultato_pct
+2026-12-30|ABT|APRE CORTO,2026-12-30,ABT,APRE CORTO,113.075,-10000.0,10.0,"gap +3.3%, 1.7 volte l'escursione media",
+2026-12-30|ABT|CHIUDE CORTO,2026-12-30,ABT,CHIUDE CORTO,111.44,10144.59,10.0,fine giornata,1.45
+2026-12-30|HDB|APRE,2026-12-30,HDB,APRE,27.32,10000.0,10.0,"gap -1.6%, 1.1 volte l'escursione media",
+2026-12-30|HDB|CHIUDE,2026-12-30,HDB,CHIUDE,27.285,-9987.19,10.0,fine giornata,-0.13

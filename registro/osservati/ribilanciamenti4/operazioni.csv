@@ -1,1 +1,6 @@
 id,seduta,simbolo,azione,prezzo,usd,costo,motivo,risultato_pct
+2026-12-30|EFA|APRE CORTO,2026-12-30,EFA,APRE CORTO,99.51,-11065.45,2.21,"pesi azionari dei fondi misti lontani dal 60%, e fine mese",
+2026-12-30|IEF|APRE,2026-12-30,IEF,APRE,90.54,23520.62,4.7,"pesi azionari dei fondi misti lontani dal 60%, e fine mese",
+2026-12-30|LQD|APRE,2026-12-30,LQD,APRE,102.67,12741.05,2.55,"pesi azionari dei fondi misti lontani dal 60%, e fine mese",
+2026-12-30|SPY|APRE CORTO,2026-12-30,SPY,APRE CORTO,729.61,-35571.94,7.11,"pesi azionari dei fondi misti lontani dal 60%, e fine mese",
+2026-12-30|TLT|APRE,2026-12-30,TLT,APRE,79.17,10375.73,2.08,"pesi azionari dei fondi misti lontani dal 60%, e fine mese",

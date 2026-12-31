@@ -1,31 +1,135 @@
 {
- "capitale": 100000.0,
+ "capitale": 99813.1276857526,
  "massimo": 100000.0,
- "ultima": "2026-12-29",
+ "ultima": "2026-12-30",
  "partito_dopo": "2026-12-29",
- "valori": {},
- "base": {},
+ "valori": {
+  "BME": -8501.458829300745,
+  "BST": -8501.458829300745,
+  "CII": 8501.458829300745,
+  "EOI": 8501.458829300745,
+  "ETJ": -8501.458829300745,
+  "ETY": 8501.458829300745,
+  "FOF": -8501.458829300745,
+  "GDV": -8501.458829300745,
+  "GGN": 8501.458829300745,
+  "GLO": 8501.458829300745,
+  "IGD": -8501.458829300745,
+  "RCS": 8501.458829300745
+ },
+ "base": {
+  "BME": 1.0,
+  "BST": 1.0,
+  "CII": 1.0,
+  "EOI": 1.0,
+  "ETJ": 1.0,
+  "ETY": 1.0,
+  "FOF": 1.0,
+  "GDV": 1.0,
+  "GGN": 1.0,
+  "GLO": 1.0,
+  "IGD": 1.0,
+  "RCS": 1.0
+ },
  "attesa": null,
  "posizioni": {},
  "ordini": [],
- "fondi": {},
+ "fondi": {
+  "RCS": {
+   "segno": 1,
+   "entrata": "2026-12-30",
+   "prezzo": 4.5,
+   "prestito": 0.0
+  },
+  "CII": {
+   "segno": 1,
+   "entrata": "2026-12-30",
+   "prezzo": 19.69,
+   "prestito": 0.0
+  },
+  "GLO": {
+   "segno": 1,
+   "entrata": "2026-12-30",
+   "prezzo": 5.04,
+   "prestito": 0.0
+  },
+  "EOI": {
+   "segno": 1,
+   "entrata": "2026-12-30",
+   "prezzo": 17.81,
+   "prestito": 0.0
+  },
+  "ETY": {
+   "segno": 1,
+   "entrata": "2026-12-30",
+   "prezzo": 12.92,
+   "prestito": 0.0
+  },
+  "GGN": {
+   "segno": 1,
+   "entrata": "2026-12-30",
+   "prezzo": 4.67,
+   "prestito": 0.0
+  },
+  "FOF": {
+   "segno": -1,
+   "entrata": "2026-12-30",
+   "prezzo": 12.54,
+   "prestito": 0.0
+  },
+  "BST": {
+   "segno": -1,
+   "entrata": "2026-12-30",
+   "prezzo": 44.29,
+   "prestito": 0.0
+  },
+  "GDV": {
+   "segno": -1,
+   "entrata": "2026-12-30",
+   "prezzo": 28.04,
+   "prestito": 0.0
+  },
+  "IGD": {
+   "segno": -1,
+   "entrata": "2026-12-30",
+   "prezzo": 6.18,
+   "prestito": 0.0
+  },
+  "BME": {
+   "segno": -1,
+   "entrata": "2026-12-30",
+   "prezzo": 45.18,
+   "prestito": 0.0
+  },
+  "ETJ": {
+   "segno": -1,
+   "entrata": "2026-12-30",
+   "prezzo": 7.74,
+   "prestito": 0.0
+  }
+ },
  "fermi": {},
  "fatti": [],
  "ordini_fondi": {
   "entra": {
-   "RCS": 1,
-   "CII": 1,
-   "GLO": 1,
-   "EOI": 1,
-   "ETY": 1,
-   "GGN": 1,
-   "FOF": -1,
-   "BST": -1,
-   "GDV": -1,
-   "IGD": -1,
-   "BME": -1,
-   "ETJ": -1
+   "EVT": -1
   },
-  "esce": {}
+  "esce": {
+   "GDV": "sconto tornato vicino al normale"
+  }
+ },
+ "perche": {
+  "RCS": "vedi libro.csv",
+  "CII": "vedi libro.csv",
+  "GLO": "vedi libro.csv",
+  "EOI": "vedi libro.csv",
+  "ETY": "vedi libro.csv",
+  "GGN": "vedi libro.csv",
+  "FOF": "vedi libro.csv",
+  "BST": "vedi libro.csv",
+  "GDV": "vedi libro.csv",
+  "IGD": "vedi libro.csv",
+  "BME": "vedi libro.csv",
+  "ETJ": "vedi libro.csv"
  }
 }

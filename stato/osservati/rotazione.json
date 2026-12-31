@@ -1,26 +1,26 @@
 {
- "capitale": 100000.0,
+ "capitale": 99183.65476896975,
  "massimo": 100000.0,
- "ultima": "2026-12-29",
+ "ultima": "2026-12-30",
  "partito_dopo": "2026-12-29",
- "valori": {},
- "base": {},
- "attesa": {
-  "VNQ": 0.15,
-  "XLF": 0.15,
-  "XLE": 0.15,
-  "XLV": 0.2,
-  "XLP": 0.2,
-  "XLU": 0.1
+ "valori": {
+  "VNQ": 14796.257607460191,
+  "XLE": 14978.67299047454,
+  "XLF": 14876.434367235139,
+  "XLP": 19798.925220928126,
+  "XLU": 9884.482100452655,
+  "XLV": 19895.532499817713
  },
+ "base": {
+  "VNQ": 0.9862479070842497,
+  "XLE": 0.998406845816647,
+  "XLF": 0.9915921071936726,
+  "XLP": 0.9897763887173421,
+  "XLU": 0.9882785947780466,
+  "XLV": 0.9946059237833198
+ },
+ "attesa": null,
  "posizioni": {},
  "ordini": [],
- "perche": {
-  "VNQ": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200",
-  "XLF": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200",
-  "XLE": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200",
-  "XLV": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200",
-  "XLP": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200",
-  "XLU": "tra i 5 migliori su forza, volatilita' e correlazione, sopra la media a 200"
- }
+ "perche": {}
 }

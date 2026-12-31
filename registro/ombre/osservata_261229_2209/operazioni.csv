@@ -1,1 +1,7 @@
 id,decisa,eseguita,parte,azione,simbolo,quantita,prezzo_apertura,prezzo,costo_usd,valore_usd,motivo,ingresso,giorni,risultato_usd,risultato_pct,cassa_dopo,versione
+2026-12-30|regime|SPY|APRE,2026-12-29,2026-12-30,regime,APRE,SPY,16.974,736.42,736.6409,3.75,12503.75,regime: investito 62%,,,,,87513.41,osservata_261229_2209
+2026-12-30|regime|QQQ|APRE,2026-12-29,2026-12-30,regime,APRE,QQQ,18.481,676.37,676.5729,3.75,12503.75,regime: investito 62%,,,,,75009.66,osservata_261229_2209
+2026-12-30|trend|SPY|APRE,2026-12-29,2026-12-30,trend,APRE,SPY,3.0048,736.42,736.6409,0.66,2213.46,"trend: sopra le medie, peso inverso alla volatilita'",,,,,72796.2,osservata_261229_2209
+2026-12-30|trend|VNQ|APRE,2026-12-29,2026-12-30,trend,APRE,VNQ,32.045,97.44,97.4692,0.94,3123.4,"trend: sopra le medie, peso inverso alla volatilita'",,,,,69672.8,osservata_261229_2209
+2026-12-30|trend|UUP|APRE,2026-12-29,2026-12-30,trend,APRE,UUP,142.0512,29.94,29.949,1.28,4254.29,"trend: sopra le medie, peso inverso alla volatilita'",,,,,65418.51,osservata_261229_2209
+2026-12-30|cassa|IEF|APRE,2026-12-29,2026-12-30,cassa,APRE,IEF,485.4212,90.46,90.4871,13.17,43924.38,"cassa ferma in Treasury, curva in salita",,,,,21494.14,osservata_261229_2209

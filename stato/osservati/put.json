@@ -1,16 +1,16 @@
 {
- "capitale": 100000.0,
+ "capitale": 99593.77811418218,
  "massimo": 100000.0,
- "ultima": "2026-12-29",
+ "ultima": "2026-12-30",
  "partito_dopo": "2026-12-29",
- "valori": {},
- "base": {},
- "attesa": {
-  "WTPI": 1.0
+ "valori": {
+  "WTPI": 99693.79527687983
  },
+ "base": {
+  "WTPI": 0.9967668806827333
+ },
+ "attesa": {},
  "posizioni": {},
  "ordini": [],
- "perche": {
-  "WTPI": "SPY sopra la media a 200 giorni"
- }
+ "perche": {}
 }
