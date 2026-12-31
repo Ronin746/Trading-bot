@@ -13,3 +13,8 @@
 Righe: K1 2 monete insieme, K1b, K2, K3 (4), 10 cambi, 2 controlli.
 
 **Nota dopo il primo giro (31 dicembre):** il finanziamento dei perpetui in moneta e' in archivio solo da luglio 2022, quindi K1b sul 2020-22 non si puo' provare. I cambi uno alla volta e i controlli si fanno su K1. Nessuna soglia e' stata toccata.
+
+## Esito 2020-22
+- **K1:** 10 operazioni, tutte in guadagno, +11,9% l'anno oltre il tasso, calo 1,1%, t dei mesi 4,0; 2020 +11,9, 2021 +21,4, 2022 zero. Tutte le versioni fanno lo stesso; a giorni a caso +5,1%. Il guadagno viene dagli anni di euforia.
+- **Rischi:** giorno peggiore tra moneta e perpetuo -1,1% (Bitcoin) e -1,7% (Ether); finanziamento negativo nel 13-14% dei giorni; margine da aggiungere 6 e 15 volte. Il rialzo del 237% in 24 ore su Ether e' un prezzo isolato del perpetuo: chi avesse avuto lo stop sul prezzo dell'ultimo scambio sarebbe stato chiuso.
+- **K2, future con scadenza:** 18 operazioni, +4,7%, t dei mesi 2,1, peggiore -4,1%. **K3, ETP contro CME:** 20 operazioni, +0,4% l'una, +1,8% l'anno oltre il tasso: e' la sola che un broker italiano permette di certo, e rende poco.

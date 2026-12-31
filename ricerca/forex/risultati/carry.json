@@ -1,0 +1,573 @@
+{
+ "fonte": "Yahoo; solo statistiche",
+ "risultati": {
+  "2004-20": [
+   {
+    "regola": "V1 base",
+    "n": 116,
+    "vinte": 51,
+    "bp": 52,
+    "R": 0.153,
+    "meta": [
+     0.414,
+     0.021
+    ],
+    "peggiore": -564,
+    "sedute": 22.4,
+    "t": 1.12,
+    "anno": 0.95,
+    "calo": -9.6,
+    "sharpe": 0.25,
+    "t_mesi": 1.01,
+    "somma": 17.7,
+    "dieci": 32.6,
+    "paura": 29
+   },
+   {
+    "regola": "tre contro tre",
+    "n": 342,
+    "vinte": 48,
+    "bp": 29,
+    "R": 0.104,
+    "meta": [
+     0.396,
+     -0.03
+    ],
+    "peggiore": -564,
+    "sedute": 22.0,
+    "t": 1.26,
+    "anno": 0.65,
+    "calo": -9.4,
+    "sharpe": 0.24,
+    "t_mesi": 0.97,
+    "somma": 35.7,
+    "dieci": 48.1,
+    "paura": 27
+   },
+   {
+    "regola": "solo contro il dollaro",
+    "n": 120,
+    "vinte": 44,
+    "bp": 21,
+    "R": 0.002,
+    "meta": [
+     0.21,
+     -0.123
+    ],
+    "peggiore": -489,
+    "sedute": 20.3,
+    "t": 0.01,
+    "anno": -0.11,
+    "calo": -19.4,
+    "sharpe": -0.01,
+    "t_mesi": -0.04,
+    "somma": 0.2,
+    "dieci": 32.4,
+    "paura": 27
+   },
+   {
+    "regola": "senza VIX",
+    "n": 156,
+    "vinte": 44,
+    "bp": -24,
+    "R": -0.06,
+    "meta": [
+     0.026,
+     -0.118
+    ],
+    "peggiore": -1694,
+    "sedute": 23.9,
+    "t": -0.47,
+    "anno": -0.74,
+    "calo": -26.0,
+    "sharpe": -0.1,
+    "t_mesi": -0.42,
+    "somma": -9.4,
+    "dieci": 33.5,
+    "paura": 0
+   },
+   {
+    "regola": "esce a VIX 30",
+    "n": 116,
+    "vinte": 50,
+    "bp": 51,
+    "R": 0.136,
+    "meta": [
+     0.423,
+     -0.01
+    ],
+    "peggiore": -662,
+    "sedute": 22.7,
+    "t": 0.98,
+    "anno": 0.82,
+    "calo": -9.6,
+    "sharpe": 0.22,
+    "t_mesi": 0.88,
+    "somma": 15.7,
+    "dieci": 32.6,
+    "paura": 27
+   },
+   {
+    "regola": "20 sedute",
+    "n": 176,
+    "vinte": 55,
+    "bp": 37,
+    "R": 0.144,
+    "meta": [
+     0.213,
+     0.1
+    ],
+    "peggiore": -564,
+    "sedute": 14.0,
+    "t": 1.52,
+    "anno": 1.45,
+    "calo": -10.5,
+    "sharpe": 0.36,
+    "t_mesi": 1.45,
+    "somma": 25.3,
+    "dieci": 27.8,
+    "paura": 16
+   },
+   {
+    "regola": "120 sedute",
+    "n": 105,
+    "vinte": 50,
+    "bp": 65,
+    "R": 0.154,
+    "meta": [
+     0.252,
+     0.109
+    ],
+    "peggiore": -564,
+    "sedute": 25.2,
+    "t": 1.08,
+    "anno": 0.84,
+    "calo": -9.5,
+    "sharpe": 0.22,
+    "t_mesi": 0.92,
+    "somma": 16.1,
+    "dieci": 32.0,
+    "paura": 34
+   },
+   {
+    "regola": "differenza 1%",
+    "n": 116,
+    "vinte": 51,
+    "bp": 52,
+    "R": 0.153,
+    "meta": [
+     0.414,
+     0.021
+    ],
+    "peggiore": -564,
+    "sedute": 22.4,
+    "t": 1.12,
+    "anno": 0.95,
+    "calo": -9.6,
+    "sharpe": 0.25,
+    "t_mesi": 1.01,
+    "somma": 17.7,
+    "dieci": 32.6,
+    "paura": 29
+   },
+   {
+    "regola": "differenza 5%",
+    "n": 112,
+    "vinte": 47,
+    "bp": 32,
+    "R": 0.072,
+    "meta": [
+     0.42,
+     -0.106
+    ],
+    "peggiore": -564,
+    "sedute": 22.4,
+    "t": 0.53,
+    "anno": 0.36,
+    "calo": -13.7,
+    "sharpe": 0.11,
+    "t_mesi": 0.46,
+    "somma": 8.1,
+    "dieci": 31.9,
+    "paura": 29
+   },
+   {
+    "regola": "sette principali",
+    "n": 135,
+    "vinte": 42,
+    "bp": 25,
+    "R": 0.105,
+    "meta": [
+     0.431,
+     -0.023
+    ],
+    "peggiore": -460,
+    "sedute": 17.8,
+    "t": 0.79,
+    "anno": 0.95,
+    "calo": -12.4,
+    "sharpe": 0.25,
+    "t_mesi": 1.06,
+    "somma": 14.2,
+    "dieci": 39.3,
+    "paura": 23
+   },
+   {
+    "regola": "sopra la media a 50",
+    "n": 68,
+    "vinte": 47,
+    "bp": 27,
+    "R": 0.176,
+    "meta": [
+     0.536,
+     -0.034
+    ],
+    "peggiore": -530,
+    "sedute": 24.2,
+    "t": 0.95,
+    "anno": 0.62,
+    "calo": -9.4,
+    "sharpe": 0.2,
+    "t_mesi": 0.91,
+    "somma": 12.0,
+    "dieci": 28.0,
+    "paura": 29
+   },
+   {
+    "regola": "broker al dettaglio",
+    "n": 121,
+    "vinte": 50,
+    "bp": 22,
+    "R": 0.05,
+    "meta": [
+     0.317,
+     -0.082
+    ],
+    "peggiore": -578,
+    "sedute": 21.6,
+    "t": 0.4,
+    "anno": 0.22,
+    "calo": -11.3,
+    "sharpe": 0.07,
+    "t_mesi": 0.31,
+    "somma": 6.1,
+    "dieci": 30.7,
+    "paura": 29
+   },
+   {
+    "regola": "costi doppi",
+    "n": 116,
+    "vinte": 51,
+    "bp": 39,
+    "R": 0.1,
+    "meta": [
+     0.364,
+     -0.034
+    ],
+    "peggiore": -578,
+    "sedute": 22.4,
+    "t": 0.73,
+    "anno": 0.57,
+    "calo": -10.4,
+    "sharpe": 0.16,
+    "t_mesi": 0.63,
+    "somma": 11.6,
+    "dieci": 32.1,
+    "paura": 29
+   },
+   {
+    "regola": "a caso, media di 12",
+    "n": 102.25,
+    "bp": -2.92,
+    "R": 0.02,
+    "t": -0.01,
+    "anno": -0.04,
+    "sharpe": 0.01
+   }
+  ],
+  "2021-26": [
+   {
+    "regola": "V1 base",
+    "n": 50,
+    "vinte": 40,
+    "bp": -11,
+    "R": 0.157,
+    "meta": [
+     -0.157,
+     0.425
+    ],
+    "peggiore": -644,
+    "sedute": 19.5,
+    "t": 0.63,
+    "anno": 0.89,
+    "calo": -13.2,
+    "sharpe": 0.14,
+    "t_mesi": 0.59,
+    "somma": 7.9,
+    "dieci": 29.2,
+    "paura": 22
+   },
+   {
+    "regola": "tre contro tre",
+    "n": 138,
+    "vinte": 46,
+    "bp": 14,
+    "R": 0.095,
+    "meta": [
+     0.017,
+     0.154
+    ],
+    "peggiore": -644,
+    "sedute": 19.3,
+    "t": 0.73,
+    "anno": 0.59,
+    "calo": -6.0,
+    "sharpe": 0.15,
+    "t_mesi": 0.54,
+    "somma": 13.1,
+    "dieci": 37.7,
+    "paura": 27
+   },
+   {
+    "regola": "solo contro il dollaro",
+    "n": 43,
+    "vinte": 40,
+    "bp": -61,
+    "R": -0.193,
+    "meta": [
+     -0.081,
+     -0.321
+    ],
+    "peggiore": -431,
+    "sedute": 16.5,
+    "t": -0.8,
+    "anno": -1.61,
+    "calo": -11.1,
+    "sharpe": -0.18,
+    "t_mesi": -0.84,
+    "somma": -8.3,
+    "dieci": 18.7,
+    "paura": 21
+   },
+   {
+    "regola": "senza VIX",
+    "n": 51,
+    "vinte": 49,
+    "bp": 62,
+    "R": 0.274,
+    "meta": [
+     0.076,
+     0.534
+    ],
+    "peggiore": -611,
+    "sedute": 26.6,
+    "t": 1.09,
+    "anno": 2.38,
+    "calo": -11.3,
+    "sharpe": 0.43,
+    "t_mesi": 1.21,
+    "somma": 14.0,
+    "dieci": 29.9,
+    "paura": 0
+   },
+   {
+    "regola": "esce a VIX 30",
+    "n": 49,
+    "vinte": 39,
+    "bp": -15,
+    "R": 0.149,
+    "meta": [
+     -0.237,
+     0.491
+    ],
+    "peggiore": -644,
+    "sedute": 20.3,
+    "t": 0.59,
+    "anno": 0.79,
+    "calo": -12.4,
+    "sharpe": 0.13,
+    "t_mesi": 0.55,
+    "somma": 7.3,
+    "dieci": 29.2,
+    "paura": 16
+   },
+   {
+    "regola": "20 sedute",
+    "n": 67,
+    "vinte": 51,
+    "bp": -13,
+    "R": -0.014,
+    "meta": [
+     -0.108,
+     0.05
+    ],
+    "peggiore": -644,
+    "sedute": 13.5,
+    "t": -0.09,
+    "anno": -0.55,
+    "calo": -13.1,
+    "sharpe": -0.02,
+    "t_mesi": -0.09,
+    "somma": -0.9,
+    "dieci": 19.2,
+    "paura": 16
+   },
+   {
+    "regola": "120 sedute",
+    "n": 44,
+    "vinte": 39,
+    "bp": -9,
+    "R": 0.032,
+    "meta": [
+     -0.004,
+     0.067
+    ],
+    "peggiore": -644,
+    "sedute": 22.6,
+    "t": 0.13,
+    "anno": -0.18,
+    "calo": -13.2,
+    "sharpe": 0.02,
+    "t_mesi": 0.11,
+    "somma": 1.4,
+    "dieci": 24.4,
+    "paura": 30
+   },
+   {
+    "regola": "differenza 1%",
+    "n": 51,
+    "vinte": 41,
+    "bp": -9,
+    "R": 0.162,
+    "meta": [
+     -0.134,
+     0.425
+    ],
+    "peggiore": -644,
+    "sedute": 19.2,
+    "t": 0.66,
+    "anno": 0.95,
+    "calo": -13.2,
+    "sharpe": 0.15,
+    "t_mesi": 0.62,
+    "somma": 8.2,
+    "dieci": 29.2,
+    "paura": 24
+   },
+   {
+    "regola": "differenza 5%",
+    "n": 50,
+    "vinte": 40,
+    "bp": -23,
+    "R": 0.056,
+    "meta": [
+     -0.157,
+     0.236
+    ],
+    "peggiore": -644,
+    "sedute": 19.0,
+    "t": 0.23,
+    "anno": 0.05,
+    "calo": -13.2,
+    "sharpe": 0.05,
+    "t_mesi": 0.2,
+    "somma": 2.8,
+    "dieci": 26.7,
+    "paura": 26
+   },
+   {
+    "regola": "sette principali",
+    "n": 46,
+    "vinte": 52,
+    "bp": 35,
+    "R": 0.215,
+    "meta": [
+     0.403,
+     0.083
+    ],
+    "peggiore": -208,
+    "sedute": 18.0,
+    "t": 1.11,
+    "anno": 1.6,
+    "calo": -8.5,
+    "sharpe": 0.44,
+    "t_mesi": 1.15,
+    "somma": 9.9,
+    "dieci": 20.9,
+    "paura": 26
+   },
+   {
+    "regola": "sopra la media a 50",
+    "n": 29,
+    "vinte": 55,
+    "bp": 18,
+    "R": 0.529,
+    "meta": [
+     0.468,
+     0.578
+    ],
+    "peggiore": -1715,
+    "sedute": 23.1,
+    "t": 1.44,
+    "anno": 2.51,
+    "calo": -7.6,
+    "sharpe": 0.64,
+    "t_mesi": 1.65,
+    "somma": 15.3,
+    "dieci": 26.6,
+    "paura": 28
+   },
+   {
+    "regola": "broker al dettaglio",
+    "n": 50,
+    "vinte": 40,
+    "bp": -27,
+    "R": 0.06,
+    "meta": [
+     -0.212,
+     0.291
+    ],
+    "peggiore": -652,
+    "sedute": 19.4,
+    "t": 0.26,
+    "anno": 0.06,
+    "calo": -13.4,
+    "sharpe": 0.05,
+    "t_mesi": 0.22,
+    "somma": 3.0,
+    "dieci": 26.0,
+    "paura": 22
+   },
+   {
+    "regola": "costi doppi",
+    "n": 50,
+    "vinte": 40,
+    "bp": -25,
+    "R": 0.088,
+    "meta": [
+     -0.223,
+     0.352
+    ],
+    "peggiore": -658,
+    "sedute": 19.5,
+    "t": 0.36,
+    "anno": 0.3,
+    "calo": -13.4,
+    "sharpe": 0.08,
+    "t_mesi": 0.32,
+    "somma": 4.4,
+    "dieci": 28.2,
+    "paura": 22
+   },
+   {
+    "regola": "a caso, media di 12",
+    "n": 44.33,
+    "bp": -30.75,
+    "R": -0.19,
+    "t": -1.1,
+    "anno": -1.7,
+    "sharpe": -0.33
+   }
+  ]
+ }
+}

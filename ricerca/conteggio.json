@@ -353,6 +353,18 @@
    "giro": "50",
    "varianti": 13,
    "cosa": "colpi insieme al trend su 20 mercati, a pari rischio"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "51",
+   "varianti": 18,
+   "cosa": "moneta contro future venduto: perpetui, future con scadenza, ETP contro CME, 2020-22"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "52",
+   "varianti": 28,
+   "cosa": "differenza di tassi tra valute, due stime dei tassi, 2004-20"
   }
  ]
 }
