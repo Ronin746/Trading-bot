@@ -39,7 +39,7 @@ def prove(m0='2019-12',m1='2022-12',per=('2020-01-15','2022-12-31'),taglio='2021
         u=lambda s:s.groupby((s.index+pd.Timedelta(hours=1)).ceil('D')).last().reindex(cal).ffill(); S,F=u(d['sp'].k),u(p.k); ff=f.groupby(f.index.ceil('D')).sum().reindex(cal).fillna(0)
         fr=F/F.shift(1)-1; sr=S/S.shift(1)-1; pnl=(ff*1.0-fr+sr) if tipo=='um' else ((1+sr)/(1+fr)-1+ff); an=ff.rolling(finestra).mean()*365; base=(F/S-1)
         hh=p.h.rolling(24).max()/p.k.shift(24)-1; return an.to_numpy(),pnl.to_numpy(),cal,base,hh,ff
-    def k1(n,tipo='cm',monete=('BTC','ETH'),entra=.15,esce=.05,fin=7,stop=.03,mult=1.,sempre=False,caso=None):
+    def k1(n,tipo='um',monete=('BTC','ETH'),entra=.15,esce=.05,fin=7,stop=.03,mult=1.,sempre=False,caso=None):
         P=[]
         for a in monete:
             an,pnl,cal,base,hh,ff=pezzi(a,tipo,fin); s=an.copy()
@@ -50,9 +50,9 @@ def prove(m0='2019-12',m1='2022-12',per=('2020-01-15','2022-12-31'),taglio='2021
         P2=[]; c0=max(p[4][0] for p in P); c1=min(p[4][-1] for p in P); z=pd.date_range(c0,c1,freq='D')
         for w,c,op,pnl,cal in P: i=cal.get_loc(c0); k=i+len(z); P2.append((w[i:k],c[i:k],[(a-i,b-i,g,v) for a,b,g,v in op if a>=i and b<k],pnl[i:k],z))
         return conto(n,P2,irx,1.5 if tipo=='um' else 1.,taglio,per)
-    su(k1('K1 perpetuo in dollari','um')); su(k1('K1b perpetuo in moneta'))
-    for n,k in {'soglie 10/0':dict(entra=.10,esce=0.),'soglie 20/10':dict(entra=.20,esce=.10),'soglie 30/10':dict(entra=.30,esce=.10),'media 1 giorno':dict(fin=1),'media 3 giorni':dict(fin=3),'media 30 giorni':dict(fin=30),'solo Bitcoin':dict(monete=('BTC',)),'solo Ether':dict(monete=('ETH',)),'senza stop':dict(stop=None),'costi doppi':dict(mult=2.),'sempre dentro':dict(sempre=True)}.items(): su(k1('K1b '+n,**k))
-    z=[k1('caso',caso=i) for i in range(20)]; z=[q for q in z if q.get('n')]; su(dict(regola='K1b giorni a caso, media di 20',extra_anno=round(float(np.mean([q['extra_anno'] for q in z])),2),sharpe=round(float(np.mean([q['sharpe'] for q in z])),2)))
+    su(k1('K1 perpetuo in dollari','um')); su(k1('K1b perpetuo in moneta (finanziamento in archivio solo da luglio 2022)','cm'))
+    for n,k in {'soglie 10/0':dict(entra=.10,esce=0.),'soglie 20/10':dict(entra=.20,esce=.10),'soglie 30/10':dict(entra=.30,esce=.10),'media 1 giorno':dict(fin=1),'media 3 giorni':dict(fin=3),'media 30 giorni':dict(fin=30),'solo Bitcoin':dict(monete=('BTC',)),'solo Ether':dict(monete=('ETH',)),'senza stop':dict(stop=None),'costi doppi':dict(mult=2.),'sempre dentro':dict(sempre=True)}.items(): su(k1('K1 '+n,**k))
+    z=[k1('caso',caso=i) for i in range(20)]; z=[q for q in z if q.get('n')]; su(dict(regola='K1 giorni a caso, media di 20',extra_anno=round(float(np.mean([q['extra_anno'] for q in z])),2),sharpe=round(float(np.mean([q['sharpe'] for q in z])),2)))
     for a in('BTC','ETH'):
         an,pnl,cal,base,hh,ff=pezzi(a,'um'); w,_,_=tratti(an,.15,.05,.03,pnl,0); q=pd.Series(w,cal); den=q.reindex(hh.index,method='ffill')>0; F_=D[a]['um'].k; F_=F_.groupby((F_.index+pd.Timedelta(hours=1)).ceil('D')).last().reindex(cal).ffill().to_numpy(); rif=None; agg=0
         for t in range(1,len(cal)):

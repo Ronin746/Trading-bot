@@ -11,3 +11,5 @@
 **Da dire comunque:** la peggior perdita in un giorno tra spot e future, il rialzo peggiore in 24 ore durante un'operazione (margine), quante volte si e' dovuto aggiungere margine, i giorni di finanziamento negativo.
 **Porta:** la solita (t 3,6 sui rendimenti giornalieri oltre il tasso, due meta' positive, costi doppi, meglio del caso, positiva senza le 10 migliori), ma le 200 operazioni qui non si possono fare: si scrive quante sono.
 Righe: K1 2 monete insieme, K1b, K2, K3 (4), 10 cambi, 2 controlli.
+
+**Nota dopo il primo giro (31 dicembre):** il finanziamento dei perpetui in moneta e' in archivio solo da luglio 2022, quindi K1b sul 2020-22 non si puo' provare. I cambi uno alla volta e i controlli si fanno su K1. Nessuna soglia e' stata toccata.
