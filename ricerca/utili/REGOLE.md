@@ -103,3 +103,11 @@ Una cosa alla volta su N1 e N2, coperte: soglia 2 e 3,5; tenuta 3, 10, 20; solo 
 **Confronti, non sceglibili:** gli stessi movimenti con un deposito, stessa direzione di N1 e N2; a caso.
 Righe: N1 e N2 2 ciascuna, N3 2, otto cambi per due. In tutto 22. Porta uguale alle altre.
 **Risultato 2016-21, titoli di oggi, 11.128 e 11.629 operazioni:** non regge. Chi e' sceso senza depositi non rimbalza (+2 punti base lordi in 5 sedute, a caso -2). Chi e' salito senza depositi scende di 34 lordi, contro 23 con un deposito e -1 a caso: l'effetto dello studio c'e', ma i costi e il prestito ne lasciano 6 (t -0,7). Meglio solo oltre 3,5 escursioni, +48 netti, t 0,55. Nessuna continuazione con le notizie. **Scartata**, non si ripete coi titoli usciti dal listino.
+
+# Utili dei titoli simili (scritto prima dei numeri, 31 dicembre 2026)
+**Idea, fonte di guadagno diversa:** quando una societa' stupisce coi risultati, la notizia riguarda anche le societa' che fanno lo stesso mestiere e non hanno ancora parlato; il mercato lo capisce con qualche giorno di ritardo. (Ramnath 2002; Cohen, Frazzini 2008; contro: Thomas, Zhang 2008.)
+**Simili:** i 10 titoli piu' correlati nelle 126 sedute prima, tolto il mercato, elenco rifatto ogni 21 sedute e usato solo dopo.
+**P1:** una societa' reagisce ai risultati salendo di almeno 2 escursioni piu' di SPY; si comprano all'apertura dopo i suoi simili che non hanno avuto risultati nelle 20 sedute prima, 10 sedute, stop 3 escursioni, coperti con SPY. **P2:** scende di almeno 2; simili allo scoperto, prestito 5% l'anno.
+Una cosa alla volta: solo simili che quel giorno si sono mossi meno di 0,25 escursioni nella stessa direzione; 5 e 20 sedute; reazione oltre 3 escursioni; solo i 5 piu' simili; almeno due societa' simili d'accordo nelle ultime 5 sedute; solo oltre 50 milioni al giorno.
+**A caso:** stesse sedute. Righe: 8 per due, 16. Porta uguale alle altre.
+**Risultato 2016-21, titoli di oggi, 12.601 e 11.857 operazioni:** niente. I simili non seguono: +2 e 0 punti base lordi in 10 sedute, come a caso. Nessun cambio aiuta. **Scartata.**
