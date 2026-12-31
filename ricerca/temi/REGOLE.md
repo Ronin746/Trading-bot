@@ -21,3 +21,14 @@ Scritte il 31/12/2026 prima di vedere i numeri. Dati 2016-21 coi titoli usciti d
 **Varianti contate:** 7 entrate x 4 (primi 1, 2, 3, 4 temi) x 3 uscite = 84.
 **Confronti, non sceglibili:** tutti i titoli dei gruppi; titoli altrettanto forti (percentile proprio a 21 e 63 sedute da 80 in su) fuori dai primi 4; gli stessi titoli dei primi 4 comprati a caso in apertura con lo stesso stop.
 **Per passare:** t mensile da 3,6, due meta' positive, almeno 200 operazioni, positivo a costi doppi e senza le 10 migliori, meglio dei tre confronti.
+
+## Risultato, 2016-21, titoli usciti dal listino compresi (31/12/2026)
+**Non passa niente, e il gruppo in testa non aggiunge niente alle stesse entrate.**
+- Primi 4 gruppi: 21 combinazioni su 21 a zero o sotto, da 0,00 a -0,47 volte il rischio. Rottura con uscita a 2 volte: 1.279 operazioni, 34% vinte, -0,07; ritorno sul livello: 785, 35%, -0,02; supporto: 185, 32%, -0,12.
+- Titoli altrettanto forti fuori dai primi 4: rottura -0,02 (3.304), ritorno -0,03 (2.543), supporto -0,09 (370). Uguale o un po' meglio.
+- A caso negli stessi titoli: il ritorno sul livello batte il caso (-0,18), la rottura no (+0,04).
+- Solo il primo gruppo: poche operazioni (29-225) e segno che cambia tra le due meta'; la riga migliore ha t 1,3.
+- Il motivo: dopo essere arrivati in testa i gruppi non corrono piu' della media. Primi 4 contro tutti: 0 punti base in 5 sedute, -60 in 21 (t -0,6).
+- In giornata, barre da 5 minuti: peggio, tra -0,14 e -0,47 coi primi 3-4 gruppi: gli stop stretti pagano troppi costi.
+Limite: i gruppi vengono da come si muovono i prezzi, non da una classificazione fatta a mano, che per quegli anni non esiste.
+Nessuna apertura del 2022-26.
