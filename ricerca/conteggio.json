@@ -371,6 +371,12 @@
    "giro": "51b",
    "varianti": 18,
    "cosa": "moneta contro future venduto, 2023-26, ventesima apertura"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "53",
+   "varianti": 18,
+   "cosa": "dollaro a fine mese contro sei valute, 2004-20"
   }
  ]
 }
