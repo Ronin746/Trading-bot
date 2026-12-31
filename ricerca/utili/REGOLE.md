@@ -79,3 +79,12 @@ Righe: V1 e V2 con e senza copertura (4), quattro cambi per due (8), a caso 2.
 Il prezzo offerto sta nei documenti, che non si possono leggere: restano tipo di modulo e ora di deposito. **Contanti o azioni** si puo' dire senza guardare avanti in due modi: (a) chi si fa pagare in azioni deposita il modulo 425 subito dopo l'annuncio, chi e' pagato in contanti quasi mai; (b) un titolo comprato in contanti smette di muoversi, uno pagato in azioni si muove col compratore. (a) e' un fatto noto all'ingresso, (b) e' il filtro dell'escursione di F1.
 **F3:** F1 con in piu' un 8-K voce 1.01 (accordo firmato) o uno dei moduli DEFM14A, PREM14A, DEFM14C, PREM14C, SC TO-T, SC 14D9 depositato tra la seduta prima del salto e l'ingresso. **F4:** F3 senza nessun 425 depositato fino all'ingresso (contanti). **F5:** F3 con un 425 (azioni): qui servirebbe vendere il compratore, che dai dati non si sa chi e'; si conta coperto con SPY. **F6:** F4 senza il filtro dell'escursione, per vedere quanto conta. **F7:** F4 con stop 10%. **F8:** F4 tenuta 120 sedute. **F9:** F4 oltre 20 milioni al giorno.
 Gli affari saltati restano dentro: quota, perdita media e la peggiore vanno scritte. Per ogni riga anche i giorni tenuti e il guadagno di quelli finiti bene. Righe: 7.
+
+# Spin-off (scritto prima dei numeri, 31 dicembre 2026)
+**Idea, fonte di guadagno diversa:** chi riceve le azioni della societa' appena separata non le ha scelte, e i fondi legati a un indice spesso devono venderle: pressione nelle prime settimane, poi rientra. (McConnell e altri 2015.)
+**Cosa si sa quel giorno:** la societa' ha depositato il modulo 10-12B nei 15 mesi prima della prima seduta, e nessun S-1 o F-1 (quello e' un collocamento). La prima seduta e' la prima barra del titolo; il simbolo si controlla col volume nei giorni dei risultati come per le altre regole.
+**S1:** compra alla chiusura della ventesima seduta, prezzo oltre 5 $, scambi mediani delle prime 20 sedute oltre 5 milioni; tiene 60 sedute; stop 3 escursioni medie a 20 sedute, guardato nella giornata. Coperta con SPY e senza.
+Una cosa alla volta: compra alla quinta, decima e quarantesima seduta; tiene 20, 120 e 250; solo se a quel punto ha perso rispetto alla prima chiusura; solo se ha guadagnato; senza stop.
+**S2:** allo scoperto dalla prima chiusura alla decima seduta (prestito 10% l'anno).
+**A caso:** stesse sedute, altri titoli dell'universo. Gli spin-off sono una ventina l'anno: le 200 operazioni non ci sono, si guarda e si scrive quante sono.
+Righe: S1 2, 9 cambi, S2, a caso.
