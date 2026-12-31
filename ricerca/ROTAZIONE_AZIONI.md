@@ -44,3 +44,6 @@ La migliore, reazione alle notizie con 15: 7,3% nel 2004-12 e 21,7% nel 2012-20,
 **Singoli nomi** (515 usati): i primi 5 fanno il 26% del guadagno, i primi 10 il 42%. Rifatta senza il primo, i primi 3, 5, 10: 13,0, 10,8, 9,2, 8,0%. Togliendo a caso un quinto della lista: tra 11,8 e 15,5%. Cambiando giorno di controllo: tra 11,9 e 17,0%. Forza graduale con 15 dipende meno dai nomi: senza i primi 10 passa da 11,5 a 9,4%.
 **Titoli spariti:** le 500 a pesi uguali rendono 2 punti l'anno piu' di RSP (11,9 contro 9,8), stima grezza perche' le due liste non sono uguali. Su chi sceglie poche azioni forti l'effetto puo' essere maggiore (nello studio sulle prime 100, fino a 9 punti su una strategia lungo-corto). Tolti 2 punti, la forza graduale e' pari a SPY e la reazione alle notizie resta sopra di circa 3, che possono essere tutti distorsione.
 Varianti: 54 (34 sistemi e 20 giorni di partenza). Conti osservati dal 30/12/2026, dove i titoli spariti non possono ingannare: `azioni_notizie` e `azioni_graduali`, 15 posizioni al massimo.
+
+## Coi titoli usciti dal listino (31 dicembre 2026)
+Rifatta su 8.762 titoli, 2017-21, controllo settimanale: nessun criterio batte la lista tenuta a pesi uguali. Numeri in COLPI_VARIANTI.md e alpaca/risultati/azioni_usciti.json. I due conti finti restano aperti solo come confronto.
