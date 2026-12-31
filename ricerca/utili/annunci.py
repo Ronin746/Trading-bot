@@ -70,4 +70,15 @@ def prove(d,E,J,no,da='2016-04-01',a='2021-12-31',meta='2019-07'):
             w=no_(t-1)
             Q+=[op(z,t,t-k+x,l,t-1) for z,x in zip(w,h)]
         return Q
-    su('C1 a caso (confronto)',caso(pre,-3,1,7),1); su('C6 a caso, corto (confronto)',caso(rit(5),6,-1,26),-1); return R
+    su('C1 a caso (confronto)',caso(pre,-3,1,7),1); su('C6 a caso, corto (confronto)',caso(rit(5),6,-1,26),-1)
+    def asta(S,chiusura=False):
+        Q=[]
+        for t,z in S:
+            e,A=d.k[t-1,z],m.A[t-1,z]; f=d.k[t,z] if chiusura else d.o[t,z]
+            if np.isfinite(e) and np.isfinite(f) and A>0: Q.append((d.g[t],z,t,d.G[t-1,z],3*A,f/e-1-((m.ks[t] if chiusura else m.os[t])/m.ks[t-1]-1)-.0002,1,1.,.0001,1))
+        return Q
+    X=[(t,z) for t,z in zip(*np.nonzero(E)) if m.i0<=t<m.i1 and base[t-1,z] and E[:t,z].sum()>=4]; su('C11 vigilia-apertura',asta(X),1); su('C12 vigilia-chiusura',asta(X,True),1); su('C13 vigilia-apertura, oltre 50 milioni',asta([(t,z) for t,z in X if m.dv[t-1,z]>=5e7]),1)
+    G={}
+    for t,z in X: G.setdefault(t,[]).append((-np.nan_to_num(np.nanmean(vv[np.flatnonzero(E[:t,z])[-8:],z])),z))
+    su('C14 le 10 col volume piu alto',asta([(t,z) for t,v in G.items() for _,z in sorted(v)[:10]]),1); su('C15 scesi nelle 20 sedute prima',asta([(t,z) for t,z in X if d.k[t-1,z]/d.k[t-21,z]-1<m.ks[t-1]/m.ks[t-21]-1]),1)
+    su('C11 a caso (confronto)',asta([(t,z) for t,v in G.items() for z in no_(t-1)[:len(v)]]),1); return R
