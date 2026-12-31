@@ -99,6 +99,16 @@ def decima(d,no,da,a,meta):
 def ottava(d,no,da,a,meta):
     """aperture lontane dalla chiusura, in giornata, barre da 5 minuti"""
     sys.path.insert(0,'ricerca/utili'); import utili as ut, aperture as ap, libro as lb; J=ut.carica_date(); return ap.prove(d,ut.abbina(d,J),J,no,lb.giorno)
+def undicesima(d,no,da,a,meta):
+    """supporti e resistenze sui titoli dei gruppi in testa, giorno e minuto"""
+    sys.path.insert(0,'ricerca/temi'); import temi as te; R=[]
+    def su(nome,x):
+        if len(x)<20: R.append(dict(regola=nome,n=len(x))); return
+        y=r.misura(d,x); q=r.riga(y,nome,mezzo=meta); q['anno']=y.groupby(y.g.str[:4]).R.mean().round(2).to_dict()
+        if ' primi ' in nome and 'caso' not in nome: q['conto']=r.conto(d,y,da,a)
+        R.append(q); print(json.dumps(q),flush=True)
+    def st(*z): print(*z,flush=True); R.append(dict(regola='spinta',spinta=z[3])) if z[0]=='gruppi' else None
+    te.prove(d,no,da,a,meta,su,st,rm.minuti); return R
 if __name__=='__main__':
-    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti','terza':'stadi_usciti','quarta':'ripresa_usciti','quinta':'bandiera_usciti','sesta':'uscite_usciti','settima':'azioni_usciti','ottava':'aperture_usciti','nona':'utili_usciti','decima':'fusioni_usciti'}[quale]
-    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=dict(prima=tutto,seconda=seconda,terza=terza,quarta=quarta,quinta=quinta,sesta=sesta,settima=settima,ottava=ottava,nona=nona,decima=decima)[quale](d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)
+    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti','terza':'stadi_usciti','quarta':'ripresa_usciti','quinta':'bandiera_usciti','sesta':'uscite_usciti','settima':'azioni_usciti','ottava':'aperture_usciti','nona':'utili_usciti','decima':'fusioni_usciti','undicesima':'temi_usciti'}[quale]
+    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=dict(prima=tutto,seconda=seconda,terza=terza,quarta=quarta,quinta=quinta,sesta=sesta,settima=settima,ottava=ottava,nona=nona,decima=decima,undicesima=undicesima)[quale](d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)
