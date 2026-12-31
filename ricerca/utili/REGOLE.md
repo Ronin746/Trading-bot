@@ -111,3 +111,12 @@ Righe: N1 e N2 2 ciascuna, N3 2, otto cambi per due. In tutto 22. Porta uguale a
 Una cosa alla volta: solo simili che quel giorno si sono mossi meno di 0,25 escursioni nella stessa direzione; 5 e 20 sedute; reazione oltre 3 escursioni; solo i 5 piu' simili; almeno due societa' simili d'accordo nelle ultime 5 sedute; solo oltre 50 milioni al giorno.
 **A caso:** stesse sedute. Righe: 8 per due, 16. Porta uguale alle altre.
 **Risultato 2016-21, titoli di oggi, 12.601 e 11.857 operazioni:** niente. I simili non seguono: +2 e 0 punti base lordi in 10 sedute, come a caso. Nessun cambio aiuta. **Scartata.**
+
+# Secondo giro, 3.863 societa' su 6.381 prese a caso, 2016-21, titoli usciti compresi (31/12/2026)
+**Non passa niente.** Un'operazione = volte il rischio, costi compresi.
+- **Utili sorprendenti:** 20 sedute 0,05 (t 0,6); 60 sedute 0,26 (t 2,4), ma coperto con SPY -0,12: era il mercato. Compra i buoni e vende i cattivi, coperti: 0,06, t 1,9. Prima degli utili: zero.
+- **Aumenti di capitale (D1, D7):** chi scende del 5% perde altri 2,7% in 10 sedute e 4,2% in 20 contro SPY (155 casi, t -4,0). Al contrario, allo scoperto, solo su societa' mai viste: 51 operazioni, 57% vinte, +1,3% e +2,2% netti, ma 0,0 volte il rischio, t 0,3. **D7 non confermata:** pochi balzi improvvisi pagano tutto il resto.
+- **Soci attivi:** -0,13, peggio che a caso. **Bilanci in ritardo:** corto -0,07. **Fine del blocco:** corto 0,01-0,03, t 0,8. **Divisioni:** -0,01. **Fine anno:** 0,23, t 1,1, ma sono sei episodi e quasi tutto il guadagno e' prima di meta' 2019.
+- **In via di acquisto, coi documenti:** 135 operazioni, 66% vinte, +48 punti base netti in 41 sedute, t 1,6; titoli calmi a caso +133. Accordo depositato e contanti: 60 operazioni, zero.
+- **Spin-off:** S1 20 operazioni, +5,6% netto contro SPY in 60 sedute, 60% vinte, t 0,8; comprate alla quinta o alla decima seduta +9,9% e +8,0%, t 1,8 e 1,6. A caso +0,3%. Pochissimi casi e quasi tutti nel 2016-18: indizio, non prova.
+Nessuna apertura del 2022-26.
