@@ -1,0 +1,203 @@
+{
+ "fonte": "Binance Vision (CC BY-NC-SA 4.0), Yahoo; solo statistiche",
+ "risultati": [
+  {
+   "regola": "K1 perpetuo in dollari",
+   "n": 10,
+   "vinte": 100,
+   "bp": 1006,
+   "peggiore_op_bp": 59,
+   "giorni": 104.0,
+   "dentro": 47,
+   "extra_anno": 11.87,
+   "calo": -1.13,
+   "sharpe": 8.34,
+   "t": 14.36,
+   "t_nw": 6.71,
+   "t_mesi": 4.01,
+   "meta": [
+    19.82,
+    2.88
+   ],
+   "peggior_giorno_bp": -99,
+   "stop": 0,
+   "somma": 10064,
+   "dieci": 10064,
+   "anni": {
+    "2020": 11.86,
+    "2021": 21.35,
+    "2022": 0.06
+   }
+  },
+  {
+   "regola": "K1b perpetuo in moneta",
+   "n": 0
+  },
+  {
+   "regola": "K1b soglie 10/0",
+   "n": 0
+  },
+  {
+   "regola": "K1b soglie 20/10",
+   "n": 0
+  },
+  {
+   "regola": "K1b soglie 30/10",
+   "n": 0
+  },
+  {
+   "regola": "K1b media 1 giorno",
+   "n": 0
+  },
+  {
+   "regola": "K1b media 3 giorni",
+   "n": 0
+  },
+  {
+   "regola": "K1b media 30 giorni",
+   "n": 0
+  },
+  {
+   "regola": "K1b solo Bitcoin",
+   "n": 0
+  },
+  {
+   "regola": "K1b solo Ether",
+   "n": 0
+  },
+  {
+   "regola": "K1b senza stop",
+   "n": 0
+  },
+  {
+   "regola": "K1b costi doppi",
+   "n": 0
+  },
+  {
+   "regola": "K1b sempre dentro",
+   "n": 1,
+   "vinte": 0,
+   "bp": -243,
+   "peggiore_op_bp": -243,
+   "giorni": 858.0,
+   "dentro": 100,
+   "extra_anno": -1.17,
+   "calo": -3.08,
+   "sharpe": -1.0,
+   "t": -1.53,
+   "t_nw": -2.14,
+   "t_mesi": -2.02,
+   "meta": [
+    0.05,
+    -1.89
+   ],
+   "peggior_giorno_bp": -39,
+   "stop": 0,
+   "somma": -243,
+   "dieci": -243,
+   "anni": {
+    "2020": -0.06,
+    "2021": 0.1,
+    "2022": -2.82
+   }
+  },
+  {
+   "regola": "K1b giorni a caso, media di 20",
+   "extra_anno": NaN,
+   "sharpe": NaN
+  },
+  {
+   "regola": "BTC: rischi",
+   "finanziamento_medio_anno": {
+    "2020": 17.2,
+    "2021": 30.7,
+    "2022": 4.2
+   },
+   "giorni_negativi": 14,
+   "peggior_giorno_spot_contro_perpetuo_bp": -113,
+   "premio_max": 0.31,
+   "premio_min": -0.74,
+   "rialzo_24_ore_max_dentro": 47.0,
+   "margine_aggiunto_volte": 6,
+   "rialzo_24_ore_max": 47.0
+  },
+  {
+   "regola": "ETH: rischi",
+   "finanziamento_medio_anno": {
+    "2020": 27.4,
+    "2021": 37.6,
+    "2022": 0.8
+   },
+   "giorni_negativi": 13,
+   "peggior_giorno_spot_contro_perpetuo_bp": -166,
+   "premio_max": 0.36,
+   "premio_min": -1.03,
+   "rialzo_24_ore_max_dentro": 237.4,
+   "margine_aggiunto_volte": 15,
+   "rialzo_24_ore_max": 237.4
+  },
+  {
+   "regola": "K2 future con scadenza, in moneta",
+   "n": 18,
+   "vinte": 72,
+   "bp": 158,
+   "peggiore_op_bp": -408,
+   "giorni": 42.4,
+   "dentro": 34,
+   "extra_anno": 4.73,
+   "calo": -5.09,
+   "sharpe": 0.92,
+   "t": 1.58,
+   "t_nw": 1.8,
+   "t_mesi": 2.13,
+   "meta": [
+    8.29,
+    1.32
+   ],
+   "peggior_giorno_bp": -185,
+   "stop": 2,
+   "somma": 2837,
+   "dieci": 3617,
+   "anni": {
+    "2020": 2.83,
+    "2021": 11.76,
+    "2022": -0.49
+   }
+  },
+  {
+   "regola": "K3 ETP contro micro future CME",
+   "n": 20,
+   "vinte": 95,
+   "bp": 41,
+   "peggiore_op_bp": -100,
+   "giorni": 17.6,
+   "dentro": 32,
+   "extra_anno": 1.79,
+   "calo": -0.92,
+   "sharpe": 1.16,
+   "t": 1.66,
+   "t_nw": 2.63,
+   "t_mesi": 3.73,
+   "meta": [
+    3.26,
+    0.37
+   ],
+   "peggior_giorno_bp": -76,
+   "stop": 0,
+   "somma": 826,
+   "dieci": 673,
+   "anni": {
+    "2020": 3.48,
+    "2021": 1.83,
+    "2022": 0.0
+   }
+  },
+  {
+   "regola": "K3: premio CME sullo spot",
+   "media": 0.22,
+   "peggiore": -3.84,
+   "migliore": 7.72,
+   "sopra_soglia": 19
+  }
+ ]
+}
