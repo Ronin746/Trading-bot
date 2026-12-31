@@ -401,6 +401,18 @@
    "giro": "54",
    "varianti": 4,
    "cosa": "corto dopo un aumento di capitale"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "giro 20",
+   "varianti": 25,
+   "cosa": "salti sugli utili comprati al minuto"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "giro 20",
+   "varianti": 12,
+   "cosa": "spin-off"
   }
  ]
 }
