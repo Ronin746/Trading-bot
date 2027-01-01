@@ -1,7 +1,7 @@
 {
- "capitale": 99298.73201688594,
+ "capitale": 96232.18891417778,
  "massimo": 100000.0,
- "ultima": "2026-12-30",
+ "ultima": "2026-12-31",
  "partito_dopo": "2026-12-29",
  "valori": {},
  "base": {},
@@ -9,9 +9,9 @@
  "posizioni": {},
  "ordini": [],
  "quote": {
-  "SPY": 0.482,
-  "fondi_scelti": 0.522,
+  "SPY": 0.483,
+  "fondi_scelti": 0.521,
   "ribilanciamenti4": 0.739,
-  "finemese": 2.257
+  "finemese": 2.258
  }
 }

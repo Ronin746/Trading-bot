@@ -1,16 +1,16 @@
 {
- "capitale": 100011.84931454594,
+ "capitale": 98476.30241090641,
  "massimo": 100011.84931454594,
- "ultima": "2026-12-30",
+ "ultima": "2026-12-31",
  "partito_dopo": "2026-12-29",
- "valori": {},
- "base": {},
- "attesa": {
-  "BTC-USD": 0.44763
+ "valori": {
+  "BTC-USD": 43338.17847547995
  },
+ "base": {
+  "BTC-USD": 0.9679408408436493
+ },
+ "attesa": null,
  "posizioni": {},
  "ordini": [],
- "perche": {
-  "BTC-USD": "massimo a 20 giorni, uscita al minimo a 10"
- }
+ "perche": {}
 }

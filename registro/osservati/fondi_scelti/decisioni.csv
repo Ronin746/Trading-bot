@@ -33,3 +33,11 @@ id,decisa_dopo,scritta_utc,simbolo,ordine,livello,stop,perche
 2026-12-30|PDT|esce,2026-12-30,2026-12-31 06:54,PDT,chiude,,,la regola dice di uscire
 2026-12-30|CCD,2026-12-30,2026-12-31 06:54,CCD,porta a +6.7% del capitale,,,tra i 15 piu' a sconto rispetto al solito
 2026-12-30|UTF,2026-12-30,2026-12-31 06:54,UTF,porta a -6.7% del capitale,,,"tra i 15 piu' cari rispetto al solito, prestito stimato 1.0%"
+2026-12-31|BDJ|esce,2026-12-31,2027-01-01 12:45,BDJ,chiude,,,la regola dice di uscire
+2026-12-31|ETY|esce,2026-12-31,2027-01-01 12:45,ETY,chiude,,,la regola dice di uscire
+2026-12-31|GGN|esce,2026-12-31,2027-01-01 12:45,GGN,chiude,,,la regola dice di uscire
+2026-12-31|RVT|esce,2026-12-31,2027-01-01 12:45,RVT,chiude,,,la regola dice di uscire
+2026-12-31|AOD,2026-12-31,2027-01-01 12:45,AOD,porta a +6.7% del capitale,,,tra i 15 piu' a sconto rispetto al solito
+2026-12-31|KYN,2026-12-31,2027-01-01 12:45,KYN,porta a -6.7% del capitale,,,"tra i 15 piu' cari rispetto al solito, prestito stimato 1.4%"
+2026-12-31|NIE,2026-12-31,2027-01-01 12:45,NIE,porta a +6.7% del capitale,,,tra i 15 piu' a sconto rispetto al solito
+2026-12-31|WIW,2026-12-31,2027-01-01 12:45,WIW,porta a +6.7% del capitale,,,tra i 15 piu' a sconto rispetto al solito

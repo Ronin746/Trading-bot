@@ -39,3 +39,12 @@ id,decisa_dopo,scritta_utc,simbolo,ordine,livello,stop,perche
 2026-12-29|VKI,2026-12-29,2026-12-30 10:22,VKI,porta a +5.0% del capitale,,,tra i 20 piu' a sconto rispetto al solito
 2026-12-29|VPV,2026-12-29,2026-12-30 10:22,VPV,porta a +5.0% del capitale,,,tra i 20 piu' a sconto rispetto al solito
 2026-12-29|WEA,2026-12-29,2026-12-30 10:22,WEA,porta a -5.0% del capitale,,,tra i 20 piu' cari rispetto al solito
+2026-12-31|DMB|esce,2026-12-31,2027-01-01 12:45,DMB,chiude,,,la regola dice di uscire
+2026-12-31|RFI|esce,2026-12-31,2027-01-01 12:45,RFI,chiude,,,la regola dice di uscire
+2026-12-31|SWZ|esce,2026-12-31,2027-01-01 12:45,SWZ,chiude,,,la regola dice di uscire
+2026-12-31|TYG|esce,2026-12-31,2027-01-01 12:45,TYG,chiude,,,la regola dice di uscire
+2026-12-31|AGD,2026-12-31,2027-01-01 12:45,AGD,porta a +5.0% del capitale,,,tra i 20 piu' a sconto rispetto al solito
+2026-12-31|AOD,2026-12-31,2027-01-01 12:45,AOD,porta a +5.0% del capitale,,,tra i 20 piu' a sconto rispetto al solito
+2026-12-31|CCD,2026-12-31,2027-01-01 12:45,CCD,porta a +5.0% del capitale,,,tra i 20 piu' a sconto rispetto al solito
+2026-12-31|CHW,2026-12-31,2027-01-01 12:45,CHW,porta a +5.0% del capitale,,,tra i 20 piu' a sconto rispetto al solito
+2026-12-31|EMF,2026-12-31,2027-01-01 12:45,EMF,porta a -5.0% del capitale,,,tra i 20 piu' cari rispetto al solito

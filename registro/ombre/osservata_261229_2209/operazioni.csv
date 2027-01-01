@@ -5,3 +5,5 @@ id,decisa,eseguita,parte,azione,simbolo,quantita,prezzo_apertura,prezzo,costo_us
 2026-12-30|trend|VNQ|APRE,2026-12-29,2026-12-30,trend,APRE,VNQ,32.045,97.44,97.4692,0.94,3123.4,"trend: sopra le medie, peso inverso alla volatilita'",,,,,69672.8,osservata_261229_2209
 2026-12-30|trend|UUP|APRE,2026-12-29,2026-12-30,trend,APRE,UUP,142.0512,29.94,29.949,1.28,4254.29,"trend: sopra le medie, peso inverso alla volatilita'",,,,,65418.51,osservata_261229_2209
 2026-12-30|cassa|IEF|APRE,2026-12-29,2026-12-30,cassa,APRE,IEF,485.4212,90.46,90.4871,13.17,43924.38,"cassa ferma in Treasury, curva in salita",,,,,21494.14,osservata_261229_2209
+2026-12-31|regime|SPY|RIDUCE,2026-12-30,2026-12-31,regime,RIDUCE,SPY,3.2802,728.3,728.0815,0.72,2388.28,regime: investito 50%,2026-12-30,1,-28.08,-1.16,23886.09,osservata_261229_2209
+2026-12-31|regime|QQQ|RIDUCE,2026-12-30,2026-12-31,regime,RIDUCE,QQQ,3.5583,668.32,668.1195,0.71,2377.34,regime: investito 50%,2026-12-30,1,-30.08,-1.25,26263.43,osservata_261229_2209

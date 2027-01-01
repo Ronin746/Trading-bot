@@ -1,11 +1,12 @@
 {
- "capitale": 100000.0,
- "massimo": 100000.0,
- "ultima": "2026-12-30",
+ "capitale": 100017.07539671943,
+ "massimo": 100017.07539671943,
+ "ultima": "2026-12-31",
  "partito_dopo": "2026-12-30",
  "valori": {},
  "base": {},
  "attesa": null,
  "posizioni": {},
- "ordini": []
+ "ordini": [],
+ "perche": {}
 }

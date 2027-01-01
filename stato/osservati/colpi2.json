@@ -1,35 +1,35 @@
 {
- "capitale": 99813.1276857526,
+ "capitale": 99763.56845351309,
  "massimo": 100000.0,
- "ultima": "2026-12-30",
+ "ultima": "2026-12-31",
  "partito_dopo": "2026-12-29",
  "valori": {
-  "BME": -8501.458829300745,
-  "BST": -8501.458829300745,
-  "CII": 8501.458829300745,
-  "EOI": 8501.458829300745,
-  "ETJ": -8501.458829300745,
-  "ETY": 8501.458829300745,
-  "FOF": -8501.458829300745,
-  "GDV": -8501.458829300745,
-  "GGN": 8501.458829300745,
-  "GLO": 8501.458829300745,
-  "IGD": -8501.458829300745,
-  "RCS": 8501.458829300745
+  "BME": -8431.836636625743,
+  "BST": -8363.254706285974,
+  "CII": 8328.752877221712,
+  "EOI": 8410.7645254812,
+  "ETJ": -8545.394500196697,
+  "ETY": 8461.978094463284,
+  "FOF": -8569.253815629727,
+  "GGN": 8628.889132060822,
+  "GLO": 8366.515166030524,
+  "IGD": -8350.138832787052,
+  "RCS": 8463.674603871066,
+  "EVT": -8482.77826860081
  },
  "base": {
-  "BME": 1.0,
-  "BST": 1.0,
-  "CII": 1.0,
-  "EOI": 1.0,
-  "ETJ": 1.0,
-  "ETY": 1.0,
-  "FOF": 1.0,
-  "GDV": 1.0,
-  "GGN": 1.0,
-  "GLO": 1.0,
-  "IGD": 1.0,
-  "RCS": 1.0
+  "BME": 0.9918105593318826,
+  "BST": 0.983743481467152,
+  "CII": 0.9796851392747097,
+  "EOI": 0.9893319128351287,
+  "ETJ": 1.0051680154874743,
+  "ETY": 0.9953560047010533,
+  "FOF": 1.0079745121031842,
+  "GGN": 1.014989227768872,
+  "GLO": 0.9841269991445314,
+  "IGD": 0.9822007023086249,
+  "RCS": 0.995555559794108,
+  "EVT": 1.0
  },
  "attesa": null,
  "posizioni": {},
@@ -75,47 +75,61 @@
    "segno": -1,
    "entrata": "2026-12-30",
    "prezzo": 12.54,
-   "prestito": 0.0
+   "prestito": 0.0001226188382174151
   },
   "BST": {
    "segno": -1,
    "entrata": "2026-12-30",
    "prezzo": 44.29,
-   "prestito": 0.0
-  },
-  "GDV": {
-   "segno": -1,
-   "entrata": "2026-12-30",
-   "prezzo": 28.04,
-   "prestito": 0.0
+   "prestito": 5.092382763184988e-05
   },
   "IGD": {
    "segno": -1,
    "entrata": "2026-12-30",
    "prezzo": 6.18,
-   "prestito": 0.0
+   "prestito": 0.0001133136070798825
   },
   "BME": {
    "segno": -1,
    "entrata": "2026-12-30",
    "prezzo": 45.18,
-   "prestito": 0.0
+   "prestito": 9.314126628163396e-05
   },
   "ETJ": {
    "segno": -1,
    "entrata": "2026-12-30",
    "prezzo": 7.74,
+   "prestito": 0.00010212354783521801
+  },
+  "EVT": {
+   "segno": -1,
+   "entrata": "2026-12-31",
+   "prezzo": 26.68,
    "prestito": 0.0
   }
  },
  "fermi": {},
- "fatti": [],
+ "fatti": [
+  {
+   "entrata": "2026-12-30",
+   "tipo": "fondo venduto",
+   "cosa": "GDV -8.5%",
+   "prezzo_entrata": 28.04,
+   "stop_pct": -15.0,
+   "uscita": "2026-12-31",
+   "perche_esce": "sconto tornato vicino al normale",
+   "risultato_pct_capitale": 0.038,
+   "R": 0.03
+  }
+ ],
  "ordini_fondi": {
   "entra": {
-   "EVT": -1
+   "WIW": 1,
+   "AOD": 1
   },
   "esce": {
-   "GDV": "sconto tornato vicino al normale"
+   "ETY": "sconto tornato vicino al normale",
+   "GGN": "sconto tornato vicino al normale"
   }
  },
  "perche": {
@@ -127,9 +141,10 @@
   "GGN": "vedi libro.csv",
   "FOF": "vedi libro.csv",
   "BST": "vedi libro.csv",
-  "GDV": "vedi libro.csv",
   "IGD": "vedi libro.csv",
   "BME": "vedi libro.csv",
-  "ETJ": "vedi libro.csv"
+  "ETJ": "vedi libro.csv",
+  "EVT": "vedi libro.csv",
+  "GDV": "sconto tornato vicino al normale"
  }
 }

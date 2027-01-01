@@ -1,2 +1,3 @@
 id,seduta,simbolo,azione,prezzo,usd,costo,motivo,risultato_pct
 2026-12-30|IEF|APRE,2026-12-30,IEF,APRE,90.54,100017.16,20.0,ultimi tre giorni del mese,
+2026-12-31|IEF|CHIUDE,2026-12-31,IEF,CHIUDE,89.62,-99000.86,19.8,ultimi tre giorni del mese,-1.02

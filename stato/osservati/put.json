@@ -1,15 +1,11 @@
 {
- "capitale": 99593.77811418218,
+ "capitale": 99429.45124419383,
  "massimo": 100000.0,
- "ultima": "2026-12-30",
+ "ultima": "2026-12-31",
  "partito_dopo": "2026-12-29",
- "valori": {
-  "WTPI": 99693.79527687983
- },
- "base": {
-  "WTPI": 0.9967668806827333
- },
- "attesa": {},
+ "valori": {},
+ "base": {},
+ "attesa": null,
  "posizioni": {},
  "ordini": [],
  "perche": {}

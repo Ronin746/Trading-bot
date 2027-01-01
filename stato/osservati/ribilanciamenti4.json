@@ -1,14 +1,14 @@
 {
- "capitale": 99998.50774098471,
+ "capitale": 99778.28916757413,
  "massimo": 100000.0,
- "ultima": "2026-12-30",
+ "ultima": "2026-12-31",
  "partito_dopo": "2026-12-29",
  "valori": {
-  "EFA": -11065.448021507527,
-  "IEF": 23520.61596431693,
-  "LQD": 12741.047637152466,
-  "SPY": -35571.943656252086,
-  "TLT": 10375.728076290214
+  "EFA": 6791.221568444307,
+  "IEF": -14138.340813592815,
+  "LQD": -9142.863060426564,
+  "SPY": 21813.08603521567,
+  "TLT": -5323.103729640599
  },
  "base": {
   "EFA": 1.0,
@@ -21,10 +21,10 @@
  "posizioni": {},
  "ordini": [],
  "perche": {
-  "EFA": "pesi azionari dei fondi misti lontani dal 60%, e fine mese",
   "LQD": "pesi azionari dei fondi misti lontani dal 60%, e fine mese",
-  "TLT": "pesi azionari dei fondi misti lontani dal 60%, e fine mese",
   "SPY": "pesi azionari dei fondi misti lontani dal 60%, e fine mese",
-  "IEF": "pesi azionari dei fondi misti lontani dal 60%, e fine mese"
+  "IEF": "pesi azionari dei fondi misti lontani dal 60%, e fine mese",
+  "EFA": "pesi azionari dei fondi misti lontani dal 60%, e fine mese",
+  "TLT": "pesi azionari dei fondi misti lontani dal 60%, e fine mese"
  }
 }

@@ -13,3 +13,7 @@ id,decisa_dopo,scritta_utc,simbolo,ordine,livello,stop,perche
 2026-12-29|ETJ,2026-12-29,2026-12-30 15:07,ETJ,vende allo scoperto 8.5% del capitale,chiusura dopo,-15%,"tra i sei piu' cari rispetto al solito, prestito stimato 2.7%"
 2026-12-30|EVT,2026-12-30,2026-12-31 06:54,EVT,vende allo scoperto 8.5% del capitale,chiusura dopo,-15%,"tra i sei piu' cari rispetto al solito, prestito stimato 2.0%"
 2026-12-30|GDV|esce,2026-12-30,2026-12-31 06:54,GDV,chiude,chiusura dopo,,sconto tornato vicino al normale
+2026-12-31|WIW,2026-12-31,2027-01-01 12:45,WIW,compra 8.5% del capitale,chiusura dopo,-15%,tra i sei piu' a sconto rispetto al solito
+2026-12-31|AOD,2026-12-31,2027-01-01 12:45,AOD,compra 8.5% del capitale,chiusura dopo,-15%,tra i sei piu' a sconto rispetto al solito
+2026-12-31|ETY|esce,2026-12-31,2027-01-01 12:45,ETY,chiude,chiusura dopo,,sconto tornato vicino al normale
+2026-12-31|GGN|esce,2026-12-31,2027-01-01 12:45,GGN,chiude,chiusura dopo,,sconto tornato vicino al normale

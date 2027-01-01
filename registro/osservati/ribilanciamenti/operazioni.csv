@@ -1,3 +1,5 @@
 id,seduta,simbolo,azione,prezzo,usd,costo,motivo,risultato_pct
 2026-12-30|IEF|APRE,2026-12-30,IEF,APRE,90.54,49820.67,9.96,"peso azionario di un 60/40 lontano dal 60%, e fine mese",
 2026-12-30|SPY|APRE CORTO,2026-12-30,SPY,APRE CORTO,729.61,-49820.67,9.96,"peso azionario di un 60/40 lontano dal 60%, e fine mese",
+2026-12-31|IEF|GIRA CORTO,2026-12-31,IEF,GIRA CORTO,89.62,-78739.19,15.75,"peso azionario di un 60/40 lontano dal 60%, e fine mese",-1.02
+2026-12-31|SPY|GIRA,2026-12-31,SPY,GIRA,723.41,78822.07,15.76,"peso azionario di un 60/40 lontano dal 60%, e fine mese",0.85

@@ -29,3 +29,7 @@ id,seduta,simbolo,azione,prezzo,usd,costo,motivo,risultato_pct
 2026-12-30|RNP|APRE,2026-12-30,RNP,APRE,18.34,6668.14,13.34,tra i 15 piu' a sconto rispetto al solito,
 2026-12-30|RVT|APRE CORTO,2026-12-30,RVT,APRE CORTO,14.93,-6668.14,13.34,"tra i 15 piu' cari rispetto al solito, prestito stimato 1.2%",
 2026-12-30|THQ|APRE CORTO,2026-12-30,THQ,APRE CORTO,18.52,-6668.14,13.34,"tra i 15 piu' cari rispetto al solito, prestito stimato 2.4%",
+2026-12-31|CCD|APRE,2026-12-31,CCD,APRE,18.97,6629.84,13.26,tra i 15 piu' a sconto rispetto al solito,
+2026-12-31|GDV|CHIUDE CORTO,2026-12-31,GDV,CHIUDE CORTO,27.8,6611.07,13.22,la regola dice di uscire,0.86
+2026-12-31|PDT|CHIUDE,2026-12-31,PDT,CHIUDE,11.32,-6575.21,13.15,la regola dice di uscire,-1.39
+2026-12-31|UTF|APRE CORTO,2026-12-31,UTF,APRE CORTO,25.54,-6629.84,13.26,"tra i 15 piu' cari rispetto al solito, prestito stimato 1.0%",

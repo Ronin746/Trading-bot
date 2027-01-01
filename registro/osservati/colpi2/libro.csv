@@ -1,13 +1,14 @@
 entrata,tipo,cosa,prezzo_entrata,stop_pct,uscita,perche_esce,risultato_pct_capitale,R
-2026-12-30,fondo comprato,CII +8.5%,19.69,-15.0,,aperta,0.0,0.0
-2026-12-30,fondo comprato,EOI +8.5%,17.81,-15.0,,aperta,0.0,0.0
-2026-12-30,fondo comprato,ETY +8.5%,12.92,-15.0,,aperta,0.0,0.0
-2026-12-30,fondo comprato,GGN +8.5%,4.67,-15.0,,aperta,0.0,0.0
-2026-12-30,fondo comprato,GLO +8.5%,5.04,-15.0,,aperta,0.0,0.0
-2026-12-30,fondo comprato,RCS +8.5%,4.5,-15.0,,aperta,0.0,0.0
-2026-12-30,fondo venduto,BME -8.5%,45.18,-15.0,,aperta,-0.0,-0.0
-2026-12-30,fondo venduto,BST -8.5%,44.29,-15.0,,aperta,-0.0,-0.0
-2026-12-30,fondo venduto,ETJ -8.5%,7.74,-15.0,,aperta,-0.0,-0.0
-2026-12-30,fondo venduto,FOF -8.5%,12.54,-15.0,,aperta,-0.0,-0.0
-2026-12-30,fondo venduto,GDV -8.5%,28.04,-15.0,,aperta,-0.0,-0.0
-2026-12-30,fondo venduto,IGD -8.5%,6.18,-15.0,,aperta,-0.0,-0.0
+2026-12-30,fondo comprato,CII +8.5%,19.69,-15.0,,aperta,-0.173,-0.14
+2026-12-30,fondo comprato,EOI +8.5%,17.81,-15.0,,aperta,-0.091,-0.07
+2026-12-30,fondo comprato,ETY +8.5%,12.92,-15.0,,aperta,-0.039,-0.03
+2026-12-30,fondo comprato,GGN +8.5%,4.67,-15.0,,aperta,0.127,0.1
+2026-12-30,fondo comprato,GLO +8.5%,5.04,-15.0,,aperta,-0.135,-0.11
+2026-12-30,fondo comprato,RCS +8.5%,4.5,-15.0,,aperta,-0.038,-0.03
+2026-12-30,fondo venduto,BME -8.5%,45.18,-15.0,,aperta,0.069,0.05
+2026-12-30,fondo venduto,BST -8.5%,44.29,-15.0,,aperta,0.138,0.11
+2026-12-30,fondo venduto,ETJ -8.5%,7.74,-15.0,,aperta,-0.045,-0.04
+2026-12-30,fondo venduto,FOF -8.5%,12.54,-15.0,,aperta,-0.069,-0.05
+2026-12-30,fondo venduto,GDV -8.5%,28.04,-15.0,2026-12-31,sconto tornato vicino al normale,0.038,0.03
+2026-12-30,fondo venduto,IGD -8.5%,6.18,-15.0,,aperta,0.15,0.12
+2026-12-31,fondo venduto,EVT -8.5%,26.68,-15.0,,aperta,-0.0,-0.0
