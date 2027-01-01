@@ -87,7 +87,7 @@ def settima(d,no,da,a,meta,parti=('rotazione','rimbalzo','minimi','uscite')):
         for n,v in(('conto',None),('conto_spy200',v2)): q[n]=r.conto(d,y,da,a,verde=v)
         R.append(q); print(json.dumps(q),flush=True)
     sys.path.insert(0,'ricerca/utili'); import utili as ut, depositi as dp, fusioni as fu, spin as sp, voci as vo, bilanci as bi, annunci as an, rotazione_usciti as ru, minimi, rimbalzo, uscite, libro as lb; J=ut.carica_date(); E=ut.abbina(d,J)
-    for n,f in {'utili':lambda:ut.prove(d,E,no),'depositi':lambda:dp.prove(d,E,J,no),'fusioni':lambda:fu.prove(d,no,dp.buoni(d,J,E)),'spin':lambda:sp.prove(d,E,J,no),'voci':lambda:vo.prove(d,E,J,no),'bilanci':lambda:bi.prove(d,E,J,no),'annunci':lambda:an.prove(d,E,J,no),'insieme':lambda:__import__('insieme').prove(d,E,J,no),'rotazione':lambda:ru.prove(d,no),'rimbalzo':lambda:rimbalzo.prove(d,no,rimbalzo.paura(d.g),'2016-04-01',a),'minimi':lambda:minimi.azioni(d,no,da,a,meta,su),'uscite':lambda:uscite.tutto(d,no,su,lb.giorno,da,a,'CP')}.items():
+    for n,f in {'utili':lambda:ut.prove(d,E,no),'depositi':lambda:dp.prove(d,E,J,no),'fusioni':lambda:fu.prove(d,no,dp.buoni(d,J,E)),'spin':lambda:sp.prove(d,E,J,no),'voci':lambda:vo.prove(d,E,J,no),'bilanci':lambda:bi.prove(d,E,J,no),'flussi':lambda:__import__('flussi').prove(d,E,J,no),'annunci':lambda:an.prove(d,E,J,no),'insieme':lambda:__import__('insieme').prove(d,E,J,no),'rotazione':lambda:ru.prove(d,no),'rimbalzo':lambda:rimbalzo.prove(d,no,rimbalzo.paura(d.g),'2016-04-01',a),'minimi':lambda:minimi.azioni(d,no,da,a,meta,su),'uscite':lambda:uscite.tutto(d,no,su,lb.giorno,da,a,'CP')}.items():
         if n not in parti: continue
         try: R+=f() or []
         except Exception as e: print(n,'fermo:',type(e).__name__,e,flush=True); R.append(dict(regola=n+' FERMO',errore=type(e).__name__))
@@ -102,6 +102,7 @@ def ottava(d,no,da,a,meta):
 def tredicesima(d,no,da,a,meta):
     """in che seduta scatta lo stop e quanta strada si fa prima: solo descrittivo"""
     sys.path.insert(0,'ricerca/temi'); import strada; return strada.prove(d,no,da,a,rm.minuti)
+def sedicesima(d,no,da,a,meta): return settima(d,no,da,a,meta,('flussi',))
 def quindicesima(d,no,da,a,meta):
     """depositi 8-K letti al minuto d'arrivo"""
     sys.path.insert(0,'ricerca/utili'); import utili as ut, minuto as mi; J=ut.carica_date(); return mi.prove(d,ut.abbina(d,J),J,no,rm.minuti)
@@ -118,5 +119,5 @@ def undicesima(d,no,da,a,meta):
     def st(*z): print(*z,flush=True); R.append(dict(regola='spinta',spinta=z[3])) if z[0]=='gruppi' else None
     te.prove(d,no,da,a,meta,su,st,rm.minuti); return R
 if __name__=='__main__':
-    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti','terza':'stadi_usciti','quarta':'ripresa_usciti','quinta':'bandiera_usciti','sesta':'uscite_usciti','settima':'azioni_usciti','ottava':'aperture_usciti','nona':'utili_usciti','decima':'fusioni_usciti','undicesima':'temi_usciti','dodicesima':'voci_usciti','tredicesima':'strada_usciti','quattordicesima':'bilanci_usciti','quindicesima':'minuto_usciti'}[quale]
-    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=dict(prima=tutto,seconda=seconda,terza=terza,quarta=quarta,quinta=quinta,sesta=sesta,settima=settima,ottava=ottava,nona=nona,decima=decima,undicesima=undicesima,dodicesima=dodicesima,tredicesima=tredicesima,quattordicesima=quattordicesima,quindicesima=quindicesima)[quale](d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)
+    quale=sys.argv[2] if len(sys.argv)>2 else 'prima'; nome={'prima':'tendenza_usciti','seconda':'riprese_usciti','terza':'stadi_usciti','quarta':'ripresa_usciti','quinta':'bandiera_usciti','sesta':'uscite_usciti','settima':'azioni_usciti','ottava':'aperture_usciti','nona':'utili_usciti','decima':'fusioni_usciti','undicesima':'temi_usciti','dodicesima':'voci_usciti','tredicesima':'strada_usciti','quattordicesima':'bilanci_usciti','quindicesima':'minuto_usciti','sedicesima':'flussi_usciti'}[quale]
+    C=Path(sys.argv[1]); s.giornaliere(C,'aperti'); Q=rm.carica(C); print('titoli',Q[0].shape,flush=True); d=r.prepara(*Q,'QQQ'); no=np.isin(d.s,list(rm.fondi_quotati())); R=dict(prima=tutto,seconda=seconda,terza=terza,quarta=quarta,quinta=quinta,sesta=sesta,settima=settima,ottava=ottava,nona=nona,decima=decima,undicesima=undicesima,dodicesima=dodicesima,tredicesima=tredicesima,quattordicesima=quattordicesima,quindicesima=quindicesima,sedicesima=sedicesima)[quale](d,no,'2017-01-03','2021-12-31','2019-07'); os.makedirs(C/'risultati',exist_ok=True); json.dump(dict(fonte='Alpaca; solo statistiche',titoli=Q[0].shape[1],risultati=R),open(C/f'risultati/{nome}.json','w'),indent=1)
