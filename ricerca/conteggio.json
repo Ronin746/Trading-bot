@@ -521,6 +521,12 @@
    "giro": "giro 24",
    "varianti": 9,
    "cosa": "societa veicolo sotto il valore del deposito"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "giro 24",
+   "varianti": 6,
+   "cosa": "societa veicolo riconosciute dai depositi, vendute prima della fusione"
   }
  ]
 }

@@ -32,16 +32,16 @@ def abbina(d,V):
             vecchio=a<='2016-01-08' and v['ipo']<'2016-01-04'<fine
             if not(vecchio or v['ipo']<=a<=piu(v['ipo'],75)) or b<piu(a,20): continue
             p=punti(S[z],v)
-            if p and not(fine<'2021-12-20' and b<piu(fine,-40)): prop.append((p,i,zz))
-            elif not p and fine<'2021-12-01' and piu(fine,-8)<=b<=piu(fine,8): prop.append((.5,i,zz))   # le lettere non tornano, ma nascita e fine si'
-    E={}; presi=set(); dubbi=0
-    for p in (3,2,1,.5):
-        q=[(i,z) for k,i,z in prop if k==p and i not in E and z not in presi]
-        for i in {i for i,_ in q}:
+            if p and not(fine<'2021-12-20' and b<piu(fine,-40)): prop.append((p,i,zz,abs((pd.Timestamp(str(b))-pd.Timestamp(fine)).days)<=8,abs((pd.Timestamp(str(a))-pd.Timestamp(v['ipo'])).days-52)<=8))
+            elif not p and fine<'2021-12-01' and piu(fine,-8)<=b<=piu(fine,8): prop.append((.5,i,zz,True,abs((pd.Timestamp(str(a))-pd.Timestamp(v['ipo'])).days-52)<=8))   # le lettere non tornano, ma nascita e fine si'
+    E={}; presi=set()
+    for p,x,y in [(p,x,y) for p in (3,2,1,.5) for x,y in ((1,1),(1,0),(0,1),(0,0)) if p>.5 or x+y==2]:          # a pari lettere vale di piu' chi finisce il giorno giusto, poi chi nasce circa 52 giorni dopo il prospetto
+        q=[(i,z) for k,i,z,fi,na in prop if k==p and fi>=x and na>=y and i not in E and z not in presi]
+        for i in sorted({i for i,_ in q}):
             zz=[z for j,z in q if j==i]
-            if len(zz)>1: dubbi+=1; continue
-            if sum(1 for j,z in q if z==zz[0])>1: dubbi+=1; continue
+            if len(zz)>1 or sum(1 for j,z in q if z==zz[0])>1: continue
             E[i]=zz[0]; presi.add(zz[0])
+    dubbi=len({i for _,i,_,_,_ in prop}-set(E))
     return E,dubbi,len(cand)
 def prove(d,da='2016-04-01',a='2021-12-31',meta='2019-07',mosse=40):
     V=json.load(gzip.open(QUI/'veicoli.json.gz','rt')); E,dubbi,nc=abbina(d,V); T,N=d.k.shape; g=np.array([str(x) for x in d.g]); G=d.G; i0,i1=np.searchsorted(g,da),np.searchsorted(g,a,'right'); R=[]; ris=np.random.default_rng(7)
@@ -63,7 +63,7 @@ def prove(d,da='2016-04-01',a='2021-12-31',meta='2019-07',mosse=40):
         if t0>=T-1 or not np.isfinite(oo[t0,z]): return None
         e=oo[t0,z]; u=e; j=t0; motivo='tempo'; ev=via[z][via[z]>t0]; tv=int(ev[0]) if len(ev) else T; top=e
         for j in range(t0,min(t0+tiene,T-1)):
-            if j==tv and np.isfinite(oo[j,z]): u=oo[j,z]; motivo='convocazione'; break
+            if j>=tv and np.isfinite(oo[j,z]): u=oo[j,z]; motivo='convocazione'; break
             k=G[j,z]
             if not np.isfinite(k):
                 if j+5<T and np.isfinite(G[j:j+6,z]).any(): continue
@@ -73,6 +73,7 @@ def prove(d,da='2016-04-01',a='2021-12-31',meta='2019-07',mosse=40):
                 n=next((q for q in range(j+1,min(j+6,T)) if np.isfinite(oo[q,z])),None); motivo='salita'
                 if n: u=oo[n,z]; j=n
                 break
+        if motivo=='tempo' and j>=min(i1,T-1)-2: motivo='fine dati'
         return (g[t0],z,t0,e,.05,u/e-1,max(j-t0,1),1.,.0015,motivo)
     def lancia(M,**k):
         Q=[]; lib={}
@@ -96,7 +97,7 @@ def prove(d,da='2016-04-01',a='2021-12-31',meta='2019-07',mosse=40):
         x=lancia(M,**k)
         if len(x)<20: R.append(dict(regola=n,n=len(x))); print(n,len(x),flush=True); return
         y=mis(x); b=y.netto*1e4; c=y.lordo*1e4-y.netto*1e4; mo=(y.g>='2020-06')&(y.g<'2021-04')
-        w=dict(regola=n,n=len(y),vinte=round(float((b>0).mean()*100)),bp=round(float(b.mean())),mediana=round(float(b.median())),lordo=round(float(y.lordo.mean()*1e4)),doppi_costi=round(float((b-c).mean())),A=round(float(b[y.g<meta].mean())) if (y.g<meta).any() else None,B=round(float(b[y.g>=meta].mean())) if (y.g>=meta).any() else None,senza_moda=[int((~mo).sum()),round(float(b[~mo].mean()))],peggiore=round(float(b.min())),senza_10=round(float(b.sort_values()[:-10].mean())),giorni=round(float(y.h.mean())),bp_al_mese=round(float(b.sum()/y.h.sum()*21)),sotto_950=int((y.e*(1+y.lordo)<9.5).sum()),motivi={k:[int(len(v)),round(float(v.netto.mean()*1e4))] for k,v in y.groupby('motivo')},conto=conto(y))
+        w=dict(regola=n,n=len(y),vinte=round(float((b>0).mean()*100)),bp=round(float(b.mean())),mediana=round(float(b.median())),lordo=round(float(y.lordo.mean()*1e4)),doppi_costi=round(float((b-c).mean())),A=round(float(b[y.g<meta].mean())) if (y.g<meta).any() else None,B=round(float(b[y.g>=meta].mean())) if (y.g>=meta).any() else None,senza_moda=[int((~mo).sum()),round(float(b[~mo].mean()))],peggiore=round(float(b.min())),senza_10=round(float(b.sort_values()[:-10].mean())),giorni=round(float(y.h.mean())),bp_al_mese=round(float(b.sum()/y.h.sum()*21)),sotto_950=int((y.e*(1+y.lordo)<9.5).sum()),motivi={k:[int(len(v)),round(float(v.netto.mean()*1e4))] for k,v in y.groupby('motivo')},chiuse=round(float(b[y.motivo!='fine dati'].mean())),peggiori=[[str(d.s[int(q.z)]),q.g,q.motivo,round(q.lordo*100)] for q in y.sort_values('netto').head(6).itertuples()],conto=conto(y))
         if caso:
             m=[]
             for _ in range(mosse):
