@@ -509,6 +509,18 @@
    "giro": "giro 23",
    "varianti": 8,
    "cosa": "i titoli simili si muovono prima"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "giro 24",
+   "varianti": 19,
+   "cosa": "altre date di flussi obbligati"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "giro 24",
+   "varianti": 9,
+   "cosa": "societa veicolo sotto il valore del deposito"
   }
  ]
 }
