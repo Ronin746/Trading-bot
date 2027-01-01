@@ -1,0 +1,8 @@
+# BTP contro Bund (scritto prima dei numeri, 1 gennaio 2027)
+In Italia si fa con due future Eurex (BTP e Bund) o due ETF. Lo spread e' un mercato suo: premio per il rischio Italia, aste ogni due settimane, giorni di paura.
+**Dati:** ETF, Yahoo. Prima coppia: BTP di tutte le scadenze (IITB.MI) contro Bund (EXX6.DE), dal settembre 2012 al 2020, meta' a ottobre 2016. Seconda, di controllo, piu' lunga ma annacquata: governativi euro a 7-10 anni (IBGM.MI) contro Bund, 2008-2020, meta' a luglio 2014. Spread = rendimento del primo meno quello del secondo a parita' di durata (quantita' dalla volatilita' di 120 sedute, tra 0,3 e 2). Costo 6 punti base a operazione intera. 1R = 4 scarti giornalieri dello spread.
+**Aste** (Sigaux 2018 sulle aste italiane; Lou, Yan, Zhang 2013): due al mese, due giorni lavorativi prima del 15 e prima del primo giorno lavorativo del mese dopo; niente a meta' agosto e meta' dicembre.
+- **B1** contro lo spread (corto BTP, lungo Bund) dalla chiusura di 4 sedute prima dell'asta a quella della vigilia. **B2** a favore dalla chiusura dell'asta per 5 sedute. **B3** B1 e B2 in fila.
+- **B4** tendenza: spread oltre il massimo o sotto il minimo di 60 sedute, fuori a 20. **B5** solo a favore, sopra la media a 100, fuori sotto. **B6** dopo una caduta di oltre 3 scarti in 5 sedute, a favore per 10 sedute. **B7** come B6 ma contro.
+- A caso: stesse durate di B2, date a sorte. Righe: 8 per la prima coppia e 8 per la seconda. Passa solo con t almeno 3,6 e meta' positive.
+**Esito (1 gennaio 2027).** Il ciclo delle aste va nel verso previsto (dopo l'asta +16 e +11 punti base lordi in 5 sedute) ma e' piccolo: t 0,8 e 1,4 al netto, e nella coppia lunga nella seconda meta' resta 0,6. Tendenza e rientro dello spread perdono. Niente. 16 righe.

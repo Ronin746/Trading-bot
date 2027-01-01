@@ -491,6 +491,24 @@
    "giro": "giro 22",
    "varianti": 10,
    "cosa": "prezzo contro bilancio, ogni mese"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "giro 23",
+   "varianti": 19,
+   "cosa": "chi compra o vende per forza: indici Russell, appena quotate, soglie di prezzo"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "giro 23",
+   "varianti": 16,
+   "cosa": "BTP contro Bund: aste, tendenza, rientro"
+  },
+  {
+   "data": "2026-12-30",
+   "giro": "giro 23",
+   "varianti": 8,
+   "cosa": "i titoli simili si muovono prima"
   }
  ]
 }
