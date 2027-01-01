@@ -1,0 +1,351 @@
+{
+ "fonte": "Alpaca; solo statistiche",
+ "titoli": 8762,
+ "risultati": [
+  {
+   "regola": "elenco",
+   "veicoli": 150,
+   "trovati": 91,
+   "dubbi": 37,
+   "candidati": 884,
+   "per_anno": {
+    "2016": 7,
+    "2017": 18,
+    "2018": 41,
+    "2019": 58,
+    "2020": 61,
+    "2021": 30
+   }
+  },
+  {
+   "regola": "Z1 sotto 9,90",
+   "n": 45,
+   "vinte": 93,
+   "bp": 501,
+   "mediana": 663,
+   "lordo": 541,
+   "doppi_costi": 461,
+   "A": 114,
+   "B": 759,
+   "senza_moda": [
+    36,
+    380
+   ],
+   "peggiore": -6919,
+   "senza_10": 234,
+   "giorni": 155,
+   "bp_al_mese": 68,
+   "sotto_950": 2,
+   "motivi": {
+    "convocazione": [
+     16,
+     226
+    ],
+    "finita": [
+     2,
+     -3211
+    ],
+    "salita": [
+     26,
+     975
+    ],
+    "tempo": [
+     1,
+     10
+    ]
+   },
+   "conto": {
+    "presi": 42,
+    "anno": 1.75,
+    "calo": -3.71,
+    "t": 2.01,
+    "t_senza_moda": 0.57,
+    "anno_senza_moda": 0.31,
+    "per_anno": {
+     "2016": 0.14,
+     "2017": 0.05,
+     "2018": 1.6,
+     "2019": -1.16,
+     "2020": 9.55,
+     "2021": -0.11
+    },
+    "aperte": 4.6
+   }
+  },
+  {
+   "regola": "Z2 sotto 10",
+   "n": 61,
+   "vinte": 84,
+   "bp": 522,
+   "mediana": 624,
+   "lordo": 562,
+   "doppi_costi": 482,
+   "A": 114,
+   "B": 736,
+   "senza_moda": [
+    43,
+    438
+   ],
+   "peggiore": -6919,
+   "senza_10": 297,
+   "giorni": 132,
+   "bp_al_mese": 83,
+   "sotto_950": 2,
+   "motivi": {
+    "convocazione": [
+     21,
+     141
+    ],
+    "finita": [
+     2,
+     -3211
+    ],
+    "salita": [
+     37,
+     957
+    ],
+    "tempo": [
+     1,
+     -100
+    ]
+   },
+   "conto": {
+    "presi": 57,
+    "anno": 2.39,
+    "calo": -3.92,
+    "t": 2.06,
+    "t_senza_moda": 0.98,
+    "anno_senza_moda": 0.54,
+    "per_anno": {
+     "2016": 0.05,
+     "2017": 0.07,
+     "2018": 1.6,
+     "2019": -0.91,
+     "2020": 12.23,
+     "2021": 0.64
+    },
+    "aperte": 5.4
+   },
+   "a_caso": [
+    518,
+    133
+   ]
+  },
+  {
+   "regola": "Z3 sotto 10, lascia correre",
+   "n": 57,
+   "vinte": 86,
+   "bp": 945,
+   "mediana": 555,
+   "lordo": 986,
+   "doppi_costi": 905,
+   "A": 162,
+   "B": 1403,
+   "senza_moda": [
+    43,
+    864
+   ],
+   "peggiore": -6919,
+   "senza_10": 364,
+   "giorni": 161,
+   "bp_al_mese": 123,
+   "sotto_950": 3,
+   "motivi": {
+    "convocazione": [
+     35,
+     624
+    ],
+    "finita": [
+     2,
+     -3211
+    ],
+    "salita": [
+     19,
+     2018
+    ],
+    "tempo": [
+     1,
+     113
+    ]
+   },
+   "conto": {
+    "presi": 52,
+    "anno": 3.68,
+    "calo": -3.41,
+    "t": 2.07,
+    "t_senza_moda": 0.98,
+    "anno_senza_moda": 0.58,
+    "per_anno": {
+     "2016": -0.26,
+     "2017": 0.07,
+     "2018": 1.33,
+     "2019": 0.35,
+     "2020": 18.11,
+     "2021": 1.5
+    },
+    "aperte": 6.0
+   }
+  },
+  {
+   "regola": "Z4 scambi oltre un milione",
+   "n": 30,
+   "vinte": 87,
+   "bp": 692,
+   "mediana": 612,
+   "lordo": 732,
+   "doppi_costi": 652,
+   "A": 367,
+   "B": 757,
+   "senza_moda": [
+    22,
+    596
+   ],
+   "peggiore": -1101,
+   "senza_10": 285,
+   "giorni": 88,
+   "bp_al_mese": 165,
+   "sotto_950": 1,
+   "motivi": {
+    "convocazione": [
+     9,
+     -3
+    ],
+    "salita": [
+     20,
+     1041
+    ],
+    "tempo": [
+     1,
+     -30
+    ]
+   },
+   "conto": {
+    "presi": 30,
+    "anno": 1.81,
+    "calo": -0.88,
+    "t": 2.16,
+    "t_senza_moda": 1.92,
+    "anno_senza_moda": 0.35,
+    "per_anno": {
+     "2016": 0.05,
+     "2017": -0.04,
+     "2018": 0.69,
+     "2019": 0.19,
+     "2020": 9.44,
+     "2021": 0.05
+    },
+    "aperte": 1.8
+   }
+  },
+  {
+   "regola": "Z5 affare gia' annunciato",
+   "n": 21,
+   "vinte": 71,
+   "bp": 44,
+   "mediana": 369,
+   "lordo": 84,
+   "doppi_costi": 4,
+   "A": -952,
+   "B": 443,
+   "senza_moda": [
+    15,
+    -64
+   ],
+   "peggiore": -6919,
+   "senza_10": -659,
+   "giorni": 52,
+   "bp_al_mese": 18,
+   "sotto_950": 2,
+   "motivi": {
+    "convocazione": [
+     10,
+     58
+    ],
+    "finita": [
+     1,
+     -6919
+    ],
+    "salita": [
+     9,
+     812
+    ],
+    "tempo": [
+     1,
+     -40
+    ]
+   },
+   "conto": {
+    "presi": 21,
+    "anno": 0.07,
+    "calo": -3.66,
+    "t": 0.15,
+    "t_senza_moda": -0.89,
+    "anno_senza_moda": -0.48,
+    "per_anno": {
+     "2016": 0.08,
+     "2017": -0.05,
+     "2018": 0.33,
+     "2019": -3.21,
+     "2020": 3.27,
+     "2021": 0.05
+    },
+    "aperte": 0.8
+   }
+  },
+  {
+   "regola": "Z6 senza affare",
+   "n": 46,
+   "vinte": 87,
+   "bp": 703,
+   "mediana": 668,
+   "lordo": 743,
+   "doppi_costi": 663,
+   "A": 490,
+   "B": 840,
+   "senza_moda": [
+    33,
+    624
+   ],
+   "peggiore": -403,
+   "senza_10": 471,
+   "giorni": 159,
+   "bp_al_mese": 93,
+   "sotto_950": 0,
+   "motivi": {
+    "convocazione": [
+     14,
+     186
+    ],
+    "finita": [
+     1,
+     496
+    ],
+    "salita": [
+     30,
+     978
+    ],
+    "tempo": [
+     1,
+     -100
+    ]
+   },
+   "conto": {
+    "presi": 45,
+    "anno": 2.77,
+    "calo": -2.05,
+    "t": 2.87,
+    "t_senza_moda": 5.14,
+    "anno_senza_moda": 1.17,
+    "per_anno": {
+     "2016": 0.05,
+     "2017": 0.07,
+     "2018": 1.6,
+     "2019": 2.3,
+     "2020": 11.12,
+     "2021": 0.63
+    },
+    "aperte": 5.0
+   }
+  }
+ ]
+}
