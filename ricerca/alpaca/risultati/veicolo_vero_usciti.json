@@ -4,347 +4,585 @@
  "risultati": [
   {
    "regola": "elenco",
-   "veicoli": 150,
-   "trovati": 91,
-   "dubbi": 37,
+   "veicoli": 801,
+   "trovati": 437,
+   "dubbi": 260,
    "candidati": 884,
    "per_anno": {
-    "2016": 7,
-    "2017": 18,
+    "2016": 8,
+    "2017": 17,
     "2018": 41,
     "2019": 58,
-    "2020": 61,
-    "2021": 30
+    "2020": 133,
+    "2021": 373
    }
   },
   {
    "regola": "Z1 sotto 9,90",
-   "n": 45,
-   "vinte": 93,
-   "bp": 501,
-   "mediana": 663,
-   "lordo": 541,
-   "doppi_costi": 461,
-   "A": 114,
-   "B": 759,
+   "n": 288,
+   "vinte": 57,
+   "bp": 232,
+   "mediana": 22,
+   "lordo": 272,
+   "doppi_costi": 192,
+   "A": 634,
+   "B": 207,
    "senza_moda": [
-    36,
-    380
+    174,
+    141
    ],
    "peggiore": -6919,
-   "senza_10": 234,
-   "giorni": 155,
-   "bp_al_mese": 68,
-   "sotto_950": 2,
+   "senza_10": 109,
+   "giorni": 121,
+   "bp_al_mese": 40,
+   "sotto_950": 12,
    "motivi": {
     "convocazione": [
-     16,
-     226
+     68,
+     -47
+    ],
+    "fine dati": [
+     151,
+     -15
     ],
     "finita": [
-     2,
-     -3211
+     5,
+     -1649
     ],
     "salita": [
-     26,
-     975
-    ],
-    "tempo": [
-     1,
-     10
+     64,
+     1258
     ]
    },
+   "chiuse": 504,
+   "peggiori": [
+    [
+     "CMSS",
+     "2019-04-23",
+     "finita",
+     -69
+    ],
+    [
+     "ITAC",
+     "2021-03-08",
+     "finita",
+     -17
+    ],
+    [
+     "ACND",
+     "2021-03-04",
+     "convocazione",
+     -11
+    ],
+    [
+     "HEC",
+     "2021-04-26",
+     "convocazione",
+     -11
+    ],
+    [
+     "STWO",
+     "2021-03-22",
+     "convocazione",
+     -9
+    ],
+    [
+     "BSN",
+     "2021-03-05",
+     "convocazione",
+     -9
+    ]
+   ],
    "conto": {
-    "presi": 42,
-    "anno": 1.75,
-    "calo": -3.71,
-    "t": 2.01,
-    "t_senza_moda": 0.57,
-    "anno_senza_moda": 0.31,
+    "presi": 68,
+    "anno": 2.56,
+    "calo": -3.46,
+    "t": 1.89,
+    "t_senza_moda": 0.84,
+    "anno_senza_moda": 0.76,
     "per_anno": {
-     "2016": 0.14,
-     "2017": 0.05,
-     "2018": 1.6,
-     "2019": -1.16,
-     "2020": 9.55,
-     "2021": -0.11
+     "2016": 0.0,
+     "2017": 0.02,
+     "2018": 2.44,
+     "2019": 2.28,
+     "2020": 11.51,
+     "2021": -1.57
     },
-    "aperte": 4.6
+    "aperte": 6.7
    }
   },
   {
    "regola": "Z2 sotto 10",
-   "n": 61,
-   "vinte": 84,
-   "bp": 522,
-   "mediana": 624,
-   "lordo": 562,
-   "doppi_costi": 482,
-   "A": 114,
-   "B": 736,
+   "n": 332,
+   "vinte": 54,
+   "bp": 228,
+   "mediana": 21,
+   "lordo": 268,
+   "doppi_costi": 188,
+   "A": 565,
+   "B": 206,
    "senza_moda": [
-    43,
-    438
+    181,
+    160
    ],
    "peggiore": -6919,
-   "senza_10": 297,
-   "giorni": 132,
-   "bp_al_mese": 83,
-   "sotto_950": 2,
+   "senza_10": 120,
+   "giorni": 115,
+   "bp_al_mese": 41,
+   "sotto_950": 13,
    "motivi": {
     "convocazione": [
-     21,
-     141
+     77,
+     -100
+    ],
+    "fine dati": [
+     159,
+     -40
     ],
     "finita": [
-     2,
-     -3211
+     5,
+     -1704
     ],
     "salita": [
-     37,
-     957
-    ],
-    "tempo": [
-     1,
-     -100
+     91,
+     1080
     ]
    },
+   "chiuse": 474,
+   "peggiori": [
+    [
+     "CMSS",
+     "2019-04-23",
+     "finita",
+     -69
+    ],
+    [
+     "ITAC",
+     "2021-03-05",
+     "finita",
+     -17
+    ],
+    [
+     "ACND",
+     "2021-03-03",
+     "convocazione",
+     -12
+    ],
+    [
+     "STWO",
+     "2021-03-05",
+     "convocazione",
+     -11
+    ],
+    [
+     "HEC",
+     "2021-03-24",
+     "convocazione",
+     -11
+    ],
+    [
+     "BSN",
+     "2020-12-23",
+     "convocazione",
+     -10
+    ]
+   ],
    "conto": {
-    "presi": 57,
-    "anno": 2.39,
-    "calo": -3.92,
-    "t": 2.06,
-    "t_senza_moda": 0.98,
-    "anno_senza_moda": 0.54,
+    "presi": 78,
+    "anno": 4.18,
+    "calo": -3.57,
+    "t": 2.57,
+    "t_senza_moda": 1.55,
+    "anno_senza_moda": 1.97,
     "per_anno": {
-     "2016": 0.05,
-     "2017": 0.07,
-     "2018": 1.6,
-     "2019": -0.91,
-     "2020": 12.23,
-     "2021": 0.64
+     "2016": 0.0,
+     "2017": 0.04,
+     "2018": 2.44,
+     "2019": 2.53,
+     "2020": 13.02,
+     "2021": 5.76
     },
-    "aperte": 5.4
+    "aperte": 7.0
    },
    "a_caso": [
-    518,
-    133
+    226,
+    51
    ]
   },
   {
    "regola": "Z3 sotto 10, lascia correre",
-   "n": 57,
-   "vinte": 86,
-   "bp": 945,
-   "mediana": 555,
-   "lordo": 986,
-   "doppi_costi": 905,
-   "A": 162,
-   "B": 1403,
+   "n": 319,
+   "vinte": 52,
+   "bp": 357,
+   "mediana": 6,
+   "lordo": 397,
+   "doppi_costi": 316,
+   "A": 1019,
+   "B": 312,
    "senza_moda": [
-    43,
-    864
+    180,
+    303
    ],
    "peggiore": -6919,
-   "senza_10": 364,
-   "giorni": 161,
-   "bp_al_mese": 123,
-   "sotto_950": 3,
+   "senza_10": 172,
+   "giorni": 129,
+   "bp_al_mese": 58,
+   "sotto_950": 14,
    "motivi": {
     "convocazione": [
-     35,
-     624
+     95,
+     202
+    ],
+    "fine dati": [
+     160,
+     -12
     ],
     "finita": [
-     2,
-     -3211
+     5,
+     -891
     ],
     "salita": [
-     19,
-     2018
-    ],
-    "tempo": [
-     1,
-     113
+     59,
+     1712
     ]
    },
+   "chiuse": 728,
+   "peggiori": [
+    [
+     "CMSS",
+     "2019-04-23",
+     "finita",
+     -69
+    ],
+    [
+     "ACND",
+     "2021-03-05",
+     "convocazione",
+     -11
+    ],
+    [
+     "STWO",
+     "2021-03-05",
+     "convocazione",
+     -11
+    ],
+    [
+     "HEC",
+     "2021-03-24",
+     "convocazione",
+     -11
+    ],
+    [
+     "BSN",
+     "2020-12-23",
+     "convocazione",
+     -10
+    ],
+    [
+     "RAAC",
+     "2021-04-20",
+     "convocazione",
+     -10
+    ]
+   ],
    "conto": {
-    "presi": 52,
-    "anno": 3.68,
-    "calo": -3.41,
-    "t": 2.07,
-    "t_senza_moda": 0.98,
-    "anno_senza_moda": 0.58,
+    "presi": 66,
+    "anno": 5.11,
+    "calo": -6.3,
+    "t": 2.61,
+    "t_senza_moda": 1.62,
+    "anno_senza_moda": 1.9,
     "per_anno": {
-     "2016": -0.26,
-     "2017": 0.07,
-     "2018": 1.33,
-     "2019": 0.35,
-     "2020": 18.11,
-     "2021": 1.5
+     "2016": 0.0,
+     "2017": 0.04,
+     "2018": 2.17,
+     "2019": 4.63,
+     "2020": 17.76,
+     "2021": 4.5
     },
-    "aperte": 6.0
+    "aperte": 7.5
    }
   },
   {
    "regola": "Z4 scambi oltre un milione",
-   "n": 30,
-   "vinte": 87,
-   "bp": 692,
-   "mediana": 612,
-   "lordo": 732,
-   "doppi_costi": 652,
-   "A": 367,
-   "B": 757,
+   "n": 184,
+   "vinte": 47,
+   "bp": 233,
+   "mediana": -20,
+   "lordo": 273,
+   "doppi_costi": 193,
+   "A": 671,
+   "B": 226,
    "senza_moda": [
-    22,
-    596
+    91,
+    135
    ],
-   "peggiore": -1101,
-   "senza_10": 285,
-   "giorni": 88,
-   "bp_al_mese": 165,
-   "sotto_950": 1,
+   "peggiore": -1840,
+   "senza_10": 75,
+   "giorni": 104,
+   "bp_al_mese": 47,
+   "sotto_950": 11,
    "motivi": {
     "convocazione": [
-     9,
-     -3
+     52,
+     -168
+    ],
+    "fine dati": [
+     76,
+     -88
+    ],
+    "finita": [
+     3,
+     -723
     ],
     "salita": [
-     20,
-     1041
-    ],
-    "tempo": [
-     1,
-     -30
+     53,
+     1141
     ]
    },
+   "chiuse": 459,
+   "peggiori": [
+    [
+     "ITAC",
+     "2021-04-15",
+     "finita",
+     -18
+    ],
+    [
+     "ACND",
+     "2021-03-03",
+     "convocazione",
+     -12
+    ],
+    [
+     "STWO",
+     "2021-03-05",
+     "convocazione",
+     -11
+    ],
+    [
+     "HEC",
+     "2021-03-24",
+     "convocazione",
+     -11
+    ],
+    [
+     "RAAC",
+     "2021-04-20",
+     "convocazione",
+     -10
+    ],
+    [
+     "BSN",
+     "2021-06-21",
+     "convocazione",
+     -9
+    ]
+   ],
    "conto": {
-    "presi": 30,
-    "anno": 1.81,
-    "calo": -0.88,
-    "t": 2.16,
-    "t_senza_moda": 1.92,
-    "anno_senza_moda": 0.35,
+    "presi": 59,
+    "anno": 3.72,
+    "calo": -1.9,
+    "t": 2.4,
+    "t_senza_moda": 1.24,
+    "anno_senza_moda": 1.2,
     "per_anno": {
-     "2016": 0.05,
-     "2017": -0.04,
-     "2018": 0.69,
-     "2019": 0.19,
-     "2020": 9.44,
-     "2021": 0.05
+     "2016": 0.0,
+     "2017": -0.05,
+     "2018": 0.45,
+     "2019": 0.33,
+     "2020": 12.66,
+     "2021": 7.81
     },
-    "aperte": 1.8
+    "aperte": 4.0
    }
   },
   {
    "regola": "Z5 affare gia' annunciato",
-   "n": 21,
-   "vinte": 71,
-   "bp": 44,
-   "mediana": 369,
-   "lordo": 84,
-   "doppi_costi": 4,
-   "A": -952,
-   "B": 443,
+   "n": 146,
+   "vinte": 48,
+   "bp": 12,
+   "mediana": -10,
+   "lordo": 52,
+   "doppi_costi": -28,
+   "A": -1172,
+   "B": 54,
    "senza_moda": [
-    15,
-    -64
+    111,
+    -11
    ],
    "peggiore": -6919,
-   "senza_10": -659,
-   "giorni": 52,
-   "bp_al_mese": 18,
-   "sotto_950": 2,
+   "senza_10": -69,
+   "giorni": 71,
+   "bp_al_mese": 4,
+   "sotto_950": 12,
    "motivi": {
     "convocazione": [
-     10,
-     58
+     63,
+     -130
+    ],
+    "fine dati": [
+     52,
+     -25
     ],
     "finita": [
-     1,
-     -6919
+     4,
+     -2248
     ],
     "salita": [
-     9,
-     812
-    ],
-    "tempo": [
-     1,
-     -40
+     27,
+     751
     ]
    },
+   "chiuse": 33,
+   "peggiori": [
+    [
+     "CMSS",
+     "2019-04-23",
+     "finita",
+     -69
+    ],
+    [
+     "ITAC",
+     "2021-03-23",
+     "finita",
+     -18
+    ],
+    [
+     "ACND",
+     "2021-03-04",
+     "convocazione",
+     -11
+    ],
+    [
+     "HEC",
+     "2021-03-24",
+     "convocazione",
+     -11
+    ],
+    [
+     "BSN",
+     "2021-06-15",
+     "convocazione",
+     -10
+    ],
+    [
+     "RAAC",
+     "2021-04-20",
+     "convocazione",
+     -10
+    ]
+   ],
    "conto": {
-    "presi": 21,
-    "anno": 0.07,
+    "presi": 50,
+    "anno": -0.17,
     "calo": -3.66,
-    "t": 0.15,
-    "t_senza_moda": -0.89,
-    "anno_senza_moda": -0.48,
+    "t": -0.25,
+    "t_senza_moda": -1.47,
+    "anno_senza_moda": -0.96,
     "per_anno": {
-     "2016": 0.08,
+     "2016": 0.0,
      "2017": -0.05,
      "2018": 0.33,
      "2019": -3.21,
-     "2020": 3.27,
-     "2021": 0.05
+     "2020": 3.66,
+     "2021": -1.64
     },
-    "aperte": 0.8
+    "aperte": 2.5
    }
   },
   {
    "regola": "Z6 senza affare",
-   "n": 46,
-   "vinte": 87,
-   "bp": 703,
-   "mediana": 668,
-   "lordo": 743,
-   "doppi_costi": 663,
-   "A": 490,
-   "B": 840,
+   "n": 246,
+   "vinte": 55,
+   "bp": 289,
+   "mediana": 31,
+   "lordo": 329,
+   "doppi_costi": 249,
+   "A": 1043,
+   "B": 233,
    "senza_moda": [
-    33,
-    624
+    124,
+    242
    ],
-   "peggiore": -403,
-   "senza_10": 471,
-   "giorni": 159,
-   "bp_al_mese": 93,
-   "sotto_950": 0,
+   "peggiore": -1766,
+   "senza_10": 148,
+   "giorni": 133,
+   "bp_al_mese": 46,
+   "sotto_950": 7,
    "motivi": {
     "convocazione": [
-     14,
-     186
+     38,
+     -109
+    ],
+    "fine dati": [
+     136,
+     -39
     ],
     "finita": [
-     1,
-     496
+     3,
+     -583
     ],
     "salita": [
-     30,
-     978
-    ],
-    "tempo": [
-     1,
-     -100
+     69,
+     1192
     ]
    },
+   "chiuse": 694,
+   "peggiori": [
+    [
+     "ITAC",
+     "2021-03-05",
+     "finita",
+     -17
+    ],
+    [
+     "ACND",
+     "2021-03-03",
+     "convocazione",
+     -12
+    ],
+    [
+     "STWO",
+     "2021-03-05",
+     "convocazione",
+     -11
+    ],
+    [
+     "BSN",
+     "2020-12-23",
+     "convocazione",
+     -10
+    ],
+    [
+     "ROCC",
+     "2021-05-12",
+     "convocazione",
+     -9
+    ],
+    [
+     "CHFW",
+     "2021-03-05",
+     "convocazione",
+     -6
+    ]
+   ],
    "conto": {
-    "presi": 45,
-    "anno": 2.77,
-    "calo": -2.05,
-    "t": 2.87,
-    "t_senza_moda": 5.14,
-    "anno_senza_moda": 1.17,
+    "presi": 74,
+    "anno": 4.74,
+    "calo": -2.19,
+    "t": 3.04,
+    "t_senza_moda": 2.3,
+    "anno_senza_moda": 2.55,
     "per_anno": {
-     "2016": 0.05,
-     "2017": 0.07,
-     "2018": 1.6,
-     "2019": 2.3,
-     "2020": 11.12,
-     "2021": 0.63
+     "2016": 0.0,
+     "2017": 0.04,
+     "2018": 2.44,
+     "2019": 5.74,
+     "2020": 13.34,
+     "2021": 5.25
     },
-    "aperte": 5.0
+    "aperte": 6.9
    }
   }
  ]
