@@ -14,25 +14,28 @@ def dentro(s,nome):
         if ok: return True
     return False
 def punti(s,v):
-    if s in v['pre'] or s in v['oggi']: return 3
+    if s in v['pre'] or s in v['oggi'] or s+'U' in v['pre']: return 3
     u=sum(dentro(s,n) for n in v['nomi']); q=''.join(w[0] for n in v['nomi'][:1] for w in re.sub(r'[^A-Z ]','',n.upper()).split()); return 2 if u and (s==q[:len(s)] or s[:2]==q[:2]) else 1 if u else 0
 def abbina(d,V):
     g=np.array([str(x) for x in d.g]); S=[str(x) for x in d.s]; W=set(S); G=d.G; cand={}
     for z,s in enumerate(S):
         w=np.flatnonzero(np.isfinite(G[:,z]))
         if len(w)<20 or len(s)>5 or '.' in s or (s.endswith('U') and s[:-1] in W): continue
-        x=G[w[:40],z]
-        if x.min()>=9 and x.max()<=15 and np.median(x)<12.5 and np.median(np.abs(np.diff(x)/x[:-1]))<.01: cand[z]=(g[w[0]],g[w[-1]])
+        for w in np.split(w,np.flatnonzero(np.diff(w)>10)+1):                               # la stessa sigla puo' servire a piu' veicoli, uno dopo l'altro
+            x=G[w[:40],z]
+            if len(w)>=20 and x.min()>=9 and x.max()<=15 and np.median(x)<12.5 and np.median(np.abs(np.diff(x)/x[:-1]))<.01: cand[(z,int(w[0]),int(w[-1]))]=(g[w[0]],g[w[-1]])
     prop=[]
     for i,v in enumerate(V):
         fine=min([x[:10] for x in v['v201'] if x[:10]>piu(v['ipo'],60)]+[x for x in v['can'] if x>piu(v['ipo'],60)]+['2022-12-31'])
-        for z,(a,b) in cand.items():
+        for zz,(a,b) in cand.items():
+            z=zz[0]
             vecchio=a<='2016-01-08' and v['ipo']<'2016-01-04'<fine
             if not(vecchio or v['ipo']<=a<=piu(v['ipo'],75)) or b<piu(a,20): continue
             p=punti(S[z],v)
-            if p and not(fine<'2021-12-20' and b<piu(fine,-40)): prop.append((p,i,z))
+            if p and not(fine<'2021-12-20' and b<piu(fine,-40)): prop.append((p,i,zz))
+            elif not p and fine<'2021-12-01' and piu(fine,-8)<=b<=piu(fine,8): prop.append((.5,i,zz))   # le lettere non tornano, ma nascita e fine si'
     E={}; presi=set(); dubbi=0
-    for p in (3,2,1):
+    for p in (3,2,1,.5):
         q=[(i,z) for k,i,z in prop if k==p and i not in E and z not in presi]
         for i in {i for i,_ in q}:
             zz=[z for j,z in q if j==i]
@@ -45,14 +48,14 @@ def prove(d,da='2016-04-01',a='2021-12-31',meta='2019-07',mosse=40):
     f=d.G/d.k; oo=d.o*f
     with np.errstate(all='ignore'): med=pd.DataFrame(d.V*d.k).rolling(20,min_periods=15).median().to_numpy()
     vivo=np.zeros((T,N),bool); aff=np.zeros((T,N),bool); via={}
-    for i,z in E.items():
-        v=V[i]; w=np.flatnonzero(np.isfinite(G[:,z])); x60=piu(v['ipo'],60)
+    for i,(z,w0,w1) in E.items():
+        v=V[i]; w=w0+np.flatnonzero(np.isfinite(G[w0:w1+1,z])); x60=piu(v['ipo'],60)
         fus=min([x[:10] for x in v['v201'] if x[:10]>x60]+[x for x in v['can'] if x>x60]+['2099'])
-        an=min(v['d425']+v['s4']+['2099']); conv=min([x for x in v['def_'] if x>x60]+[x for x in v['b3'] if x>max(an,x60)]+['2099'])
-        ic=np.searchsorted(g,conv,'right'); iF=np.searchsorted(g,fus,'right'); ev=sorted({int(np.searchsorted(g,x[:10],'right')) for x in v['v507'] if x[:10]>x60}|{int(ic+15),int(iF)}); via[z]=np.array([e for e in ev if e<=min(ic+15,iF)])
-        vivo[w[min(19,len(w)-1)]:min(ic,iF),z]=True; aff[np.searchsorted(g,an,'right'):,z]=True
-        b=np.flatnonzero((G[:,z]>20)|(G[:,z]<5)); 
-        if len(b) and b[0]<min(ic,iF) and G[b[0],z]<5: vivo[b[0]:,z]=False
+        an=min(v['d425']+v['s4']+v['prem']+[x for x in v['def_'] if x>x60]+['2099']); conv=min([x for x in v['def_'] if x>x60]+[x for x in v['b3'] if x>max(an,x60)]+['2099'])
+        ic=np.searchsorted(g,conv,'right'); iF=np.searchsorted(g,fus,'right'); ev=sorted({int(np.searchsorted(g,x[:10],'right')) for x in v['v507'] if x[:10]>x60}|{int(ic+15),int(iF)}); via[z]=np.array(sorted([*via.get(z,[]),*[e for e in ev if e<=min(ic+15,iF)]]))
+        vivo[w[min(19,len(w)-1)]:min(ic,iF,w1+1),z]=True; aff[np.searchsorted(g,an,'right'):w1+1,z]=True
+        b=w[G[w,z]<5]                                                                       # un prezzo sotto 5 vuol dire che la sigla e' sbagliata
+        if len(b): vivo[b[0]:w1+1,z]=False
     vivo&=np.isfinite(G)
     R.append(dict(regola='elenco',veicoli=len(V),trovati=len(E),dubbi=dubbi,candidati=nc,per_anno={y:int(vivo[[t for t in range(T) if g[t][:4]==y]].any(0).sum()) for y in ('2016','2017','2018','2019','2020','2021')})); print(R[-1],flush=True)
     def op(t,z,su_,coda=None,tiene=500):
